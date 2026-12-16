@@ -1436,8 +1436,8 @@ async function renderPaymentResult() {
           <div id="payment-result-status" class="muted small-text">جاري الاتصال بالخادم...</div>
           <div class="payment-actions mt-16">
             <a class="btn btn-primary" href="/tamkeen/">الصفحة الرئيسية</a>
-            <a class="btn btn-soft" href="/tamkeen/student/courses">كورساتي</a>
-            <a class="btn btn-soft" href="/tamkeen/student/payments">سجل المدفوعات</a>
+            <a class="btn btn-soft" href="/tamkeen/#/student/courses">كورساتي</a>
+            <a class="btn btn-soft" href="/tamkeen/#/student/payments">سجل المدفوعات</a>
           </div>
         </div>
       </div>
