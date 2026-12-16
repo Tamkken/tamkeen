@@ -13,5 +13,5 @@
 
     window.EDUAI_API_BASE = is_local_live_server
         ? `${protocol}//${hostname}:5000`
-        : origin;
+        :"https://dcv5812a9n5i-production-6spmgk0k.us-central1.suga.run";
 })();
