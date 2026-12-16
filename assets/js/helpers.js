@@ -9,8 +9,11 @@ export function escapeHtml(value = "") {
 }
 
 export function assetPath(relativePath) {
-    const base = window.location.pathname.startsWith("/payment-result") ? ".." : ".";
-    return `${base}/assets/images/${relativePath}`;
+    const basePath = window.location.pathname.startsWith("/tamkeen")
+        ? "/tamkeen"
+        : "";
+
+    return `${basePath}/assets/images/${relativePath}`;
 }
 
 export function money(value) {
