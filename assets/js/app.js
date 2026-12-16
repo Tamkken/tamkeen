@@ -1387,7 +1387,10 @@ async function renderStudentPayments(query) {
 }
 
 function isPaymentResultPath(pathname = window.location.pathname) {
-    return pathname === "/payment-result" || pathname === "/payment-result/";
+    const normalizedPath = pathname.replace(/\/+$/, "");
+
+    return normalizedPath === "/payment-result" ||
+        normalizedPath.endsWith("/payment-result");
 }
 
 function getPaymentReturnMerchantOrderId() {
