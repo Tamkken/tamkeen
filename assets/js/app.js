@@ -93,7 +93,7 @@ function redirectAfterPaymentReturn(payment) {
 
     state.paymentReturnTarget = null;
 
-    window.location.replace("/#/");
+    window.location.replace("/tamkeen/#/");
     return true;
 }
 
