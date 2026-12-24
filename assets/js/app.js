@@ -678,7 +678,7 @@ async function renderHome() {
             </div>
 
             <a class="text-link" href="#/teachers">
-              عرض جميع صحاب الكورسين ←
+              عرض جميع صحاب الكورسات ←
             </a>
           </div>
 
