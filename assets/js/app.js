@@ -209,7 +209,7 @@ function header() {
       ? `
           <a class="${isActive("/")}" href="#/">الرئيسية</a>
           <a class="${isActive("/catalog")}" href="#/catalog">الكورسات</a>
-          <a class="${isActive("/teachers")}" href="#/teachers">صحاب الكورسون</a>
+          <a class="${isActive("/teachers")}" href="#/teachers">صحاب الكورسات</a>
           <a class="${isActive("/student")}" href="#/student">لوحتي</a>
           <a class="${isActive("/student/courses")}" href="#/student/courses">كورساتي</a>
         `
@@ -230,7 +230,7 @@ function header() {
           : `
                   <a class="${isActive("/")}" href="#/">الرئيسية</a>
                   <a class="${isActive("/catalog")}" href="#/catalog">الكورسات</a>
-                  <a class="${isActive("/teachers")}" href="#/teachers">صحاب الكورسون</a>
+                  <a class="${isActive("/teachers")}" href="#/teachers">صحاب الكورسات</a>
                   <a class="${isActive("/about")}" href="#/about">عن المنصة</a>
                   <a class="${isActive("/contact")}" href="#/contact">تواصل معنا</a>
                 `;
@@ -331,7 +331,7 @@ function footer() {
                 <strong>استكشف</strong>
                 <a href="#/catalog">المراحل الدراسية</a>
                 <a href="#/catalog">الكورسات</a>
-                <a href="#/teachers">صحاب الكورسون</a>
+                <a href="#/teachers">صحاب الكورسات</a>
               </div>
 
               <div>
@@ -686,8 +686,8 @@ async function renderHome() {
             teacherCards
               ? `<div class="teacher-grid">${teacherCards}</div>`
               : emptyState(
-                  "صحاب الكورسون المعتمدون",
-                  "سيظهر صحاب الكورسون هنا بمجرد نشر كورساتهم.",
+                  "صحاب الكورسات المعتمدون",
+                  "سيظهر صحاب الكورسات هنا بمجرد نشر كورساتهم.",
                   `<a class="btn btn-soft mt-16" href="#/register?role=teacher">انضم كصاحب الكورس</a>`,
                 )
           }
@@ -1144,7 +1144,7 @@ async function renderTeachers(query) {
     shell(`
           ${breadcrumb([
             { label: "الرئيسية", href: "/" },
-            { label: "صحاب الكورسون" },
+            { label: "صحاب الكورسات" },
           ])}
 
           <section class="section-tight">
@@ -1266,7 +1266,7 @@ async function renderTeacherProfile(teacherId, query) {
     shell(`
           ${breadcrumb([
             { label: "الرئيسية", href: "/" },
-            { label: "صحاب الكورسون", href: "/teachers" },
+            { label: "صحاب الكورسات", href: "/teachers" },
             { label: teacherName },
           ])}
 
@@ -4853,7 +4853,7 @@ async function renderAdminCourses(query) {
                 `
                 : emptyState(
                     "لا توجد كورسات",
-                    "الكورسات التي ينشئها صحاب الكورسون ستظهر هنا.",
+                    "الكورسات التي ينشئها صحاب الكورسات ستظهر هنا.",
                   )
             }
 
