@@ -1824,3 +1824,215 @@ main { flex: 1; }
   max-width: 620px;
   color: rgba(255, 255, 255, .82);
 }
+/* ==========================================================================
+   Tamkeen Watch Page — Responsive & Mobile-First Refinements
+   ========================================================================== */
+
+.watch-topbar {
+  background: var(--surface, #ffffff);
+  border-bottom: 1px solid var(--line, #dfe5ee);
+  padding: 12px 0;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  backdrop-filter: blur(10px);
+}
+
+.watch-topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.watch-course-title {
+  font-size: clamp(14px, 1.8vw, 17px);
+  font-weight: 900;
+  color: var(--navy, #132a4a);
+  margin: 0;
+  line-height: 1.35;
+}
+
+.watch-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--navy, #132a4a);
+  white-space: nowrap;
+}
+
+.watch-progress-bar {
+  width: 120px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--line, #dfe5ee);
+  overflow: hidden;
+}
+
+.watch-progress-bar > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--orange, #ee8a31), #f59e0b);
+  border-radius: inherit;
+  transition: width 0.25s ease;
+}
+
+/* Main Grid */
+.watch-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 22px;
+  align-items: start;
+  padding: 18px 0 56px;
+}
+
+/* Put video first on mobile/tablet so the user doesn't scroll past lessons */
+.watch-main {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.watch-sidebar {
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--line, #dfe5ee);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: var(--shadow-sm, 0 8px 24px rgba(15, 30, 50, 0.06));
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 104px);
+  overflow-y: auto;
+}
+
+/* Video Player Container */
+.lesson-video-player {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 210px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0b1320;
+  border: 1px solid rgba(19, 42, 74, 0.14);
+  box-shadow: 0 14px 34px rgba(15, 30, 50, 0.14);
+}
+
+.bunny-player-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  border: 0;
+  background: #0b1320;
+  touch-action: manipulation;
+}
+
+/* Fallback / Message Stage */
+.video-stage.video-stage-message {
+  width: 100%;
+  height: 100%;
+  min-height: 210px;
+  aspect-ratio: auto;
+  border-radius: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Lesson Details & Actions */
+.watch-main .panel {
+  border-radius: 18px;
+  padding: 18px 20px;
+}
+
+.watch-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line, #dfe5ee);
+}
+
+/* Tablet & Mobile */
+@media (max-width: 980px) {
+  .watch-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 12px 0 40px;
+  }
+
+  .watch-main {
+    order: 1;
+  }
+
+  .watch-sidebar {
+    order: 2;
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding: 14px;
+  }
+}
+
+@media (max-width: 640px) {
+  .watch-topbar {
+    padding: 10px 0;
+  }
+
+  .watch-topbar-inner {
+    gap: 8px;
+  }
+
+  .watch-course-title {
+    flex: 1 1 100%;
+    font-size: 14px;
+  }
+
+  .watch-progress-wrap {
+    flex: 1 1 auto;
+    gap: 8px;
+  }
+
+  .watch-progress-bar {
+    width: 84px;
+    height: 7px;
+  }
+
+  .watch-topbar-inner .btn {
+    padding: 7px 11px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  /* Edge-to-edge feel on small phones for comfortable viewing */
+  .lesson-video-player {
+    border-radius: 14px;
+    min-height: 205px;
+  }
+
+  .watch-lesson-btn {
+    padding: 10px 12px;
+    min-height: 48px;
+  }
+
+  .watch-main .panel {
+    padding: 14px 15px;
+    border-radius: 14px;
+  }
+
+  .watch-nav-row .btn {
+    flex: 1 1 calc(50% - 6px);
+    justify-content: center;
+    min-height: 42px;
+  }
+}
