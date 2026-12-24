@@ -209,7 +209,7 @@ function header() {
       ? `
           <a class="${isActive("/")}" href="#/">الرئيسية</a>
           <a class="${isActive("/catalog")}" href="#/catalog">الكورسات</a>
-          <a class="${isActive("/teachers")}" href="#/teachers">الصاحب الكورسون</a>
+          <a class="${isActive("/teachers")}" href="#/teachers">صحاب الكورسون</a>
           <a class="${isActive("/student")}" href="#/student">لوحتي</a>
           <a class="${isActive("/student/courses")}" href="#/student/courses">كورساتي</a>
         `
@@ -217,7 +217,7 @@ function header() {
         ? `
               <a class="${isActive("/")}" href="#/">الرئيسية</a>
               <a class="${isActive("/catalog")}" href="#/catalog">تصفح المنصة</a>
-              <a class="${isActive("/teacher")}" href="#/teacher">لوحة الصاحب الكورس</a>
+              <a class="${isActive("/teacher")}" href="#/teacher">لوحة صحاب الكورس</a>
               <a class="${isActive("/teacher/courses")}" href="#/teacher/courses">كورساتي</a>
             `
         : user?.role === "admin"
@@ -230,7 +230,7 @@ function header() {
           : `
                   <a class="${isActive("/")}" href="#/">الرئيسية</a>
                   <a class="${isActive("/catalog")}" href="#/catalog">الكورسات</a>
-                  <a class="${isActive("/teachers")}" href="#/teachers">الصاحب الكورسون</a>
+                  <a class="${isActive("/teachers")}" href="#/teachers">صحاب الكورسون</a>
                   <a class="${isActive("/about")}" href="#/about">عن المنصة</a>
                   <a class="${isActive("/contact")}" href="#/contact">تواصل معنا</a>
                 `;
@@ -319,7 +319,7 @@ function footer() {
               </a>
 
               <p>
-                منصة تعليمية متكاملة تساعدك تلاقي الصاحب الكورس المناسب،
+                منصة تعليمية متكاملة تساعدك تلاقي صحاب الكورس المناسب،
                 وتتعلم بخطوات واضحة في جميع المراحل الدراسية،
                 وتوصل لهدفك بثقة.
               </p>
@@ -331,7 +331,7 @@ function footer() {
                 <strong>استكشف</strong>
                 <a href="#/catalog">المراحل الدراسية</a>
                 <a href="#/catalog">الكورسات</a>
-                <a href="#/teachers">الصاحب الكورسون</a>
+                <a href="#/teachers">صحاب الكورسون</a>
               </div>
 
               <div>
@@ -587,7 +587,7 @@ async function renderHome() {
             </h1>
 
             <p>
-              اختار مرحلتك الدراسية واكتشف أفضل الصاحب الكورسين والكورسات المناسبة لك
+              اختار مرحلتك الدراسية واكتشف أفضل صحاب الكورسين والكورسات المناسبة لك
               في مكان واحد منظم وسهل.
             </p>
 
@@ -673,12 +673,12 @@ async function renderHome() {
 
           <div class="section-head">
             <div>
-              <h2>صاحب الكورسونا <span>المتميزون</span></h2>
+              <h2>صاحب الكورسات <span>المتميزون</span></h2>
               <p>مع نخبة من أفضل المعلمين المعتمدين في مختلف التخصصات</p>
             </div>
 
             <a class="text-link" href="#/teachers">
-              عرض جميع الصاحب الكورسين ←
+              عرض جميع صحاب الكورسين ←
             </a>
           </div>
 
@@ -686,8 +686,8 @@ async function renderHome() {
             teacherCards
               ? `<div class="teacher-grid">${teacherCards}</div>`
               : emptyState(
-                  "الصاحب الكورسون المعتمدون",
-                  "سيظهر الصاحب الكورسون هنا بمجرد نشر كورساتهم.",
+                  "صحاب الكورسون المعتمدون",
+                  "سيظهر صحاب الكورسون هنا بمجرد نشر كورساتهم.",
                   `<a class="btn btn-soft mt-16" href="#/register?role=teacher">انضم كصاحب الكورس</a>`,
                 )
           }
@@ -735,7 +735,7 @@ async function renderCatalog(query) {
                 <h3>${e(classItem.name)}</h3>
 
                 <p>
-                  جميع المواد والصاحب الكورسين والكورسات الخاصة بـ
+                  جميع المواد وصحاب الكورسين والكورسات الخاصة بـ
                   ${e(classItem.name)}
                   (${(classItem.subjects || []).length} مادة).
                 </p>
@@ -763,7 +763,7 @@ async function renderCatalog(query) {
                   <div class="stage-banner-box">
                     <h1>${e(stageName)}</h1>
                     <p>
-                      اختر صفك الدراسي للوصول إلى الصاحب الكورسين والمواد
+                      اختر صفك الدراسي للوصول إلى صحاب الكورسين والمواد
                       والكورسات المناسبة لك.
                     </p>
                   </div>
@@ -837,7 +837,7 @@ async function renderCatalog(query) {
               <a
                 class="btn btn-navy btn-sm"
                 href="#/browse?class_id=${e(classItem._id)}"
-              >عرض الصاحب الكورسين</a>
+              >عرض صحاب الكورسين</a>
             </div>
 
             <div class="subject-chips">
@@ -877,7 +877,7 @@ async function renderCatalog(query) {
                 <div class="discovery-banner-copy">
                   <h1>تصفح <span>الكورسات</span> والمراحل</h1>
                   <p>
-                    اختار مرحلتك أو ابحث مباشرة عن الكورس أو الصاحب الكورس المناسب
+                    اختار مرحلتك أو ابحث مباشرة عن الكورس أو صحاب الكورس المناسب
                   </p>
 
                   <form class="search-pill-box" data-form="catalog-search">
@@ -947,7 +947,7 @@ async function renderBrowse(query) {
     return;
   }
 
-  loadingPage("بنبحث عن الصاحب الكورسين والكورسات...");
+  loadingPage("بنبحث عن صحاب الكورسين والكورسات...");
 
   try {
     const classData = await api(
@@ -1006,7 +1006,7 @@ async function renderBrowse(query) {
     }
 
     const subjectChips = [
-      `<a class="filter-chip ${!subjectId ? "active" : ""}" href="#/browse?class_id=${e(classId)}">جميع الصاحب الكورسين</a>`,
+      `<a class="filter-chip ${!subjectId ? "active" : ""}" href="#/browse?class_id=${e(classId)}">جميع صحاب الكورسين</a>`,
 
       ...subjects.map(
         (sub) => `
@@ -1047,7 +1047,7 @@ async function renderBrowse(query) {
               <div class="decorated-heading">
                 <h1>صاحب الكورسو ${e(classData.name)}</h1>
                 <p>
-                  تعلّم مع نخبة من الصاحب الكورسين المتخصصين في جميع المواد الدراسية
+                  تعلّم مع نخبة من صحاب الكورسين المتخصصين في جميع المواد الدراسية
                 </p>
               </div>
 
@@ -1108,7 +1108,7 @@ async function renderBrowse(query) {
 }
 
 async function renderTeachers(query) {
-  loadingPage("جاري تحميل قائمة الصاحب الكورسين...");
+  loadingPage("جاري تحميل قائمة صحاب الكورسين...");
 
   try {
     const searchQ = (query.get("q") || "").trim().toLowerCase();
@@ -1144,7 +1144,7 @@ async function renderTeachers(query) {
     shell(`
           ${breadcrumb([
             { label: "الرئيسية", href: "/" },
-            { label: "الصاحب الكورسون" },
+            { label: "صحاب الكورسون" },
           ])}
 
           <section class="section-tight">
@@ -1153,7 +1153,7 @@ async function renderTeachers(query) {
               <div class="decorated-heading">
                 <h1>صاحب الكورسو منصة تمكين</h1>
                 <p>
-                  تعرّف على نخبة من المعلمين المعتمدين واختر الصاحب الكورس المناسب لمادتك
+                  تعرّف على نخبة من المعلمين المعتمدين واختر صحاب الكورس المناسب لمادتك
                 </p>
               </div>
 
@@ -1201,7 +1201,7 @@ async function renderTeachers(query) {
  */
 
 async function renderTeacherProfile(teacherId, query) {
-  loadingPage("جاري تحميل ملف الصاحب الكورس...");
+  loadingPage("جاري تحميل ملف صحاب الكورس...");
 
   try {
     const page = Math.max(1, Number(query.get("page") || 1));
@@ -1266,7 +1266,7 @@ async function renderTeacherProfile(teacherId, query) {
     shell(`
           ${breadcrumb([
             { label: "الرئيسية", href: "/" },
-            { label: "الصاحب الكورسون", href: "/teachers" },
+            { label: "صحاب الكورسون", href: "/teachers" },
             { label: teacherName },
           ])}
 
@@ -1307,7 +1307,7 @@ async function renderTeacherProfile(teacherId, query) {
                     data-action="scroll-teacher-courses"
                     aria-controls="teacher-courses-list"
                   >
-                    تصفح كورسات الصاحب الكورس
+                    تصفح كورسات لصاحب الكورس
                   </button>
 
                 </div>
@@ -1317,7 +1317,7 @@ async function renderTeacherProfile(teacherId, query) {
                 <div>
                   <h2>جميع كورسات ${e(teacherName)}</h2>
                   <p>
-                    كل الكورسات المنشورة والمتاحة لهذا الصاحب الكورس،
+                    كل الكورسات المنشورة والمتاحة لهذا صحاب الكورس،
                     في جميع الصفوف والمواد.
                   </p>
                 </div>
@@ -1340,9 +1340,9 @@ async function renderTeacherProfile(teacherId, query) {
                         )}
                       `
                   : emptyState(
-                      "لا توجد كورسات منشورة لهذا الصاحب الكورس حاليًا",
+                      "لا توجد كورسات منشورة لهذا صحاب الكورس حاليًا",
                       "قد لا يكون لديه كورسات نشطة ومتاحة للطلاب الآن.",
-                      `<a class="btn btn-soft mt-16" href="#/teachers">قائمة الصاحب الكورسين</a>`,
+                      `<a class="btn btn-soft mt-16" href="#/teachers">قائمة صحاب الكورسين</a>`,
                     )
               }
 
@@ -1601,7 +1601,7 @@ async function renderCourseDetail(courseId) {
                         lessonRows ||
                         emptyState(
                           "لسه مفيش دروس مضافة",
-                          "الصاحب الكورس هيضيف دروس الكورس قريبًا.",
+                          "صحاب الكورس هيضيف دروس الكورس قريبًا.",
                         )
                       }
                     </div>
@@ -1684,7 +1684,7 @@ async function renderLearningRoom(courseId, query) {
                 <div class="container">
                   ${emptyState(
                     "لا توجد دروس متاحة",
-                    "لم يضف الصاحب الكورس دروسًا لهذا الكورس بعد.",
+                    "لم يضف صحاب الكورس دروسًا لهذا الكورس بعد.",
                     `<a class="btn btn-primary mt-16" href="#/course/${e(courseId)}">العودة للكورس</a>`,
                   )}
                 </div>
@@ -2016,7 +2016,7 @@ async function renderAbout() {
             <div class="eyebrow">عن منصة تمكين</div>
             <h1>منصة تعليمية تبني طريقك للتميّز</h1>
             <p>
-              تمكين تجمع الطلاب بأفضل الصاحب الكورسين المعتمدين
+              تمكين تجمع الطلاب بأفضل صحاب الكورسين المعتمدين
               في بيئة منظمة، بسيطة، وآمنة.
             </p>
           </div>
@@ -2025,7 +2025,7 @@ async function renderAbout() {
             <article class="card">
               <h3>صاحب الكورسون معتمدون</h3>
               <p class="muted small-text">
-                تخضع طلبات الصاحب الكورسين لمراجعة إدارة المنصة
+                تخضع طلبات صحاب الكورسين لمراجعة إدارة المنصة
                 لضمان جودة المحتوى التعليمي.
               </p>
             </article>
@@ -2071,7 +2071,7 @@ async function renderContact() {
               <div class="eyebrow">الدعم والتواصل</div>
               <h1>تواصل مع فريق تمكين</h1>
               <p>
-                عندك استفسار عن الكورسات أو حسابات الصاحب الكورسين؟
+                عندك استفسار عن الكورسات أو حسابات صحاب الكورسين؟
                 ابعتلنا رسالتك.
               </p>
             </div>
@@ -2248,7 +2248,7 @@ async function renderAuth(type, query) {
                 <div class="notice warning" style="margin-bottom:16px">
                   <span>ⓘ</span>
                   <span>
-                    حساب الصاحب الكورس يحتاج موافقة إدارة المنصة
+                    حساب صحاب الكورس يحتاج موافقة إدارة المنصة
                     قبل إنشاء الكورسات والدروس.
                   </span>
                 </div>
@@ -2379,7 +2379,7 @@ async function renderProfile() {
                   <span>ⓘ</span>
 
                   <span>
-                    حالة اعتماد الصاحب الكورس:
+                    حالة اعتماد صحاب الكورس:
                     <strong>
                       ${e(statusLabel(state.user.approval_status))}
                     </strong>
@@ -4103,7 +4103,7 @@ async function renderAdminHome() {
                 ${teachers.pagination?.total_users ?? "—"}
               </strong>
 
-              <span class="stat-label">إجمالي الصاحب الكورسين</span>
+              <span class="stat-label">إجمالي صحاب الكورسين</span>
 
             </div>
 
@@ -4165,7 +4165,7 @@ async function renderAdminHome() {
 
                 <div class="action-item">
                   <span>
-                    <strong>طلبات الصاحب الكورسين</strong>
+                    <strong>طلبات صحاب الكورسين</strong>
                     <small>راجع الطلبات وانتقل للموافقة أو الرفض.</small>
                   </span>
 
@@ -4431,7 +4431,7 @@ async function renderAdminUsers(query) {
               <div>
                 <h2>المستخدمون</h2>
                 <p>
-                  إدارة الطلاب والصاحب الكورسين وحالات اعتماد التدريس.
+                  إدارة الطلاب وصحاب الكورسين وحالات اعتماد التدريس.
                 </p>
               </div>
 
@@ -4452,7 +4452,7 @@ async function renderAdminUsers(query) {
                         <tr>
                           <th>المستخدم</th>
                           <th>الدور</th>
-                          <th>اعتماد الصاحب الكورس</th>
+                          <th>اعتماد صحاب الكورس</th>
                           <th>الحساب</th>
                           <th>تاريخ التسجيل</th>
                           <th>الإجراءات</th>
@@ -4478,7 +4478,7 @@ async function renderAdminUsers(query) {
     shell(
       dashboard(
         "إدارة المستخدمين",
-        "راجع طلبات الصاحب الكورسين وتحكم في حالة الحسابات.",
+        "راجع طلبات صحاب الكورسين وتحكم في حالة الحسابات.",
         "/admin/users",
         content,
         ADMIN_NAV,
@@ -4853,7 +4853,7 @@ async function renderAdminCourses(query) {
                 `
                 : emptyState(
                     "لا توجد كورسات",
-                    "الكورسات التي ينشئها الصاحب الكورسون ستظهر هنا.",
+                    "الكورسات التي ينشئها صحاب الكورسون ستظهر هنا.",
                   )
             }
 
@@ -5079,7 +5079,7 @@ async function actionClick(button) {
 
         if (!section) {
           toast(
-            "قسم كورسات الصاحب الكورس غير موجود في الصفحة الحالية.",
+            "قسم كورسات صحاب الكورس غير موجود في الصفحة الحالية.",
             "error",
           );
           break;
@@ -5153,14 +5153,14 @@ async function actionClick(button) {
           method: "PATCH",
         });
 
-        toast("تم اعتماد الصاحب الكورس بنجاح.");
+        toast("تم اعتماد صحاب الكورس بنجاح.");
 
         await render();
 
         break;
 
       case "reject-teacher": {
-        const reason = window.prompt("اكتب سبب رفض طلب الصاحب الكورس:");
+        const reason = window.prompt("اكتب سبب رفض طلب صحاب الكورس:");
 
         if (reason === null) break;
 
@@ -5176,7 +5176,7 @@ async function actionClick(button) {
           },
         });
 
-        toast("تم رفض طلب الصاحب الكورس وتسجيل السبب.");
+        toast("تم رفض طلب صحاب الكورس وتسجيل السبب.");
 
         await render();
 
@@ -6121,7 +6121,7 @@ async function render() {
       return;
     }
 
-    toast("افتح ملف الصاحب الكورس أولًا لعرض كورساته.", "error");
+    toast("افتح ملف صحاب الكورس أولًا لعرض كورساته.", "error");
 
     return renderTeachers(query);
   }
