@@ -1151,7 +1151,7 @@ async function renderTeachers(query) {
             <div class="container">
 
               <div class="decorated-heading">
-                <h1>صاحب الكورسو منصة تمكين</h1>
+                <h1>صاحب كورسات منصة تمكين</h1>
                 <p>
                   تعرّف على نخبة من المعلمين المعتمدين واختر صحاب الكورس المناسب لمادتك
                 </p>
