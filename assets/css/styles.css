@@ -2036,3 +2036,156 @@ main { flex: 1; }
     min-height: 42px;
   }
 }
+/* ==========================================================================
+   Responsive Additions Only — Course Detail, Header, Breadcrumb & Mobile Fix
+   ========================================================================== */
+
+html,
+body,
+.app-shell,
+main {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.course-hero-card,
+.course-hero-info,
+.course-body-grid,
+.panel,
+.card {
+  min-width: 0;
+}
+
+.course-hero-preview {
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+
+.course-hero-preview-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+@media (max-width: 980px) {
+  .course-hero-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 22px;
+  }
+
+  .course-hero-preview-img {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 760px) {
+  .site-header {
+    width: 100%;
+  }
+
+  .header-inner {
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .brand-name small {
+    max-width: 165px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .breadcrumb {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 12px 0 4px;
+  }
+
+  .breadcrumb::-webkit-scrollbar {
+    display: none;
+  }
+
+  .breadcrumb a,
+  .breadcrumb strong,
+  .breadcrumb span.sep {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .course-hero-card {
+    padding: 18px 16px;
+    border-radius: 18px;
+    margin: 10px 0 20px;
+  }
+
+  .course-hero-info h1 {
+    font-size: 22px;
+  }
+
+  .pill-tags {
+    gap: 6px;
+  }
+
+  .pill-tag {
+    font-size: 11px;
+    padding: 4px 10px;
+  }
+
+  .course-hero-stats {
+    gap: 10px 14px;
+    font-size: 12px;
+  }
+
+  .course-hero-price {
+    font-size: 19px;
+    line-height: 1.4;
+  }
+
+  .course-hero-info .btn {
+    width: 100%;
+  }
+
+  .panel,
+  .card {
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .footer-links {
+    width: 100%;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    width: calc(100% - 24px);
+  }
+
+  .brand-name strong {
+    font-size: 17px;
+  }
+
+  .brand-name small {
+    max-width: 120px;
+    font-size: 9.5px;
+  }
+
+  .course-hero-preview-img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .course-hero-preview-caption {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+}
