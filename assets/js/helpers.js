@@ -185,14 +185,22 @@ export function booksStackImg() {
     `;
 }
 
-export function courseCoverImage(subjectName = "") {
-  const name = String(subjectName);
+export function courseCoverImage(subjectName = "", courseTitle = "") {
+  const text = `${subjectName || ""} ${courseTitle || ""}`;
 
-  if (/برمج|ويب|html|css|javascript|js|react|node|python|frontend|backend|code|dev/i.test(name)) {
+  if (
+    /برمج|ويب|تطبيق|بيانات|ذكاء|html|css|javascript|js|react|node|python|frontend|backend|code|dev|flutter/i.test(
+      text,
+    )
+  ) {
     return assetPath("course-math.jpg");
   }
 
-  if (/تصميم|مونتاج|فيديو|جرافيك|ui|ux|motion|photoshop|premiere|design|edit/i.test(name)) {
+  if (
+    /تصميم|مونتاج|فيديو|تصوير|كاميرا|إضاءة|اضاءة|جرافيك|فوتو|ui|ux|motion|photoshop|premiere|illustrator|figma|davinci|design|edit|photo|camera|video/i.test(
+      text,
+    )
+  ) {
     return assetPath("course-science.jpg");
   }
 
@@ -274,7 +282,7 @@ export function courseCard(course, options = {}) {
         <a class="course-cover" href="${targetHref}">
           ${badgeLabel ? `<span class="course-stage-pill">${escapeHtml(badgeLabel)}</span>` : ""}
           <img
-            src="${courseCoverImage(subject)}"
+            src="${courseCoverImage(subject, course?.title)}"
             alt="${escapeHtml(course?.title || subject)}"
             class="course-cover-img"
             loading="lazy"
