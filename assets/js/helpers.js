@@ -81,9 +81,9 @@ export function statusLabel(status) {
     failed: "مرفوضة",
     expired: "منتهية",
     refunded: "تم الاسترداد",
-    primary: "المرحلة الابتدائية",
-    preparatory: "المرحلة الإعدادية",
-    secondary: "المرحلة الثانوية",
+    primary: "المستوى المبتدئ",
+    preparatory: "المستوى المتوسط",
+    secondary: "المستوى المتقدم",
   };
 
   return labels[status] || status || "—";
@@ -169,7 +169,7 @@ export function heroIllustrationImg() {
   return `
       <img
         src="${assetPath("hero-student.jpg")}"
-        alt="طالب يدرس على منصة تمكين"
+        alt="متدرب يطوّر مهاراته على منصة تمكين"
         class="hero-illustration-img"
       />
     `;
@@ -179,7 +179,7 @@ export function booksStackImg() {
   return `
       <img
         src="${assetPath("books-cap.jpg")}"
-        alt="كتب وقبعة تخرج"
+        alt="مكتبة الكورسات والمسارات التدريبية"
         class="books-stack-img"
       />
     `;
@@ -188,11 +188,11 @@ export function booksStackImg() {
 export function courseCoverImage(subjectName = "") {
   const name = String(subjectName);
 
-  if (/رياض|حساب|هندس|جبر|math/i.test(name)) {
+  if (/برمج|ويب|html|css|javascript|js|react|node|python|frontend|backend|code|dev/i.test(name)) {
     return assetPath("course-math.jpg");
   }
 
-  if (/علوم|كيمياء|فيزياء|أحياء|science|chem|phys|bio/i.test(name)) {
+  if (/تصميم|مونتاج|فيديو|جرافيك|ui|ux|motion|photoshop|premiere|design|edit/i.test(name)) {
     return assetPath("course-science.jpg");
   }
 
@@ -222,117 +222,39 @@ export function teacherPhotoUrl(name = "", id = "") {
 export function stageIconSvg(stage) {
   if (stage === "primary") {
     return `
-          <svg
-            viewBox="0 0 64 64"
-            width="46"
-            height="46"
-            fill="none"
-            aria-hidden="true"
-          >
-            <rect
-              x="14"
-              y="18"
-              width="36"
-              height="32"
-              rx="8"
-              fill="#EFF6FF"
-              stroke="#132A4A"
-              stroke-width="2.5"
-            />
-
-            <path
-              d="M22 18V14C22 10.686 24.686 8 28 8H36C39.314 8 42 10.686 42 14V18"
-              stroke="#F5821F"
-              stroke-width="2.5"
-            />
-
-            <rect
-              x="22"
-              y="28"
-              width="20"
-              height="10"
-              rx="3"
-              fill="#F5821F"
-            />
+          <svg viewBox="0 0 64 64" width="46" height="46" fill="none" aria-hidden="true">
+            <rect x="14" y="18" width="36" height="32" rx="8" fill="#EFF6FF" stroke="#132A4A" stroke-width="2.5" />
+            <path d="M22 18V14C22 10.686 24.686 8 28 8H36C39.314 8 42 10.686 42 14V18" stroke="#F5821F" stroke-width="2.5" />
+            <rect x="22" y="28" width="20" height="10" rx="3" fill="#F5821F" />
           </svg>
         `;
   }
 
   if (stage === "preparatory") {
     return `
-          <svg
-            viewBox="0 0 64 64"
-            width="46"
-            height="46"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M12 16H29C30.657 16 32 17.343 32 19V48C32 46.343 30.657 45 29 45H12V16Z"
-              fill="#EFF6FF"
-              stroke="#132A4A"
-              stroke-width="2.5"
-            />
-
-            <path
-              d="M52 16H35C33.343 16 32 17.343 32 19V48C32 46.343 33.343 45 35 45H52V16Z"
-              fill="#FFF4EB"
-              stroke="#132A4A"
-              stroke-width="2.5"
-            />
-
-            <path
-              d="M38 26H46M38 33H46M18 26H26M18 33H26"
-              stroke="#F5821F"
-              stroke-width="2.5"
-              stroke-linecap="round"
-            />
+          <svg viewBox="0 0 64 64" width="46" height="46" fill="none" aria-hidden="true">
+            <path d="M12 16H29C30.657 16 32 17.343 32 19V48C32 46.343 30.657 45 29 45H12V16Z" fill="#EFF6FF" stroke="#132A4A" stroke-width="2.5" />
+            <path d="M52 16H35C33.343 16 32 17.343 32 19V48C32 46.343 33.343 45 35 45H52V16Z" fill="#FFF4EB" stroke="#132A4A" stroke-width="2.5" />
+            <path d="M38 26H46M38 33H46M18 26H26M18 33H26" stroke="#F5821F" stroke-width="2.5" stroke-linecap="round" />
           </svg>
         `;
   }
 
   return `
-      <svg
-        viewBox="0 0 64 64"
-        width="46"
-        height="46"
-        fill="none"
-        aria-hidden="true"
-      >
-        <path
-          d="M32 12L8 23L32 34L56 23L32 12Z"
-          fill="#132A4A"
-        />
-
-        <path
-          d="M16 28V42C16 42 23 48 32 48C41 48 48 42 48 42V28L32 35.5L16 28Z"
-          fill="#EFF6FF"
-          stroke="#132A4A"
-          stroke-width="2.5"
-        />
-
-        <path
-          d="M52 25V41"
-          stroke="#F5821F"
-          stroke-width="3"
-          stroke-linecap="round"
-        />
-
-        <circle
-          cx="52"
-          cy="43"
-          r="3.5"
-          fill="#F5821F"
-        />
+      <svg viewBox="0 0 64 64" width="46" height="46" fill="none" aria-hidden="true">
+        <path d="M32 12L8 23L32 34L56 23L32 12Z" fill="#132A4A" />
+        <path d="M16 28V42C16 42 23 48 32 48C41 48 48 42 48 42V28L32 35.5L16 28Z" fill="#EFF6FF" stroke="#132A4A" stroke-width="2.5" />
+        <path d="M52 25V41" stroke="#F5821F" stroke-width="3" stroke-linecap="round" />
+        <circle cx="52" cy="43" r="3.5" fill="#F5821F" />
       </svg>
     `;
 }
 
 export function courseCard(course, options = {}) {
   const courseId = course?._id;
-  const teacher = course?.teacher?.name || "صاحب الكورس معتمد";
+  const teacher = course?.teacher?.name || "مدرب معتمد";
   const teacherId = course?.teacher?._id || "";
-  const subject = course?.subject?.name || "مادة دراسية";
+  const subject = course?.subject?.name || "تخصص عملي";
   const className = course?.class?.name || "";
   const stage = statusLabel(course?.class?.education_stage);
   const badgeLabel = options.badgeText || className || stage;
@@ -341,7 +263,7 @@ export function courseCard(course, options = {}) {
     ? "btn btn-navy btn-rect btn-block"
     : "btn btn-outline-orange btn-rect btn-block";
 
-  const buttonText = options.owned ? "متابعة التعلّم ←" : "عرض الكورس ←";
+  const buttonText = options.owned ? "متابعة الكورس ←" : "عرض الكورس ←";
 
   const targetHref = options.owned
     ? `#/learn/${escapeHtml(courseId)}`
@@ -349,106 +271,68 @@ export function courseCard(course, options = {}) {
 
   return `
       <article class="course-card">
-
         <a class="course-cover" href="${targetHref}">
-
-          ${
-            badgeLabel
-              ? `<span class="course-stage-pill">${escapeHtml(badgeLabel)}</span>`
-              : ""
-          }
-
+          ${badgeLabel ? `<span class="course-stage-pill">${escapeHtml(badgeLabel)}</span>` : ""}
           <img
             src="${courseCoverImage(subject)}"
             alt="${escapeHtml(course?.title || subject)}"
             class="course-cover-img"
             loading="lazy"
           />
-
         </a>
 
         <div class="course-card-body">
-
           <a href="${targetHref}" class="course-title">
             ${escapeHtml(course?.title || "كورس بدون عنوان")}
           </a>
 
           <div class="course-teacher-line">
-
             <img
               src="${teacherPhotoUrl(teacher, teacherId)}"
               alt="${escapeHtml(teacher)}"
               class="avatar-photo"
               loading="lazy"
             />
-
             <span>${escapeHtml(teacher)}</span>
-
           </div>
 
           <div class="course-meta-row">
-
-            <span class="course-subject-tag">
-              ${escapeHtml(subject)}
-            </span>
-
-            <span class="course-price">
-              ${money(course?.price)}
-            </span>
-
+            <span class="course-subject-tag">${escapeHtml(subject)}</span>
+            <span class="course-price">${money(course?.price)}</span>
           </div>
 
           <a class="${buttonClass}" href="${targetHref}">
             ${buttonText}
           </a>
-
         </div>
-
       </article>
     `;
 }
 
 export function teacherCard(teacher, options = {}) {
   const teacherId = teacher?._id || "";
-  const name = teacher?.name || "صاحب الكورس معتمد";
-
-  const subjectName =
-    options.subjectName || teacher?.subjectName || "صاحب الكورس معتمد";
-
+  const name = teacher?.name || "مدرب معتمد";
+  const subjectName = options.subjectName || teacher?.subjectName || "مدرب معتمد";
   const profileHref = `#/teacher-profile/${escapeHtml(teacherId)}`;
 
   return `
       <article class="teacher-card-tamkeen">
-
         <div class="teacher-card-banner">
-
-          <span class="subject-badge">
-            ${escapeHtml(subjectName)}
-          </span>
-
+          <span class="subject-badge">${escapeHtml(subjectName)}</span>
           <img
             src="${teacherPhotoUrl(name, teacherId)}"
             alt="${escapeHtml(name)}"
             class="teacher-banner-img"
             loading="lazy"
           />
-
         </div>
 
         <div class="teacher-card-body">
-
           <h3>${escapeHtml(name)}</h3>
 
           <div class="teacher-card-meta">
-
             <span>${escapeHtml(subjectName)}</span>
-
-            ${
-              teacher?.coursesCount
-                ? `<span>· ${teacher.coursesCount} كورس</span>`
-                : ""
-            }
-
+            ${teacher?.coursesCount ? `<span>· ${teacher.coursesCount} كورس</span>` : ""}
           </div>
 
           <a
@@ -456,11 +340,9 @@ export function teacherCard(teacher, options = {}) {
             style="margin-top:auto"
             href="${profileHref}"
           >
-            عرض الصاحب الكورس
+            عرض ملف المدرب
           </a>
-
         </div>
-
       </article>
     `;
 }
@@ -474,7 +356,6 @@ export function pagination(data, currentPath, pageParam = "page") {
 
   const current = Number(meta.current_page || 1);
   const total = Number(meta.total_pages || 1);
-
   const buttons = [];
 
   if (current > 1) {
@@ -510,10 +391,7 @@ export function pagination(data, currentPath, pageParam = "page") {
 
 function withPage(path, page, pageParam) {
   const [base, queryString = ""] = path.split("?");
-
   const params = new URLSearchParams(queryString);
-
   params.set(pageParam, String(page));
-
   return `${base}?${params.toString()}`;
 }
