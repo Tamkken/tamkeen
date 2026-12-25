@@ -63,20 +63,20 @@ const state = {
 const STAGES = [
   {
     value: "primary",
-    title: "المرحلة الابتدائية",
-    subtitle: "تعلم الأساسيات وابنِ مستقبلك بثقة.",
+    title: "البرمجة وتطوير الويب",
+    subtitle: "تعلّم HTML و CSS و JavaScript وبناء التطبيقات من الصفر.",
     number: "01",
   },
   {
     value: "preparatory",
-    title: "المرحلة الإعدادية",
-    subtitle: "طوّر مهاراتك واستعد لمراحل تعليمية جديدة.",
+    title: "المونتاج وصناعة الفيديو",
+    subtitle: "احتراف القص والموشن جرافيك وهندسة الصوت والسرد البصري.",
     number: "02",
   },
   {
     value: "secondary",
-    title: "المرحلة الثانوية",
-    subtitle: "استعد لمستقبلك وحقق أفضل النتائج.",
+    title: "التصميم و UI/UX",
+    subtitle: "تصميم الهويات البصرية وواجهات المستخدم وتجربة الاستخدام.",
     number: "03",
   },
 ];
@@ -162,8 +162,8 @@ function stageTitle(stage) {
 function roleName(role) {
   return (
     {
-      student: "طالب",
-      teacher: "صاحب الكورس",
+      student: "متدرب",
+      teacher: "مدرب",
       admin: "مدير المنصة",
     }[role] || "مستخدم"
   );
@@ -200,7 +200,8 @@ function header() {
   const { path } = getPathAndQuery();
 
   const isActive = (target) =>
-    path === target || (target !== "/" && path.startsWith(target))
+    path === target ||
+    (!["/", "/teacher", "/admin"].includes(target) && path.startsWith(target))
       ? "active"
       : "";
 
@@ -209,7 +210,7 @@ function header() {
       ? `
           <a class="${isActive("/")}" href="#/">الرئيسية</a>
           <a class="${isActive("/catalog")}" href="#/catalog">الكورسات</a>
-          <a class="${isActive("/teachers")}" href="#/teachers">الصاحب الكورسون</a>
+          <a class="${isActive("/teachers")}" href="#/teachers">المدربون</a>
           <a class="${isActive("/student")}" href="#/student">لوحتي</a>
           <a class="${isActive("/student/courses")}" href="#/student/courses">كورساتي</a>
         `
@@ -217,8 +218,9 @@ function header() {
         ? `
               <a class="${isActive("/")}" href="#/">الرئيسية</a>
               <a class="${isActive("/catalog")}" href="#/catalog">تصفح المنصة</a>
-              <a class="${isActive("/teacher")}" href="#/teacher">لوحة الصاحب الكورس</a>
+              <a class="${isActive("/teacher")}" href="#/teacher">لوحة المدرب</a>
               <a class="${isActive("/teacher/courses")}" href="#/teacher/courses">كورساتي</a>
+              <a class="${isActive("/teacher/exams")}" href="#/teacher/exams">الامتحانات</a>
             `
         : user?.role === "admin"
           ? `
@@ -226,11 +228,12 @@ function header() {
                   <a class="${isActive("/admin/users")}" href="#/admin/users">المستخدمون</a>
                   <a class="${isActive("/admin/catalog")}" href="#/admin/catalog">الكتالوج</a>
                   <a class="${isActive("/admin/courses")}" href="#/admin/courses">الكورسات</a>
+                  <a class="${isActive("/admin/exams")}" href="#/admin/exams">الامتحانات</a>
                 `
           : `
                   <a class="${isActive("/")}" href="#/">الرئيسية</a>
                   <a class="${isActive("/catalog")}" href="#/catalog">الكورسات</a>
-                  <a class="${isActive("/teachers")}" href="#/teachers">الصاحب الكورسون</a>
+                  <a class="${isActive("/teachers")}" href="#/teachers">المدربون</a>
                   <a class="${isActive("/about")}" href="#/about">عن المنصة</a>
                   <a class="${isActive("/contact")}" href="#/contact">تواصل معنا</a>
                 `;
@@ -250,7 +253,7 @@ function header() {
             ${logoImg("brand-logo-img")}
             <span class="brand-name">
               <strong>تمكين</strong>
-              <small>منصة تمكين التعليمية</small>
+              <small>منصة تمكين للكورسات</small>
             </span>
           </a>
 
@@ -262,7 +265,7 @@ function header() {
             <input
               type="search"
               name="q"
-              placeholder="ابحث عن كورس أو صاحب الكورس..."
+              placeholder="ابحث عن كورس، أداة، أو مدرب..."
               aria-label="بحث"
             />
             <button type="submit" aria-label="بحث">⌕</button>
@@ -314,14 +317,14 @@ function footer() {
                 ${logoImg("brand-logo-img")}
                 <span class="brand-name">
                   <strong>تمكين</strong>
-                  <small>منصة تمكين التعليمية</small>
+                  <small>منصة تمكين للكورسات</small>
                 </span>
               </a>
 
               <p>
-                منصة تعليمية متكاملة تساعدك تلاقي الصاحب الكورس المناسب،
-                وتتعلم بخطوات واضحة في جميع المراحل الدراسية،
-                وتوصل لهدفك بثقة.
+                منصة تعليمية متكاملة تساعدك تلاقي اللمدرب المناسب،
+                تصميم UI/UX، وصناعة محتوى بخطوات تطبيقية،
+                ومشاريع حقيقية جاهزة للبورتفوليو.
               </p>
             </div>
 
@@ -329,16 +332,16 @@ function footer() {
 
               <div>
                 <strong>استكشف</strong>
-                <a href="#/catalog">المراحل الدراسية</a>
+                <a href="#/catalog">المسارات التدريبية</a>
                 <a href="#/catalog">الكورسات</a>
-                <a href="#/teachers">الصاحب الكورسون</a>
+                <a href="#/teachers">المدربون</a>
               </div>
 
               <div>
                 <strong>المنصة</strong>
                 <a href="#/about">عن تمكين</a>
                 <a href="#/contact">تواصل معنا</a>
-                <a href="#/register?role=teacher">انضم كصاحب الكورس</a>
+                <a href="#/register?role=teacher">انضم كمدرب</a>
               </div>
 
               <div>
@@ -353,7 +356,7 @@ function footer() {
 
           <div class="footer-bottom">
             <span>© ${new Date().getFullYear()} منصة تمكين — جميع الحقوق محفوظة</span>
-            <span>صُنع للتعلّم، وصُمّم للتميّز.</span>
+            <span>تعلّم بالبناء، وتميّز بالتطبيق.</span>
           </div>
 
         </div>
@@ -487,14 +490,16 @@ const STUDENT_NAV = [
 const TEACHER_NAV = [
   { path: "/teacher", label: "نظرة عامة", icon: "⌂" },
   { path: "/teacher/courses", label: "إدارة الكورسات", icon: "▣" },
+  { path: "/teacher/exams", label: "إدارة الامتحانات", icon: "✓" },
   { path: "/teacher/courses/new", label: "إنشاء كورس", icon: "+" },
 ];
 
 const ADMIN_NAV = [
   { path: "/admin", label: "نظرة عامة", icon: "⌂" },
   { path: "/admin/users", label: "إدارة المستخدمين", icon: "♙" },
-  { path: "/admin/catalog", label: "المراحل والمواد", icon: "▦" },
+  { path: "/admin/catalog", label: "المسارات والتخصصات", icon: "▦" },
   { path: "/admin/courses", label: "إدارة الكورسات", icon: "▣" },
+  { path: "/admin/exams", label: "إدارة الامتحانات", icon: "✓" },
 ];
 
 function extractUniqueTeachers(courses = []) {
@@ -509,7 +514,7 @@ function extractUniqueTeachers(courses = []) {
       map.set(id, {
         _id: id,
         name: course.teacher.name,
-        subjectName: course.subject?.name || "صاحب الكورس معتمد",
+        subjectName: course.subject?.name || "مدرب معتمد",
         classId: course.class?._id || "",
         subjectId: course.subject?._id || "",
         coursesCount: 1,
@@ -569,7 +574,7 @@ async function renderHome() {
         <a
           class="btn btn-navy"
           href="#/catalog?stage=${stage.value}"
-        >استكشف المرحلة</a>
+        >استكشف المسار</a>
       </article>
     `,
   ).join("");
@@ -579,15 +584,15 @@ async function renderHome() {
         <div class="container hero-tamkeen-grid">
 
           <div>
-            <span class="hero-eyebrow">✦ اكتشف مسارك التعليمي</span>
+            <span class="hero-eyebrow">✦ اكتشف مسارك المهني</span>
 
             <h1>
-              ابدأ رحلتك التعليمية<br />
+              ابدأ رحلتك العملية<br />
               <span>من هنا</span>
             </h1>
 
             <p>
-              اختار مرحلتك الدراسية واكتشف أفضل الصاحب الكورسين والكورسات المناسبة لك
+              اختار مسارك التدريبي واكتشف أفضل المدربين والكورسات المناسبة لك
               في مكان واحد منظم وسهل.
             </p>
 
@@ -597,9 +602,9 @@ async function renderHome() {
               </a>
 
               <a
-                href="#/catalog?stage=preparatory"
+                href="#/catalog?stage=primary"
                 class="text-link"
-              >تصفح المراحل</a>
+              >تصفح المسارات</a>
             </div>
           </div>
 
@@ -614,9 +619,9 @@ async function renderHome() {
         <div class="container">
 
           <div class="section-head center">
-            <div class="eyebrow">اكتشف مسارك التعليمي</div>
-            <h2>المراحل التعليمية</h2>
-            <p>محتوى تعليمي متكامل ومرتب يناسب كل مرحلة دراسية.</p>
+            <div class="eyebrow">اكتشف مسارك المهني</div>
+            <h2>المسارات التدريبية</h2>
+            <p>مسارات عملية متدرجة من الأساسيات لحد بناء بورتفوليو جاهز.</p>
           </div>
 
           <div class="stage-grid">
@@ -633,7 +638,7 @@ async function renderHome() {
 
             <div class="discovery-banner-copy">
               <h2>اكتشف <span>كورساتنا</span></h2>
-              <p>محتوى تعليمي مميز في جميع المراحل الدراسية</p>
+              <p>كورسات عملية في البرمجة، المونتاج، التصميم، وصناعة المحتوى</p>
 
               <form class="search-pill-box" data-form="global-search">
                 <span class="search-icon">⌕</span>
@@ -661,7 +666,7 @@ async function renderHome() {
               : emptyState(
                   "الكورسات هتظهر هنا قريبًا",
                   "لسه مفيش كورسات متاحة حاليًا.",
-                  `<a class="btn btn-primary mt-16" href="#/catalog">تصفح المراحل</a>`,
+                  `<a class="btn btn-primary mt-16" href="#/catalog">تصفح المسارات</a>`,
                 )
           }
 
@@ -673,12 +678,12 @@ async function renderHome() {
 
           <div class="section-head">
             <div>
-              <h2>صاحب الكورسونا <span>المتميزون</span></h2>
-              <p>مع نخبة من أفضل المعلمين المعتمدين في مختلف التخصصات</p>
+              <h2>مدربونا <span>المتميزون</span></h2>
+              <p>مع نخبة من أفضل المدربين المعتمدين في البرمجة والمونتاج والتصميم</p>
             </div>
 
             <a class="text-link" href="#/teachers">
-              عرض جميع الصاحب الكورسين ←
+              عرض جميع المدربين ←
             </a>
           </div>
 
@@ -686,9 +691,9 @@ async function renderHome() {
             teacherCards
               ? `<div class="teacher-grid">${teacherCards}</div>`
               : emptyState(
-                  "الصاحب الكورسون المعتمدون",
-                  "سيظهر الصاحب الكورسون هنا بمجرد نشر كورساتهم.",
-                  `<a class="btn btn-soft mt-16" href="#/register?role=teacher">انضم كصاحب الكورس</a>`,
+                  "المدربون المعتمدون",
+                  "سيظهر المدربون هنا بمجرد نشر كورساتهم.",
+                  `<a class="btn btn-soft mt-16" href="#/register?role=teacher">انضم كمدرب</a>`,
                 )
           }
 
@@ -700,7 +705,7 @@ async function renderHome() {
 }
 
 async function renderCatalog(query) {
-  loadingPage("بنجهز المراحل والصفوف الدراسية...");
+  loadingPage("بنجهز المسارات والتخصصات...");
 
   try {
     const selectedStage = query.get("stage") || "";
@@ -735,7 +740,7 @@ async function renderCatalog(query) {
                 <h3>${e(classItem.name)}</h3>
 
                 <p>
-                  جميع المواد والصاحب الكورسين والكورسات الخاصة بـ
+                  جميع التخصصات والمدربين والكورسات الخاصة بـ
                   ${e(classItem.name)}
                   (${(classItem.subjects || []).length} مادة).
                 </p>
@@ -743,7 +748,7 @@ async function renderCatalog(query) {
                 <a
                   class="btn btn-primary"
                   href="#/browse?class_id=${e(classItem._id)}"
-                >استكشف الصف</a>
+                >استكشف المسار</a>
 
               </article>
             `,
@@ -763,7 +768,7 @@ async function renderCatalog(query) {
                   <div class="stage-banner-box">
                     <h1>${e(stageName)}</h1>
                     <p>
-                      اختر صفك الدراسي للوصول إلى الصاحب الكورسين والمواد
+                      اختر مستواك أو تخصصك للوصول إلى المدربين والتخصصات
                       والكورسات المناسبة لك.
                     </p>
                   </div>
@@ -772,9 +777,9 @@ async function renderCatalog(query) {
                     gradeCards
                       ? `<div class="stage-grid">${gradeCards}</div>`
                       : emptyState(
-                          "لا توجد صفوف في هذه المرحلة",
+                          "لا توجد مسارات فرعية في هذا المسار",
                           "جرّب اختيار مرحلة دراسية أخرى.",
-                          `<a class="btn btn-primary mt-16" href="#/catalog">كل المراحل</a>`,
+                          `<a class="btn btn-primary mt-16" href="#/catalog">كل المسارات</a>`,
                         )
                   }
 
@@ -786,7 +791,7 @@ async function renderCatalog(query) {
     }
 
     const stageChips = [
-      `<a class="filter-chip active" href="#/catalog">كل المراحل</a>`,
+      `<a class="filter-chip active" href="#/catalog">كل المسارات</a>`,
       ...STAGES.map(
         (item) => `
               <a
@@ -837,7 +842,7 @@ async function renderCatalog(query) {
               <a
                 class="btn btn-navy btn-sm"
                 href="#/browse?class_id=${e(classItem._id)}"
-              >عرض الصاحب الكورسين</a>
+              >عرض المدربين</a>
             </div>
 
             <div class="subject-chips">
@@ -853,7 +858,7 @@ async function renderCatalog(query) {
                   )
                   .join("") ||
                 `
-                <span class="muted small-text">لا توجد مواد</span>
+                <span class="muted small-text">لا توجد تخصصات</span>
               `
               }
             </div>
@@ -877,7 +882,7 @@ async function renderCatalog(query) {
                 <div class="discovery-banner-copy">
                   <h1>تصفح <span>الكورسات</span> والمراحل</h1>
                   <p>
-                    اختار مرحلتك أو ابحث مباشرة عن الكورس أو الصاحب الكورس المناسب
+                    اختار مرحلتك أو ابحث مباشرة عن الكورس أو اللمدرب المناسب
                   </p>
 
                   <form class="search-pill-box" data-form="catalog-search">
@@ -886,7 +891,7 @@ async function renderCatalog(query) {
                       type="search"
                       name="q"
                       value="${e(searchQuery)}"
-                      placeholder="ابحث عن كورس، مادة، أو صاحب الكورس..."
+                      placeholder="ابحث عن كورس، تخصص، أداة، أو مدرب..."
                     />
                   </form>
                 </div>
@@ -919,13 +924,13 @@ async function renderCatalog(query) {
 
               <div class="section-head mt-24" style="margin-top:46px">
                 <div>
-                  <div class="eyebrow">المراحل والصفوف</div>
-                  <h2>تصفح حسب الصف والمادة</h2>
+                  <div class="eyebrow">المسارات والتخصصات</div>
+                  <h2>تصفح حسب المسار والتخصص</h2>
                 </div>
               </div>
 
               <div class="class-admin-grid">
-                ${classCards || emptyState("لا توجد صفوف", "لم يتم إضافة صفوف دراسية بعد.")}
+                ${classCards || emptyState("لا توجد مسارات فرعية", "لم يتم إضافة مسارات فرعية بعد.")}
               </div>
 
             </div>
@@ -947,7 +952,7 @@ async function renderBrowse(query) {
     return;
   }
 
-  loadingPage("بنبحث عن الصاحب الكورسين والكورسات...");
+  loadingPage("بنبحث عن المدربين والكورسات...");
 
   try {
     const classData = await api(
@@ -985,7 +990,7 @@ async function renderBrowse(query) {
 
       teachers = teachersFromApi.map((t) => ({
         ...t,
-        subjectName: activeSub?.name || "صاحب الكورس معتمد",
+        subjectName: activeSub?.name || "مدرب معتمد",
         classId,
         subjectId,
       }));
@@ -1006,7 +1011,7 @@ async function renderBrowse(query) {
     }
 
     const subjectChips = [
-      `<a class="filter-chip ${!subjectId ? "active" : ""}" href="#/browse?class_id=${e(classId)}">جميع الصاحب الكورسين</a>`,
+      `<a class="filter-chip ${!subjectId ? "active" : ""}" href="#/browse?class_id=${e(classId)}">جميع المدربين</a>`,
 
       ...subjects.map(
         (sub) => `
@@ -1045,9 +1050,9 @@ async function renderBrowse(query) {
             <div class="container">
 
               <div class="decorated-heading">
-                <h1>صاحب الكورسو ${e(classData.name)}</h1>
+                <h1>مدربو ${e(classData.name)}</h1>
                 <p>
-                  تعلّم مع نخبة من الصاحب الكورسين المتخصصين في جميع المواد الدراسية
+                  تعلّم مع نخبة من المدربين المتخصصين في جميع التخصصات الدراسية
                 </p>
               </div>
 
@@ -1064,7 +1069,7 @@ async function renderBrowse(query) {
                     type="search"
                     name="q"
                     value="${e(query.get("q") || "")}"
-                    placeholder="ابحث عن صاحب الكورس أو مادة..."
+                    placeholder="ابحث عن مدرب أو تخصص..."
                   />
                 </form>
 
@@ -1078,9 +1083,9 @@ async function renderBrowse(query) {
                 teacherCards
                   ? `<div class="teacher-grid">${teacherCards}</div>`
                   : emptyState(
-                      "مفيش صاحب الكورسين مطابقين حاليًا",
+                      "مفيش مدربين مطابقين حاليًا",
                       "جرّب اختيار مادة تانية أو مسح كلمة البحث.",
-                      `<a class="btn btn-soft mt-16" href="#/browse?class_id=${e(classId)}">عرض كل المواد</a>`,
+                      `<a class="btn btn-soft mt-16" href="#/browse?class_id=${e(classId)}">عرض كل التخصصات</a>`,
                     )
               }
 
@@ -1108,7 +1113,7 @@ async function renderBrowse(query) {
 }
 
 async function renderTeachers(query) {
-  loadingPage("جاري تحميل قائمة الصاحب الكورسين...");
+  loadingPage("جاري تحميل قائمة المدربين...");
 
   try {
     const searchQ = (query.get("q") || "").trim().toLowerCase();
@@ -1144,16 +1149,16 @@ async function renderTeachers(query) {
     shell(`
           ${breadcrumb([
             { label: "الرئيسية", href: "/" },
-            { label: "الصاحب الكورسون" },
+            { label: "المدربون" },
           ])}
 
           <section class="section-tight">
             <div class="container">
 
               <div class="decorated-heading">
-                <h1>صاحب الكورسو منصة تمكين</h1>
+                <h1>مدربو منصة تمكين</h1>
                 <p>
-                  تعرّف على نخبة من المعلمين المعتمدين واختر الصاحب الكورس المناسب لمادتك
+                  تعرّف على نخبة من المدربين المعتمدين واختر اللمدرب المناسب لمادتك
                 </p>
               </div>
 
@@ -1166,12 +1171,12 @@ async function renderTeachers(query) {
                     type="search"
                     name="q"
                     value="${e(query.get("q") || "")}"
-                    placeholder="ابحث عن صاحب الكورس أو مادة..."
+                    placeholder="ابحث عن مدرب أو تخصص..."
                   />
                 </form>
 
                 <span class="muted small-text">
-                  ${teachers.length} صاحب الكورس متاح
+                  ${teachers.length} مدرب متاح
                 </span>
 
               </div>
@@ -1180,7 +1185,7 @@ async function renderTeachers(query) {
                 cards
                   ? `<div class="teacher-grid">${cards}</div>`
                   : emptyState(
-                      "لا يوجد صاحب الكورسون مطابقون",
+                      "لا يوجد مدربون مطابقون",
                       "جرّب البحث باسم آخر أو تصفح الكورسات.",
                       `<a class="btn btn-primary mt-16" href="#/catalog">تصفح الكورسات</a>`,
                     )
@@ -1201,7 +1206,7 @@ async function renderTeachers(query) {
  */
 
 async function renderTeacherProfile(teacherId, query) {
-  loadingPage("جاري تحميل ملف الصاحب الكورس...");
+  loadingPage("جاري تحميل ملف المدرب...");
 
   try {
     const page = Math.max(1, Number(query.get("page") || 1));
@@ -1222,7 +1227,7 @@ async function renderTeacherProfile(teacherId, query) {
     );
 
     const sample = courses[0];
-    const teacherName = sample?.teacher?.name || "صاحب الكورس معتمد";
+    const teacherName = sample?.teacher?.name || "مدرب معتمد";
 
     const subjectNames = [
       ...new Set(courses.map((course) => course.subject?.name).filter(Boolean)),
@@ -1242,14 +1247,14 @@ async function renderTeacherProfile(teacherId, query) {
     ];
 
     const specializationText = subjectNames.length
-      ? `صاحب الكورس ${subjectNames.join("، ")}`
-      : "صاحب الكورس معتمد";
+      ? `مدرب ${subjectNames.join("، ")}`
+      : "مدرب معتمد";
 
     const classText =
       classNames.length === 1
         ? classNames[0]
         : classNames.length > 1
-          ? "عدة صفوف دراسية"
+          ? "عدة مسارات فرعية"
           : "";
 
     const stageText =
@@ -1266,7 +1271,7 @@ async function renderTeacherProfile(teacherId, query) {
     shell(`
           ${breadcrumb([
             { label: "الرئيسية", href: "/" },
-            { label: "الصاحب الكورسون", href: "/teachers" },
+            { label: "المدربون", href: "/teachers" },
             { label: teacherName },
           ])}
 
@@ -1291,8 +1296,8 @@ async function renderTeacherProfile(teacherId, query) {
                   </div>
 
                   <p class="teacher-profile-bio">
-                    صاحب الكورس معتمد على منصة تمكين يقدم شروحات مبسطة ومنظمة
-                    تساعد الطلاب على الفهم العميق والتفوق الدراسي.
+                    مدرب معتمد على منصة تمكين يقدم شروحات مبسطة ومنظمة
+                    تساعد المتدربين على الفهم العميق وبناء مشاريع حقيقية.
                   </p>
 
                   <div class="teacher-profile-stats">
@@ -1307,7 +1312,7 @@ async function renderTeacherProfile(teacherId, query) {
                     data-action="scroll-teacher-courses"
                     aria-controls="teacher-courses-list"
                   >
-                    تصفح كورسات الصاحب الكورس
+                    تصفح كورسات اللمدرب
                   </button>
 
                 </div>
@@ -1317,8 +1322,8 @@ async function renderTeacherProfile(teacherId, query) {
                 <div>
                   <h2>جميع كورسات ${e(teacherName)}</h2>
                   <p>
-                    كل الكورسات المنشورة والمتاحة لهذا الصاحب الكورس،
-                    في جميع الصفوف والمواد.
+                    كل الكورسات المنشورة والمتاحة لهذا اللمدرب،
+                    في جميع المسارات والتخصصات.
                   </p>
                 </div>
 
@@ -1340,9 +1345,9 @@ async function renderTeacherProfile(teacherId, query) {
                         )}
                       `
                   : emptyState(
-                      "لا توجد كورسات منشورة لهذا الصاحب الكورس حاليًا",
-                      "قد لا يكون لديه كورسات نشطة ومتاحة للطلاب الآن.",
-                      `<a class="btn btn-soft mt-16" href="#/teachers">قائمة الصاحب الكورسين</a>`,
+                      "لا توجد كورسات منشورة لهذا اللمدرب حاليًا",
+                      "قد لا يكون لديه كورسات نشطة ومتاحة للمتدربين الآن.",
+                      `<a class="btn btn-soft mt-16" href="#/teachers">قائمة المدربين</a>`,
                     )
               }
 
@@ -1367,14 +1372,14 @@ async function renderCourseDetail(courseId) {
       (lesson) => !lesson.is_free && lesson.can_watch,
     );
 
-    const subjectName = course.subject?.name || "مادة دراسية";
+    const subjectName = course.subject?.name || "تخصص";
     const className = course.class?.name || "";
 
     const stageName = course.class?.education_stage
       ? stageTitle(course.class.education_stage)
       : "";
 
-    const teacherName = course.teacher?.name || "صاحب الكورس معتمد";
+    const teacherName = course.teacher?.name || "مدرب معتمد";
     const teacherId = course.teacher?._id || "";
 
     const accessDurationText =
@@ -1408,7 +1413,7 @@ async function renderCourseDetail(courseId) {
                     `
           : `
                       <span class="badge badge-warning">
-                        الاشتراك متاح لحسابات الطلاب فقط
+                        الاشتراك متاح لحسابات المتدربين فقط
                       </span>
                     `;
 
@@ -1570,7 +1575,7 @@ async function renderCourseDetail(courseId) {
                       </li>
                       <li>
                         <b>✓</b>
-                        تسلسل واضح للمنهج خطوة بخطوة
+                        تسلسل واضح وتطبيق عملي خطوة بخطوة
                       </li>
                       <li>
                         <b>✓</b>
@@ -1587,7 +1592,7 @@ async function renderCourseDetail(courseId) {
 
                     <div class="panel-title">
                       <div>
-                        <h2>محتوى الكورس (المنهج الدراسي)</h2>
+                        <h2>محتوى الكورس (المحاور والدروس)</h2>
                         <p>${lessons.length} درس مرتب</p>
                       </div>
 
@@ -1601,7 +1606,7 @@ async function renderCourseDetail(courseId) {
                         lessonRows ||
                         emptyState(
                           "لسه مفيش دروس مضافة",
-                          "الصاحب الكورس هيضيف دروس الكورس قريبًا.",
+                          "اللمدرب هيضيف دروس الكورس قريبًا.",
                         )
                       }
                     </div>
@@ -1621,7 +1626,7 @@ async function renderCourseDetail(courseId) {
                     />
 
                     <h3>${e(teacherName)}</h3>
-                    <p>صاحب الكورس ${e(subjectName)}</p>
+                    <p>مدرب ${e(subjectName)}</p>
 
                     ${
                       teacherId
@@ -1629,7 +1634,7 @@ async function renderCourseDetail(courseId) {
                       <a
                         class="btn btn-soft btn-rect btn-block btn-sm"
                         href="#/teacher-profile/${e(teacherId)}"
-                      >عرض الملف الشخصي للصاحب الكورس</a>
+                      >عرض الملف الشخصي لللمدرب</a>
                     `
                         : ""
                     }
@@ -1684,7 +1689,7 @@ async function renderLearningRoom(courseId, query) {
                 <div class="container">
                   ${emptyState(
                     "لا توجد دروس متاحة",
-                    "لم يضف الصاحب الكورس دروسًا لهذا الكورس بعد.",
+                    "لم يضف اللمدرب دروسًا لهذا الكورس بعد.",
                     `<a class="btn btn-primary mt-16" href="#/course/${e(courseId)}">العودة للكورس</a>`,
                   )}
                 </div>
@@ -1735,6 +1740,18 @@ async function renderLearningRoom(courseId, query) {
 
       if (err.status !== 409) {
         toast(err.message || "تعذر تحميل بيانات تشغيل الدرس", "error");
+      }
+    }
+
+    let currentLessonExam = null;
+    if (state.user?.role === "student") {
+      try {
+        const lessonExams = await api(
+          `/api/exams/get_lesson_exams/${encodeURIComponent(currentLesson._id)}?page=1&limit=1`,
+        );
+        currentLessonExam = lessonExams?.exams?.[0] || null;
+      } catch {
+        // A student without an active subscription must not receive exam data.
       }
     }
 
@@ -1888,7 +1905,7 @@ async function renderLearningRoom(courseId, query) {
                       <h2>${e(currentLesson.title)}</h2>
 
                       <p>
-                        ${e(course.teacher?.name || "صاحب الكورس معتمد")}
+                        ${e(course.teacher?.name || "مدرب معتمد")}
                         · ${e(course.subject?.name || "")}
                         · ${e(course.class?.name || "")}
                       </p>
@@ -1918,7 +1935,7 @@ async function renderLearningRoom(courseId, query) {
                             href="#/learn/${e(courseId)}?lesson=${e(prevLesson._id)}"
                           >→ الدرس السابق</a>
                         `
-                        : `<span class="muted small-text">بداية المنهج</span>`
+                        : `<span class="muted small-text">بداية الكورس</span>`
                     }
 
                     ${
@@ -1947,6 +1964,19 @@ async function renderLearningRoom(courseId, query) {
                   </div>
 
                 </div>
+
+                ${currentLessonExam ? `
+                  <div class="panel student-lesson-exam-panel">
+                    <div class="student-lesson-exam-copy">
+                      <span class="exam-list-icon">✓</span>
+                      <div>
+                        <h3>${e(currentLessonExam.title)}</h3>
+                        <p>${Number(currentLessonExam.questions?.length || 0)} سؤال · ${Number(currentLessonExam.duration_minutes || 0)} دقيقة · ${Number(currentLessonExam.total_points || 0)} درجة</p>
+                      </div>
+                    </div>
+                    <a class="btn btn-primary btn-sm" href="#/student/exams/${e(currentLessonExam._id)}">عرض الامتحان</a>
+                  </div>
+                ` : ""}
 
                 <div class="panel">
 
@@ -2016,16 +2046,16 @@ async function renderAbout() {
             <div class="eyebrow">عن منصة تمكين</div>
             <h1>منصة تعليمية تبني طريقك للتميّز</h1>
             <p>
-              تمكين تجمع الطلاب بأفضل الصاحب الكورسين المعتمدين
+              تمكين تجمع المتدربين بأفضل المدربين المعتمدين
               في بيئة منظمة، بسيطة، وآمنة.
             </p>
           </div>
 
           <div class="stage-grid">
             <article class="card">
-              <h3>صاحب الكورسون معتمدون</h3>
+              <h3>مدربون معتمدون</h3>
               <p class="muted small-text">
-                تخضع طلبات الصاحب الكورسين لمراجعة إدارة المنصة
+                تخضع طلبات المدربين لمراجعة إدارة المنصة
                 لضمان جودة المحتوى التعليمي.
               </p>
             </article>
@@ -2071,7 +2101,7 @@ async function renderContact() {
               <div class="eyebrow">الدعم والتواصل</div>
               <h1>تواصل مع فريق تمكين</h1>
               <p>
-                عندك استفسار عن الكورسات أو حسابات الصاحب الكورسين؟
+                عندك استفسار عن الكورسات أو حسابات المدربين؟
                 ابعتلنا رسالتك.
               </p>
             </div>
@@ -2218,7 +2248,7 @@ async function renderAuth(type, query) {
                       <label for="role-student">
                         <span class="role-icon">♙</span>
                         <span>
-                          <strong>طالب</strong>
+                          <strong>متدرب</strong>
                           <small>تصفح واشترك في الكورسات</small>
                         </span>
                       </label>
@@ -2236,7 +2266,7 @@ async function renderAuth(type, query) {
                       <label for="role-teacher">
                         <span class="role-icon">▤</span>
                         <span>
-                          <strong>صاحب الكورس</strong>
+                          <strong>مدرب</strong>
                           <small>قدّم محتواك بعد اعتماد الحساب</small>
                         </span>
                       </label>
@@ -2248,7 +2278,7 @@ async function renderAuth(type, query) {
                 <div class="notice warning" style="margin-bottom:16px">
                   <span>ⓘ</span>
                   <span>
-                    حساب الصاحب الكورس يحتاج موافقة إدارة المنصة
+                    حساب اللمدرب يحتاج موافقة إدارة المنصة
                     قبل إنشاء الكورسات والدروس.
                   </span>
                 </div>
@@ -2379,7 +2409,7 @@ async function renderProfile() {
                   <span>ⓘ</span>
 
                   <span>
-                    حالة اعتماد الصاحب الكورس:
+                    حالة اعتماد اللمدرب:
                     <strong>
                       ${e(statusLabel(state.user.approval_status))}
                     </strong>
@@ -3303,7 +3333,7 @@ async function renderTeacherHome() {
                 <div class="action-item">
                   <span>
                     <strong>إنشاء كورس جديد</strong>
-                    <small>حدد الصف والمادة والسعر.</small>
+                    <small>حدد المسار والتخصص والسعر.</small>
                   </span>
 
                   <a
@@ -3446,7 +3476,7 @@ async function renderTeacherCourses(query) {
                 `
                 : emptyState(
                     "لسه معندكش كورسات",
-                    "أنشئ أول كورس وحدد الصف والمادة والسعر.",
+                    "أنشئ أول كورس وحدد المسار والتخصص والسعر.",
                     `<a class="btn btn-primary mt-16" href="#/teacher/courses/new">إنشاء كورس</a>`,
                   )
             }
@@ -3480,7 +3510,7 @@ async function loadClassesForForms() {
 
 function classOptions(classes, selectedId = "") {
   return `
-      <option value="">اختار الصف الدراسي</option>
+      <option value="">اختر المسار التدريبي</option>
 
       ${classes
         .map(
@@ -3503,7 +3533,7 @@ function subjectOptions(classes, classId, selectedId = "") {
   const subjects = selected?.subjects || [];
 
   return `
-      <option value="">اختار المادة</option>
+      <option value="">اختر التخصص</option>
 
       ${subjects
         .map(
@@ -3568,7 +3598,7 @@ async function renderCourseForm(courseId = null) {
                     maxlength="150"
                     value="${e(course?.title || "")}"
                     required
-                    placeholder="مثال: أساسيات الرياضيات"
+                    placeholder="مثال: أساسيات البرمجة بـ JavaScript"
                   />
                 </div>
 
@@ -3585,7 +3615,7 @@ async function renderCourseForm(courseId = null) {
                 </div>
 
                 <div class="field">
-                  <label>الصف الدراسي</label>
+                  <label>المسار الفرعي / المستوى</label>
 
                   <select name="class_id" id="course-class" required>
                     ${classOptions(classes, course?.class?._id || "")}
@@ -3605,18 +3635,18 @@ async function renderCourseForm(courseId = null) {
                 </div>
 
                 <div class="field">
-                  <label>الترم (اختياري)</label>
+                  <label>المستوى (اختياري)</label>
 
                   <input
                     name="term"
                     maxlength="50"
                     value="${e(course?.term || "")}"
-                    placeholder="الترم الأول"
+                    placeholder="مبتدئ / متوسط / متقدم"
                   />
                 </div>
 
                 <div class="field">
-                  <label>السنة الدراسية (اختياري)</label>
+                  <label>تاريخ الإصدار / الدفعة (اختياري)</label>
 
                   <input
                     name="academic_year"
@@ -3698,18 +3728,447 @@ async function renderCourseForm(courseId = null) {
   }
 }
 
+function relatedDocumentId(value) {
+  if (!value) return "";
+  if (typeof value === "object") {
+    return String(value._id || value.id || "");
+  }
+  return String(value);
+}
+
+async function fetchAllPaginatedItems(endpoint, collectionKey, limit = 100) {
+  const firstPage = await api(`${endpoint}?page=1&limit=${limit}`);
+  const totalPages = Math.max(1, Number(firstPage?.pagination?.total_pages || 1));
+  const pageRequests = [];
+
+  for (let page = 2; page <= totalPages; page += 1) {
+    pageRequests.push(api(`${endpoint}?page=${page}&limit=${limit}`));
+  }
+
+  const remainingPages = await Promise.all(pageRequests);
+
+  return [firstPage, ...remainingPages].flatMap((result) =>
+    Array.isArray(result?.[collectionKey]) ? result[collectionKey] : [],
+  );
+}
+
+async function buildExamReferenceMaps(exams, courses, role) {
+  const courseMap = new Map(
+    (courses || []).map((course) => [String(course._id), course]),
+  );
+  const courseIds = [
+    ...new Set((exams || []).map((exam) => relatedDocumentId(exam.course)).filter(Boolean)),
+  ];
+
+  const missingCourseIds = courseIds.filter((id) => !courseMap.has(id));
+  await Promise.all(
+    missingCourseIds.map(async (courseId) => {
+      const endpoint = role === "admin"
+        ? `/api/courses/admin/get_course/${encodeURIComponent(courseId)}`
+        : `/api/courses/get_my_course/${encodeURIComponent(courseId)}`;
+
+      try {
+        const course = await api(endpoint);
+        if (course?._id) courseMap.set(String(course._id), course);
+      } catch {
+        // Some old or archived course records may no longer be available.
+      }
+    }),
+  );
+
+  const lessonMap = new Map();
+  await Promise.all(
+    courseIds.map(async (courseId) => {
+      const endpoint = role === "teacher"
+        ? `/api/lessons/get_my_course_lessons/${encodeURIComponent(courseId)}`
+        : `/api/lessons/get_course_lessons/${encodeURIComponent(courseId)}`;
+
+      try {
+        const lessons = await api(endpoint);
+        (lessons || []).forEach((lesson) => {
+          lessonMap.set(String(lesson._id), lesson);
+        });
+      } catch {
+        // Keep the exam visible even when a lesson is archived or unavailable.
+      }
+    }),
+  );
+
+  return { courseMap, lessonMap };
+}
+
+async function renderTeacherExams(query) {
+  if (!(await ensureTeacherApproved())) return;
+
+  try {
+    const page = Math.max(1, Number(query.get("page") || 1));
+    const [examData, courses] = await Promise.all([
+      api(`/api/exams/get_my_exams?page=${page}&limit=20`),
+      fetchAllPaginatedItems("/api/courses/get_my_courses", "courses"),
+    ]);
+
+    const exams = examData?.exams || [];
+    const { courseMap, lessonMap } = await buildExamReferenceMaps(
+      exams,
+      courses,
+      "teacher",
+    );
+
+    const rows = exams.map((exam) => {
+      const courseId = relatedDocumentId(exam.course);
+      const lessonId = relatedDocumentId(exam.lesson);
+      const course = courseMap.get(courseId);
+      const lesson = lessonMap.get(lessonId);
+
+      return `
+        <tr>
+          <td>
+            <strong>${e(exam.title || "امتحان بدون عنوان")}</strong>
+            <br><small class="muted">${Number(exam.questions?.length || 0)} سؤال</small>
+          </td>
+          <td>${e(course?.title || "كورس غير متاح")}</td>
+          <td>${e(lesson?.title || "درس غير متاح")}</td>
+          <td>${Number(exam.duration_minutes || 0)} دقيقة</td>
+          <td>${Number(exam.total_points || 0)} درجة</td>
+          <td>${date(exam.createdAt)}</td>
+          <td>
+            <a class="btn btn-soft btn-sm" href="#/teacher/exams/${e(exam._id)}">عرض الامتحان</a>
+          </td>
+        </tr>
+      `;
+    }).join("");
+
+    const courseCards = courses.map((course) => `
+      <a class="exam-course-card" href="#/teacher/courses/${e(course._id)}/lessons">
+        <strong>${e(course.title)}</strong>
+        <span>${e(course.class?.name || "")} · ${e(course.subject?.name || "")}</span>
+        <small>إدارة دروس الكورس ←</small>
+      </a>
+    `).join("");
+
+    const content = `
+      <div class="panel">
+        <div class="panel-title">
+          <div>
+            <h2>امتحانات كورساتك</h2>
+            <p>اعرض الامتحانات التي أنشأتها، وافتح تفاصيل الأسئلة والإجابات الصحيحة.</p>
+          </div>
+          <a class="btn btn-soft btn-sm" href="#/teacher/courses">إدارة الكورسات</a>
+        </div>
+
+        ${rows ? `
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>الامتحان</th>
+                  <th>الكورس</th>
+                  <th>الدرس</th>
+                  <th>المدة</th>
+                  <th>الدرجة</th>
+                  <th>تاريخ الإنشاء</th>
+                  <th>الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+          ${pagination(examData, `/teacher/exams?${qs({ page })}`)}
+        ` : emptyState(
+          "لسه معندكش امتحانات",
+          "افتح إدارة الدروس واضغط إضافة امتحان بجانب الدرس المطلوب.",
+          `<a class="btn btn-primary mt-16" href="#/teacher/courses">عرض كورساتي</a>`,
+        )}
+      </div>
+
+      <div class="panel exam-courses-panel">
+        <div class="panel-title">
+          <div>
+            <h2>كورساتك</h2>
+            <p>اختر كورسًا لإدارة دروسه ومعرفة الدروس التي لديها امتحان بالفعل.</p>
+          </div>
+          <span class="badge badge-muted">${courses.length} كورس</span>
+        </div>
+        ${courseCards ? `<div class="exam-course-grid">${courseCards}</div>` : emptyState("لا توجد كورسات", "أنشئ كورسًا أولًا حتى تتمكن من إضافة امتحانات.", `<a class="btn btn-primary mt-16" href="#/teacher/courses/new">إنشاء كورس</a>`)}
+      </div>
+    `;
+
+    shell(dashboard(
+      "إدارة الامتحانات",
+      "تابع امتحانات الدروس التي أضفتها إلى كورساتك.",
+      "/teacher/exams",
+      content,
+      TEACHER_NAV,
+    ));
+  } catch (error) {
+    errorPage(error, "#/teacher");
+  }
+}
+
+async function renderAdminExams(query) {
+  if (!requireRole("admin")) return;
+
+  try {
+    const page = Math.max(1, Number(query.get("page") || 1));
+    const courseIdFilter = query.get("course_id") || "";
+    const publishedFilter = query.get("is_published") || "";
+    const filters = {
+      page,
+      limit: 20,
+      course_id: courseIdFilter || undefined,
+      is_published: publishedFilter || undefined,
+    };
+
+    const [examData, courses] = await Promise.all([
+      api(`/api/exams/admin/get_all_exams?${qs(filters)}`),
+      fetchAllPaginatedItems("/api/courses/admin/get_all_courses", "courses"),
+    ]);
+
+    const exams = examData?.exams || [];
+    const { courseMap, lessonMap } = await buildExamReferenceMaps(
+      exams,
+      courses,
+      "admin",
+    );
+
+    const courseOptions = courses.map((course) => `
+      <option value="${e(course._id)}" ${courseIdFilter === String(course._id) ? "selected" : ""}>
+        ${e(course.title)}
+      </option>
+    `).join("");
+
+    const rows = exams.map((exam) => {
+      const course = courseMap.get(relatedDocumentId(exam.course));
+      const lesson = lessonMap.get(relatedDocumentId(exam.lesson));
+      const teacherId = relatedDocumentId(exam.teacher);
+
+      return `
+        <tr>
+          <td>
+            <strong>${e(exam.title || "امتحان بدون عنوان")}</strong>
+            <br><small class="muted">${Number(exam.questions?.length || 0)} سؤال</small>
+          </td>
+          <td>${e(course?.title || "كورس غير متاح")}</td>
+          <td>${e(lesson?.title || "درس غير متاح")}</td>
+          <td><small dir="ltr">${e(teacherId.slice(-8) || "—")}</small></td>
+          <td>${exam.is_published ? `<span class="badge badge-success">منشور</span>` : `<span class="badge badge-muted">غير منشور</span>`}</td>
+          <td>${date(exam.createdAt)}</td>
+          <td><a class="btn btn-soft btn-sm" href="#/admin/exams/${e(exam._id)}">عرض</a></td>
+        </tr>
+      `;
+    }).join("");
+
+    const content = `
+      <div class="panel">
+        <div class="panel-title">
+          <div>
+            <h2>كل امتحانات المنصة</h2>
+            <p>عرض الامتحانات وربطها بالكورسات والدروس لمراجعتها إداريًا.</p>
+          </div>
+        </div>
+
+        <form class="table-filters exam-list-filters" id="admin-exam-filters" data-form="admin-exam-filters">
+          <select name="course_id">
+            <option value="">كل الكورسات</option>
+            ${courseOptions}
+          </select>
+          <select name="is_published">
+            <option value="" ${!publishedFilter ? "selected" : ""}>كل الحالات</option>
+            <option value="true" ${publishedFilter === "true" ? "selected" : ""}>منشور</option>
+            <option value="false" ${publishedFilter === "false" ? "selected" : ""}>غير منشور</option>
+          </select>
+          <button class="btn btn-primary btn-sm" type="submit">تطبيق الفلاتر</button>
+          <a class="btn btn-soft btn-sm" href="#/admin/exams">إعادة ضبط</a>
+        </form>
+
+        ${rows ? `
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>الامتحان</th>
+                  <th>الكورس</th>
+                  <th>الدرس</th>
+                  <th>معرّف المدرب</th>
+                  <th>الحالة</th>
+                  <th>تاريخ الإنشاء</th>
+                  <th>الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+          ${pagination(examData, `/admin/exams?${qs(filters)}`)}
+        ` : emptyState("لا توجد امتحانات", "لا توجد امتحانات تطابق الفلاتر الحالية.")}
+      </div>
+    `;
+
+    shell(dashboard(
+      "إدارة الامتحانات",
+      "مراجعة جميع الامتحانات المسجلة على منصة تمكين.",
+      "/admin/exams",
+      content,
+      ADMIN_NAV,
+    ));
+  } catch (error) {
+    errorPage(error, "#/admin");
+  }
+}
+
+async function renderExamDetails(examId) {
+  const role = state.user?.role;
+  if (!["student", "teacher", "admin"].includes(role)) {
+    go("/login?next=" + encodeURIComponent(routePath()));
+    return;
+  }
+
+  if (role === "teacher" && !(await ensureTeacherApproved())) return;
+  if (role === "admin" && !requireRole("admin")) return;
+  if (role === "student" && !requireRole("student")) return;
+
+  const backPath = role === "teacher"
+    ? "/teacher/exams"
+    : role === "admin"
+      ? "/admin/exams"
+      : "/student/courses";
+  const nav = role === "teacher" ? TEACHER_NAV : role === "admin" ? ADMIN_NAV : STUDENT_NAV;
+
+  try {
+    const exam = await api(`/api/exams/get_exam/${encodeURIComponent(examId)}`);
+    const courseId = relatedDocumentId(exam.course);
+    const lessonId = relatedDocumentId(exam.lesson);
+
+    let course = null;
+    let lesson = null;
+
+    try {
+      const courseEndpoint = role === "teacher"
+        ? `/api/courses/get_my_course/${encodeURIComponent(courseId)}`
+        : role === "admin"
+          ? `/api/courses/admin/get_course/${encodeURIComponent(courseId)}`
+          : `/api/courses/get_course/${encodeURIComponent(courseId)}`;
+      course = await api(courseEndpoint);
+    } catch {
+      course = null;
+    }
+
+    try {
+      if (role === "teacher") {
+        lesson = await api(`/api/lessons/get_my_lesson/${encodeURIComponent(lessonId)}`);
+      } else {
+        const lessons = await api(`/api/lessons/get_course_lessons/${encodeURIComponent(courseId)}`);
+        lesson = (lessons || []).find((item) => String(item._id) === lessonId) || null;
+      }
+    } catch {
+      lesson = null;
+    }
+
+    const isStaff = role === "teacher" || role === "admin";
+    const questionsHtml = (exam.questions || []).map((question, index) => {
+      const multipleChoice = question.type === "multiple_choice";
+      const options = multipleChoice
+        ? (question.options || [])
+        : ["صح", "خطأ"];
+      const answerLabel = isStaff
+        ? multipleChoice
+          ? options[Number(question.correct_answer)]
+          : question.correct_answer === true
+            ? "صح"
+            : question.correct_answer === false
+              ? "خطأ"
+              : ""
+        : "";
+
+      return `
+        <article class="exam-view-question">
+          <div class="exam-view-question-head">
+            <strong>السؤال ${index + 1}</strong>
+            <div class="inline-actions">
+              <span class="badge badge-muted">${multipleChoice ? "اختيار من متعدد" : "صح أو خطأ"}</span>
+              <span class="badge badge-muted">${Number(question.points || 0)} درجة</span>
+            </div>
+          </div>
+          <p class="exam-view-question-text">${e(question.question_text)}</p>
+          <div class="exam-view-options">
+            ${options.map((option, optionIndex) => `
+              <div class="exam-view-option">
+                <span>${multipleChoice ? String.fromCharCode(65 + optionIndex) : optionIndex === 0 ? "✓" : "×"}</span>
+                <strong>${e(option)}</strong>
+              </div>
+            `).join("")}
+          </div>
+          ${isStaff ? `
+            <div class="exam-answer-key">
+              <strong>الإجابة الصحيحة:</strong>
+              <span>${e(answerLabel || "غير متاحة")}</span>
+            </div>
+          ` : ""}
+        </article>
+      `;
+    }).join("");
+
+    const content = `
+      <div class="panel exam-view-panel">
+        <div class="panel-title">
+          <div>
+            <div class="eyebrow">${e(course?.title || "الكورس")}${lesson?.title ? ` · ${e(lesson.title)}` : ""}</div>
+            <h2>${e(exam.title)}</h2>
+            <p>${e(exam.description || "لا يوجد وصف إضافي للامتحان.")}</p>
+          </div>
+          <a class="btn btn-soft btn-sm" href="#${backPath}">رجوع</a>
+        </div>
+
+        <div class="exam-summary-grid">
+          <div><strong>${Number(exam.questions?.length || 0)}</strong><span>سؤال</span></div>
+          <div><strong>${Number(exam.duration_minutes || 0)}</strong><span>دقيقة</span></div>
+          <div><strong>${Number(exam.total_points || 0)}</strong><span>درجة كلية</span></div>
+        </div>
+
+        ${!isStaff ? `
+          <div class="notice info exam-info-notice">
+            <span>ⓘ</span>
+            <span>هذه معاينة لأسئلة الامتحان. بدء المحاولة وتسليم الإجابات وحفظ الدرجة يحتاج إلى API المحاولات، وهو جزء منفصل لم يُضف بعد.</span>
+          </div>
+        ` : ""}
+
+        <div class="exam-view-questions">
+          ${questionsHtml || `<p class="muted">لا توجد أسئلة في هذا الامتحان.</p>`}
+        </div>
+      </div>
+    `;
+
+    shell(dashboard(
+      role === "student" ? "عرض الامتحان" : "تفاصيل الامتحان",
+      role === "student"
+        ? "أسئلة الامتحان المتاحة ضمن اشتراكك. لن تظهر الإجابات الصحيحة هنا."
+        : "مراجعة بيانات الامتحان وأسئلته ومفتاح الإجابات.",
+      backPath,
+      content,
+      nav,
+    ));
+  } catch (error) {
+    errorPage(error, `#${backPath}`);
+  }
+}
+
 async function renderTeacherLessons(courseId) {
   if (!(await ensureTeacherApproved())) return;
 
   try {
-    const [course, lessons] = await Promise.all([
+    const [course, lessons, allTeacherExams] = await Promise.all([
       api(`/api/courses/get_my_course/${encodeURIComponent(courseId)}`),
       api(`/api/lessons/get_my_course_lessons/${encodeURIComponent(courseId)}`),
+      fetchAllPaginatedItems("/api/exams/get_my_exams", "exams"),
     ]);
+    const examsByLesson = new Map(
+      allTeacherExams.map((exam) => [relatedDocumentId(exam.lesson), exam]),
+    );
 
     const rows = lessons
       .map(
-        (lesson) => `
+        (lesson) => {
+          const existingExam = examsByLesson.get(String(lesson._id));
+          return `
           <tr>
 
             <td>
@@ -3745,14 +4204,21 @@ async function renderTeacherLessons(courseId) {
                 >تعديل</a>
 
                 ${
-                  !lesson.is_archived
+                  existingExam
                     ? `
                       <a
-                        class="btn btn-primary btn-sm"
-                        href="#/teacher/lessons/${e(lesson._id)}/exam/new"
-                      >إضافة امتحان</a>
+                        class="btn btn-soft btn-sm"
+                        href="#/teacher/exams/${e(existingExam._id)}"
+                      >عرض الامتحان</a>
                     `
-                    : ""
+                    : !lesson.is_archived
+                      ? `
+                        <a
+                          class="btn btn-primary btn-sm"
+                          href="#/teacher/lessons/${e(lesson._id)}/exam/new"
+                        >إضافة امتحان</a>
+                      `
+                      : ""
                 }
 
                 ${
@@ -3779,7 +4245,8 @@ async function renderTeacherLessons(courseId) {
             </td>
 
           </tr>
-        `,
+        `;
+        },
       )
       .join("");
 
@@ -4332,12 +4799,36 @@ async function renderExamForm(lessonId) {
       throw new Error("تعذر تحديد الكورس المرتبط بهذا الدرس.");
     }
 
-    const course = await api(
-      `/api/courses/get_my_course/${encodeURIComponent(courseId)}`,
-    );
+    const [course, lessonExamsData] = await Promise.all([
+      api(`/api/courses/get_my_course/${encodeURIComponent(courseId)}`),
+      api(`/api/exams/get_lesson_exams/${encodeURIComponent(lessonId)}?page=1&limit=1`),
+    ]);
 
     if (lesson.is_archived) {
       throw new Error("لا يمكن إنشاء امتحان لدرس مؤرشف.");
+    }
+
+    const existingExam = lessonExamsData?.exams?.[0];
+    if (existingExam) {
+      shell(dashboard(
+        "الامتحان موجود بالفعل",
+        "يسمح النظام بامتحان واحد فقط لكل درس.",
+        "/teacher/courses",
+        `
+          <div class="panel">
+            <div class="notice warning">
+              <span>ⓘ</span>
+              <span>هذا الدرس لديه امتحان بالفعل. لا يمكن إنشاء امتحان آخر لنفس الدرس.</span>
+            </div>
+            <h2>${e(existingExam.title)}</h2>
+            <p class="muted">${e(course.title)} · ${e(lesson.title)}</p>
+            <a class="btn btn-primary mt-16" href="#/teacher/exams/${e(existingExam._id)}">عرض الامتحان الحالي</a>
+            <a class="btn btn-soft mt-16" href="#/teacher/courses/${e(courseId)}/lessons">العودة للدروس</a>
+          </div>
+        `,
+        TEACHER_NAV,
+      ));
+      return;
     }
 
     const content = `
@@ -4358,7 +4849,7 @@ async function renderExamForm(lessonId) {
           <span>ⓘ</span>
           <span>
             اكتب الأسئلة والاختيارات وحدد الإجابة الصحيحة ودرجة كل سؤال.
-            الإجابات الصحيحة تُحفظ في الخادم ولا يجب عرضها للطالب قبل تسليم الامتحان.
+            الإجابات الصحيحة تُحفظ في الخادم ولا يجب عرضها للمتدرب قبل تسليم الامتحان.
           </span>
         </div>
 
@@ -4490,7 +4981,7 @@ async function renderAdminHome() {
                 ${students.pagination?.total_users ?? "—"}
               </strong>
 
-              <span class="stat-label">إجمالي الطلاب</span>
+              <span class="stat-label">إجمالي المتدربين</span>
 
             </div>
 
@@ -4505,7 +4996,7 @@ async function renderAdminHome() {
                 ${teachers.pagination?.total_users ?? "—"}
               </strong>
 
-              <span class="stat-label">إجمالي الصاحب الكورسين</span>
+              <span class="stat-label">إجمالي المدربين</span>
 
             </div>
 
@@ -4567,7 +5058,7 @@ async function renderAdminHome() {
 
                 <div class="action-item">
                   <span>
-                    <strong>طلبات الصاحب الكورسين</strong>
+                    <strong>طلبات المدربين</strong>
                     <small>راجع الطلبات وانتقل للموافقة أو الرفض.</small>
                   </span>
 
@@ -4579,8 +5070,8 @@ async function renderAdminHome() {
 
                 <div class="action-item">
                   <span>
-                    <strong>الكتالوج التعليمي</strong>
-                    <small>إدارة الصفوف والمواد الدراسية.</small>
+                    <strong>دليل المسارات والتخصصات</strong>
+                    <small>إدارة المسارات والتخصصات الدراسية.</small>
                   </span>
 
                   <a class="btn btn-soft btn-sm" href="#/admin/catalog">
@@ -4766,12 +5257,12 @@ async function renderAdminUsers(query) {
               <option
                 value="student"
                 ${filters.role === "student" ? "selected" : ""}
-              >طلاب</option>
+              >متدربون</option>
 
               <option
                 value="teacher"
                 ${filters.role === "teacher" ? "selected" : ""}
-              >صاحب الكورسون</option>
+              >مدربون</option>
 
               <option
                 value="admin"
@@ -4833,7 +5324,7 @@ async function renderAdminUsers(query) {
               <div>
                 <h2>المستخدمون</h2>
                 <p>
-                  إدارة الطلاب والصاحب الكورسين وحالات اعتماد التدريس.
+                  إدارة المتدربون والمدربون وحالات اعتماد التدريس.
                 </p>
               </div>
 
@@ -4854,7 +5345,7 @@ async function renderAdminUsers(query) {
                         <tr>
                           <th>المستخدم</th>
                           <th>الدور</th>
-                          <th>اعتماد الصاحب الكورس</th>
+                          <th>اعتماد اللمدرب</th>
                           <th>الحساب</th>
                           <th>تاريخ التسجيل</th>
                           <th>الإجراءات</th>
@@ -4880,7 +5371,7 @@ async function renderAdminUsers(query) {
     shell(
       dashboard(
         "إدارة المستخدمين",
-        "راجع طلبات الصاحب الكورسين وتحكم في حالة الحسابات.",
+        "راجع طلبات المدربين وتحكم في حالة الحسابات.",
         "/admin/users",
         content,
         ADMIN_NAV,
@@ -4976,13 +5467,13 @@ async function renderAdminCatalog() {
                 data-action="edit-class"
                 data-class-id="${e(classItem._id)}"
                 data-class-name="${e(classItem.name)}"
-              >تعديل الصف</button>
+              >تعديل المسار</button>
 
               <button
                 class="btn btn-soft btn-sm"
                 data-action="add-subject"
                 data-class-id="${e(classItem._id)}"
-              >+ مادة</button>
+              >+ تخصص</button>
 
               ${
                 classItem.is_active
@@ -4992,7 +5483,7 @@ async function renderAdminCatalog() {
                       data-action="toggle-class"
                       data-class-id="${e(classItem._id)}"
                       data-active="true"
-                    >إيقاف الصف</button>
+                    >إيقاف المسار</button>
                   `
                   : `
                     <button
@@ -5000,7 +5491,7 @@ async function renderAdminCatalog() {
                       data-action="toggle-class"
                       data-class-id="${e(classItem._id)}"
                       data-active="false"
-                    >تفعيل الصف</button>
+                    >تفعيل المسار</button>
                   `
               }
 
@@ -5016,7 +5507,7 @@ async function renderAdminCatalog() {
 
             <div class="panel-title">
               <div>
-                <h2>إضافة صف دراسي</h2>
+                <h2>إضافة مسار فرعي</h2>
                 <p>حدد المرحلة وأضف المواد المرتبطة بالصف.</p>
               </div>
             </div>
@@ -5026,19 +5517,19 @@ async function renderAdminCatalog() {
               <div class="form-grid">
 
                 <div class="field">
-                  <label>اسم الصف</label>
+                  <label>اسم المسار / المستوى</label>
 
                   <input
                     name="name"
                     minlength="2"
                     maxlength="100"
                     required
-                    placeholder="الصف الثاني الإعدادي"
+                    placeholder="مسار تطوير الواجهات Front-End"
                   />
                 </div>
 
                 <div class="field">
-                  <label>المرحلة الدراسية</label>
+                  <label>المسار التدريبي</label>
 
                   <select name="education_stage" required>
                     <option value="">اختار المرحلة</option>
@@ -5055,11 +5546,11 @@ async function renderAdminCatalog() {
                 </div>
 
                 <div class="field full">
-                  <label>المواد (اكتب كل مادة في سطر)</label>
+                  <label>التخصصات / المهارات (اكتب كل تخصص في سطر)</label>
 
                   <textarea
                     name="subjects"
-                    placeholder="اللغة العربية&#10;الرياضيات&#10;العلوم"
+                    placeholder="HTML & CSS&#10;JavaScript&#10;React"
                   ></textarea>
 
                   <small class="field-hint">
@@ -5083,7 +5574,7 @@ async function renderAdminCatalog() {
 
             <div class="panel-title">
               <div>
-                <h2>الصفوف والمواد</h2>
+                <h2>المسارات والتخصصات</h2>
                 <p>
                   تعطيل الصف أو المادة يمنع استخدامها في الكورسات الجديدة.
                 </p>
@@ -5095,7 +5586,7 @@ async function renderAdminCatalog() {
             </div>
 
             <div class="class-admin-grid">
-              ${cards || emptyState("لا توجد صفوف", "ابدأ بإضافة أول صف دراسي.")}
+              ${cards || emptyState("لا توجد مسارات فرعية", "ابدأ بإضافة أول صف دراسي.")}
             </div>
 
           </div>
@@ -5103,8 +5594,8 @@ async function renderAdminCatalog() {
 
     shell(
       dashboard(
-        "الكتالوج التعليمي",
-        "إدارة الصفوف والمواد الدراسية المتاحة على المنصة.",
+        "دليل المسارات والتخصصات",
+        "إدارة المسارات والتخصصات الدراسية المتاحة على المنصة.",
         "/admin/catalog",
         content,
         ADMIN_NAV,
@@ -5255,7 +5746,7 @@ async function renderAdminCourses(query) {
                 `
                 : emptyState(
                     "لا توجد كورسات",
-                    "الكورسات التي ينشئها الصاحب الكورسون ستظهر هنا.",
+                    "الكورسات التي ينشئها المدربون ستظهر هنا.",
                   )
             }
 
@@ -5294,7 +5785,7 @@ async function renderAdminCourseEdit(courseId) {
               <div>
                 <h2>مراجعة الكورس وتعديل بياناته</h2>
                 <p>
-                  الكورس بواسطة ${e(course.teacher?.name || "صاحب الكورس")}
+                  الكورس بواسطة ${e(course.teacher?.name || "مدرب")}
                 </p>
               </div>
 
@@ -5365,7 +5856,7 @@ async function renderAdminCourseEdit(courseId) {
                 </div>
 
                 <div class="field">
-                  <label>الترم</label>
+                  <label>المستوى</label>
                   <input
                     name="term"
                     value="${e(course.term || "")}"
@@ -5374,7 +5865,7 @@ async function renderAdminCourseEdit(courseId) {
                 </div>
 
                 <div class="field">
-                  <label>السنة الدراسية</label>
+                  <label>الدفعة / الإصدار</label>
 
                   <input
                     name="academic_year"
@@ -5481,7 +5972,7 @@ async function actionClick(button) {
 
         if (!section) {
           toast(
-            "قسم كورسات الصاحب الكورس غير موجود في الصفحة الحالية.",
+            "قسم كورسات اللمدرب غير موجود في الصفحة الحالية.",
             "error",
           );
           break;
@@ -5555,14 +6046,14 @@ async function actionClick(button) {
           method: "PATCH",
         });
 
-        toast("تم اعتماد الصاحب الكورس بنجاح.");
+        toast("تم اعتماد اللمدرب بنجاح.");
 
         await render();
 
         break;
 
       case "reject-teacher": {
-        const reason = window.prompt("اكتب سبب رفض طلب الصاحب الكورس:");
+        const reason = window.prompt("اكتب سبب رفض طلب اللمدرب:");
 
         if (reason === null) break;
 
@@ -5578,7 +6069,7 @@ async function actionClick(button) {
           },
         });
 
-        toast("تم رفض طلب الصاحب الكورس وتسجيل السبب.");
+        toast("تم رفض طلب اللمدرب وتسجيل السبب.");
 
         await render();
 
@@ -5620,7 +6111,7 @@ async function actionClick(button) {
           method: "PATCH",
         });
 
-        toast(active ? "تم إيقاف الصف." : "تم تفعيل الصف.");
+        toast(active ? "تم إيقاف المسار." : "تم تفعيل المسار.");
 
         state.classCache = [];
 
@@ -5631,14 +6122,14 @@ async function actionClick(button) {
 
       case "edit-class": {
         const name = window.prompt(
-          "اسم الصف الجديد:",
+          "اسم المسار / المستوى الجديد:",
           button.dataset.className || "",
         );
 
         if (name === null) break;
 
         if (name.trim().length < 2) {
-          toast("اسم الصف قصير جدًا.", "error");
+          toast("اسم المسار / المستوى قصير جدًا.", "error");
           break;
         }
 
@@ -5649,7 +6140,7 @@ async function actionClick(button) {
           },
         });
 
-        toast("تم تحديث الصف.");
+        toast("تم تحديث المسار.");
 
         state.classCache = [];
 
@@ -5659,12 +6150,12 @@ async function actionClick(button) {
       }
 
       case "add-subject": {
-        const name = window.prompt("اسم المادة الجديدة:");
+        const name = window.prompt("اسم التخصص الجديد:");
 
         if (name === null) break;
 
         if (name.trim().length < 2) {
-          toast("اسم المادة قصير جدًا.", "error");
+          toast("اسم التخصص قصير جدًا.", "error");
           break;
         }
 
@@ -5675,7 +6166,7 @@ async function actionClick(button) {
           },
         });
 
-        toast("تمت إضافة المادة.");
+        toast("تمت إضافة التخصص.");
 
         state.classCache = [];
 
@@ -5686,14 +6177,14 @@ async function actionClick(button) {
 
       case "edit-subject": {
         const name = window.prompt(
-          "اسم المادة الجديد:",
+          "اسم التخصص الجديد:",
           button.dataset.subjectName || "",
         );
 
         if (name === null) break;
 
         if (name.trim().length < 2) {
-          toast("اسم المادة قصير جدًا.", "error");
+          toast("اسم التخصص قصير جدًا.", "error");
           break;
         }
 
@@ -5707,7 +6198,7 @@ async function actionClick(button) {
           },
         );
 
-        toast("تم تحديث المادة.");
+        toast("تم تحديث التخصص.");
 
         state.classCache = [];
 
@@ -5726,7 +6217,7 @@ async function actionClick(button) {
           { method: "PATCH" },
         );
 
-        toast(active ? "تم إيقاف المادة." : "تم تفعيل المادة.");
+        toast(active ? "تم إيقاف التخصص." : "تم تفعيل التخصص.");
 
         state.classCache = [];
 
@@ -5752,7 +6243,7 @@ async function actionClick(button) {
       }
 
       case "archive-lesson":
-        if (!window.confirm("أرشفة الدرس؟ لن يظهر للطلاب الجدد.")) {
+        if (!window.confirm("أرشفة الدرس؟ لن يظهر للمتدربين الجدد.")) {
           break;
         }
 
@@ -6440,6 +6931,16 @@ async function handleFormSubmit(form) {
         break;
       }
 
+      case "admin-exam-filters": {
+        const params = {
+          course_id: String(formData.get("course_id") || ""),
+          is_published: String(formData.get("is_published") || ""),
+          page: 1,
+        };
+        go(`/admin/exams?${qs(params)}`);
+        break;
+      }
+
       case "create-class": {
         const subjects = String(formData.get("subjects") || "")
           .split(/\r?\n/)
@@ -6460,7 +6961,7 @@ async function handleFormSubmit(form) {
           },
         });
 
-        toast("تم إنشاء الصف الدراسي.");
+        toast("تم إنشاء المسار الفرعي / المستوى.");
 
         state.classCache = [];
 
@@ -6648,7 +7149,7 @@ async function render() {
       return;
     }
 
-    toast("افتح ملف الصاحب الكورس أولًا لعرض كورساته.", "error");
+    toast("افتح ملف اللمدرب أولًا لعرض كورساته.", "error");
 
     return renderTeachers(query);
   }
@@ -6693,6 +7194,10 @@ async function render() {
     return renderTeacherCourses(query);
   }
 
+  if (path === "/teacher/exams") {
+    return renderTeacherExams(query);
+  }
+
   if (path === "/teacher/courses/new") {
     return renderCourseForm();
   }
@@ -6713,7 +7218,26 @@ async function render() {
     return renderAdminCourses(query);
   }
 
-  let match = path.match(/^\/teacher-profile\/([a-f\d]{24})$/i);
+  if (path === "/admin/exams") {
+    return renderAdminExams(query);
+  }
+
+  let match = path.match(/^\/student\/exams\/([a-f\d]{24})$/i);
+  if (match) {
+    return renderExamDetails(match[1]);
+  }
+
+  match = path.match(/^\/teacher\/exams\/([a-f\d]{24})$/i);
+  if (match) {
+    return renderExamDetails(match[1]);
+  }
+
+  match = path.match(/^\/admin\/exams\/([a-f\d]{24})$/i);
+  if (match) {
+    return renderExamDetails(match[1]);
+  }
+
+  match = path.match(/^\/teacher-profile\/([a-f\d]{24})$/i);
 
   if (match) {
     return renderTeacherProfile(match[1], query);
