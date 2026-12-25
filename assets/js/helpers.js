@@ -81,9 +81,9 @@ export function statusLabel(status) {
     failed: "مرفوضة",
     expired: "منتهية",
     refunded: "تم الاسترداد",
-    primary: "البرمجة وتطوير الويب",
-    preparatory: "المونتاج وصناعة الفيديو",
-    secondary: "التصميم و UI/UX",
+    primary: "المرحلة الابتدائية",
+    preparatory: "المرحلة الإعدادية",
+    secondary: "المرحلة الثانوية",
   };
 
   return labels[status] || status || "—";
@@ -169,7 +169,7 @@ export function heroIllustrationImg() {
   return `
       <img
         src="${assetPath("hero-student.jpg")}"
-        alt="متدرب يتعلّم على منصة تمكين"
+        alt="طالب يدرس على منصة تمكين"
         class="hero-illustration-img"
       />
     `;
@@ -179,7 +179,7 @@ export function booksStackImg() {
   return `
       <img
         src="${assetPath("books-cap.jpg")}"
-        alt="مسارات وكورسات عملية"
+        alt="كتب وقبعة تخرج"
         class="books-stack-img"
       />
     `;
@@ -330,9 +330,9 @@ export function stageIconSvg(stage) {
 
 export function courseCard(course, options = {}) {
   const courseId = course?._id;
-  const teacher = course?.teacher?.name || "مدرب معتمد";
+  const teacher = course?.teacher?.name || "صاحب الكورس معتمد";
   const teacherId = course?.teacher?._id || "";
-  const subject = course?.subject?.name || "تخصص";
+  const subject = course?.subject?.name || "مادة دراسية";
   const className = course?.class?.name || "";
   const stage = statusLabel(course?.class?.education_stage);
   const badgeLabel = options.badgeText || className || stage;
@@ -410,10 +410,10 @@ export function courseCard(course, options = {}) {
 
 export function teacherCard(teacher, options = {}) {
   const teacherId = teacher?._id || "";
-  const name = teacher?.name || "مدرب معتمد";
+  const name = teacher?.name || "صاحب الكورس معتمد";
 
   const subjectName =
-    options.subjectName || teacher?.subjectName || "مدرب معتمد";
+    options.subjectName || teacher?.subjectName || "صاحب الكورس معتمد";
 
   const profileHref = `#/teacher-profile/${escapeHtml(teacherId)}`;
 
@@ -456,7 +456,7 @@ export function teacherCard(teacher, options = {}) {
             style="margin-top:auto"
             href="${profileHref}"
           >
-            عرض المدرب
+            عرض الصاحب الكورس
           </a>
 
         </div>
