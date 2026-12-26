@@ -22,6 +22,34 @@ import {
   pagination,
 } from "./helpers.js";
 
+// أيقونات SVG موحّدة (خط واحد) لكل المنصة.
+const ICONS = {
+  menu: "M4 6h16M4 12h16M4 18h16",
+  search: "M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14M20 20l-4-4",
+  sparkle: "M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z",
+  home: "M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6",
+  courses: "M4 5h16v12H4zM10 8l5 3-5 3zM8 21h8",
+  wallet: "M3 7h18v13H3zM3 7l13-4v4M16 14h2",
+  check: "M5 12l5 5 9-10",
+  plus: "M12 5v14M5 12h14",
+  close: "M6 6l12 12M18 6L6 18",
+  user: "M12 4a4 4 0 1 0 0 8a4 4 0 0 0 0-8M4 21c0-4 4-6 8-6s8 2 8 6",
+  grid: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+  settings: "M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4",
+  logout: "M10 4H5v16h5M15 8l4 4-4 4M19 12H9",
+  teacher: "M3 4h18v12H3zM8 20l4-4 4 4M7 8h6M7 12h10",
+  clock: "M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18M12 7v5l3 2",
+  info: "M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18M12 11v6M12 7.5v.5",
+  edit: "M4 20l4-1L20 7l-3-3L5 16zM14 7l3 3",
+  lock: "M6 11h12v10H6zM8 11V8a4 4 0 0 1 8 0v3",
+  play: "M8 5l11 7-11 7z",
+  money: "M3 6h18v12H3zM12 9a3 3 0 1 0 0 6a3 3 0 0 0 0-6",
+};
+
+function svgIcon(name) {
+  return `<svg class="ui-icon ui-icon-${name}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${ICONS[name] || ""}"/></svg>`;
+}
+
 const root = document.getElementById("app");
 const toastRoot = document.getElementById("toast-root");
 
@@ -66,19 +94,19 @@ const STAGES = [
   {
     value: "primary",
     title: "المستوى المبتدئ",
-    subtitle: "ابدأ من الصفر وتعلّم أساسيات البرمجة، التصميم، والمونتاج.",
+    subtitle: "ابدأ من الصفر وتعلّم أساسيات المجال الذي تختاره.",
     number: "01",
   },
   {
     value: "preparatory",
     title: "المستوى المتوسط",
-    subtitle: "ابنِ مشاريع حقيقية بـ HTML وCSS وJavaScript وأدوات الإنتاج.",
+    subtitle: "طبّق على مشاريع حقيقية وتمرّن على أدوات مجالك.",
     number: "02",
   },
   {
     value: "secondary",
     title: "المستوى المتقدم",
-    subtitle: "أتقن الهندسة العملية، الأداء، وبناء المنتجات الجاهزة للسوق.",
+    subtitle: "أتقن مهارات الاحتراف وجهّز أعمالك لسوق العمل.",
     number: "03",
   },
 ];
@@ -244,7 +272,7 @@ function header() {
             type="button"
             data-action="toggle-menu"
             aria-label="فتح القائمة"
-          >☰</button>
+          >${svgIcon("menu")}</button>
 
           <a class="brand" href="#/" aria-label="تمكين الرئيسية">
             ${logoImg("brand-logo-img")}
@@ -262,10 +290,10 @@ function header() {
             <input
               type="search"
               name="q"
-              placeholder="ابحث عن كورس (HTML, CSS, JavaScript, مونتاج, تصميم)..."
+              placeholder="ابحث عن كورس (تصوير، تسويق، تصميم، برمجة)..."
               aria-label="بحث"
             />
-            <button type="submit" aria-label="بحث">⌕</button>
+            <button type="submit" aria-label="بحث">${svgIcon("search")}</button>
           </form>
 
           <div class="header-actions">
@@ -317,7 +345,7 @@ function footer() {
 
               <p>
                 منصة كورسات عملية تساعدك تختار المدرب المناسب وتبني مهاراتك في
-                البرمجة، HTML، CSS، JavaScript، المونتاج، والتصميم بخطوات واضحة.
+                البرمجة، التصميم، المونتاج، التصوير، التسويق، والتواصل الاجتماعي بخطوات واضحة.
               </p>
             </div>
 
@@ -424,7 +452,7 @@ function sidebar(active, items) {
           .map(
             (item) => `
           <a class="${active === item.path ? "active" : ""}" href="#${item.path}">
-            <span>${item.icon}</span>
+            <span>${svgIcon(item.icon)}</span>
             <span>${item.label}</span>
           </a>
         `,
@@ -434,12 +462,12 @@ function sidebar(active, items) {
         <div class="sidebar-label">الحساب</div>
 
         <a class="${active === "/profile" ? "active" : ""}" href="#/profile">
-          <span>⚙</span>
+          <span>${svgIcon("settings")}</span>
           <span>إعدادات الحساب</span>
         </a>
 
         <button type="button" data-action="logout">
-          <span>↪</span>
+          <span>${svgIcon("logout")}</span>
           <span>تسجيل الخروج</span>
         </button>
       </aside>
@@ -466,24 +494,24 @@ function dashboard(title, description, active, content, items) {
 }
 
 const STUDENT_NAV = [
-  { path: "/student", label: "نظرة عامة", icon: "⌂" },
-  { path: "/student/courses", label: "كورساتي", icon: "▣" },
-  { path: "/student/payments", label: "سجل المدفوعات", icon: "↗" },
+  { path: "/student", label: "نظرة عامة", icon: "home" },
+  { path: "/student/courses", label: "كورساتي", icon: "courses" },
+  { path: "/student/payments", label: "سجل المدفوعات", icon: "wallet" },
 ];
 
 const TEACHER_NAV = [
-  { path: "/teacher", label: "نظرة عامة", icon: "⌂" },
-  { path: "/teacher/courses", label: "إدارة الكورسات", icon: "▣" },
-  { path: "/teacher/exams", label: "إدارة الاختبارات", icon: "✓" },
-  { path: "/teacher/courses/new", label: "إنشاء كورس", icon: "+" },
+  { path: "/teacher", label: "نظرة عامة", icon: "home" },
+  { path: "/teacher/courses", label: "إدارة الكورسات", icon: "courses" },
+  { path: "/teacher/exams", label: "إدارة الاختبارات", icon: "check" },
+  { path: "/teacher/courses/new", label: "إنشاء كورس", icon: "plus" },
 ];
 
 const ADMIN_NAV = [
-  { path: "/admin", label: "نظرة عامة", icon: "⌂" },
-  { path: "/admin/users", label: "إدارة المستخدمين", icon: "♙" },
-  { path: "/admin/catalog", label: "المسارات والتخصصات", icon: "▦" },
-  { path: "/admin/courses", label: "إدارة الكورسات", icon: "▣" },
-  { path: "/admin/exams", label: "إدارة الاختبارات", icon: "✓" },
+  { path: "/admin", label: "نظرة عامة", icon: "home" },
+  { path: "/admin/users", label: "إدارة المستخدمين", icon: "user" },
+  { path: "/admin/catalog", label: "المسارات والتخصصات", icon: "grid" },
+  { path: "/admin/courses", label: "إدارة الكورسات", icon: "courses" },
+  { path: "/admin/exams", label: "إدارة الاختبارات", icon: "check" },
 ];
 
 function extractUniqueTeachers(courses = []) {
@@ -565,15 +593,15 @@ async function renderHome() {
       <section class="hero-tamkeen">
         <div class="container hero-tamkeen-grid">
           <div>
-            <span class="hero-eyebrow">✦ كورسات عملية ومشاريع حقيقية</span>
+            <span class="hero-eyebrow">${svgIcon("sparkle")} كورسات عملية ومشاريع حقيقية</span>
 
             <h1>
-              طوّر مهاراتك التقنية<br />
+              طوّر مهاراتك في أي مجال<br />
               <span>من هنا</span>
             </h1>
 
             <p>
-              تعلّم البرمجة، HTML، CSS، JavaScript، المونتاج، والتصميم مع مدربين
+              تعلّم البرمجة، التصميم، المونتاج، التصوير، التسويق، والتواصل الاجتماعي مع مدربين
               عمليين في مكان واحد منظم وسهل.
             </p>
 
@@ -599,7 +627,7 @@ async function renderHome() {
           <div class="section-head center">
             <div class="eyebrow">ابدأ رحلة المهارات</div>
             <h2>المستويات التدريبية</h2>
-            <p>كورسات عملية في البرمجة والتصميم والمونتاج تناسب كل مستوى.</p>
+            <p>كورسات عملية في مجالات متنوعة تناسب كل مستوى.</p>
           </div>
 
           <div class="stage-grid">
@@ -613,14 +641,14 @@ async function renderHome() {
           <div class="discovery-banner">
             <div class="discovery-banner-copy">
               <h2>اكتشف <span>كورساتنا</span></h2>
-              <p>برمجة، HTML، CSS، JavaScript، مونتاج، وتصميم جرافيك</p>
+              <p>برمجة، تصميم، مونتاج، تصوير، تسويق، وتواصل اجتماعي</p>
 
               <form class="search-pill-box" data-form="global-search">
-                <span class="search-icon">⌕</span>
+                <span class="search-icon">${svgIcon("search")}</span>
                 <input
                   type="search"
                   name="q"
-                  placeholder="ابحث عن كورس (JavaScript, CSS, مونتاج, تصميم)..."
+                  placeholder="ابحث عن كورس (مونتاج، تسويق، تصوير، تصميم)..."
                 />
               </form>
             </div>
@@ -652,7 +680,7 @@ async function renderHome() {
           <div class="section-head">
             <div>
               <h2>المدربون <span>المتميزون</span></h2>
-              <p>مع نخبة من أفضل المدربين المعتمدين في البرمجة والتصميم والمونتاج</p>
+              <p>مع نخبة من أفضل المدربين المعتمدين في مختلف المجالات</p>
             </div>
 
             <a class="text-link" href="#/teachers">
@@ -839,11 +867,11 @@ async function renderCatalog(query) {
                 <div class="discovery-banner-copy">
                   <h1>تصفح <span>الكورسات</span> والمسارات</h1>
                   <p>
-                    اختار مستواك أو ابحث مباشرة عن كورس (برمجة، HTML، CSS، JavaScript، مونتاج، تصميم)
+                    اختار مستواك أو ابحث مباشرة عن كورس (برمجة، تصميم، مونتاج، تصوير، تسويق)
                   </p>
 
                   <form class="search-pill-box" data-form="catalog-search">
-                    <span class="search-icon">⌕</span>
+                    <span class="search-icon">${svgIcon("search")}</span>
                     <input
                       type="search"
                       name="q"
@@ -1011,7 +1039,7 @@ async function renderBrowse(query) {
                   data-class-id="${e(classId)}"
                   data-subject-id="${e(subjectId)}"
                 >
-                  <span>⌕</span>
+                  <span>${svgIcon("search")}</span>
                   <input
                     type="search"
                     name="q"
@@ -1105,7 +1133,7 @@ async function renderTeachers(query) {
 
               <div class="filter-bar">
                 <form class="filter-search" data-form="teachers-search">
-                  <span>⌕</span>
+                  <span>${svgIcon("search")}</span>
                   <input
                     type="search"
                     name="q"
@@ -1216,7 +1244,7 @@ async function renderTeacherProfile(teacherId, query) {
                   <h1>${e(teacherName)}</h1>
 
                   <div class="teacher-profile-role">
-                    ✦ ${e(specializationText)}
+                    ${svgIcon("sparkle")} ${e(specializationText)}
                     ${stageText ? `— ${e(stageText)}` : ""}
                   </div>
 
@@ -1226,9 +1254,9 @@ async function renderTeacherProfile(teacherId, query) {
                   </p>
 
                   <div class="teacher-profile-stats">
-                    <span>▤ ${totalCourses} كورس متاح</span>
-                    ${classText ? `<span>⌂ ${e(classText)}</span>` : ""}
-                    <span>✓ معتمد من إدارة المنصة</span>
+                    <span>${svgIcon("teacher")} ${totalCourses} كورس متاح</span>
+                    ${classText ? `<span>${svgIcon("home")} ${e(classText)}</span>` : ""}
+                    <span>${svgIcon("check")} معتمد من إدارة المنصة</span>
                   </div>
 
                   <button
@@ -1331,7 +1359,7 @@ async function renderCourseDetail(courseId) {
             ${
               lesson.can_watch
                 ? `<a class="btn btn-soft btn-sm" href="#/learn/${e(courseId)}?lesson=${e(lesson._id)}">شاهد الدرس</a>`
-                : `<span class="lesson-lock" title="مقفل حتى الاشتراك">🔒</span>`
+                : `<span class="lesson-lock" title="مقفل حتى الاشتراك">${svgIcon("lock")}</span>`
             }
           </div>
         `,
@@ -1378,9 +1406,9 @@ async function renderCourseDetail(courseId) {
                   <p class="course-hero-desc">${e(course.description)}</p>
 
                   <div class="course-hero-stats">
-                    <span>▤ ${lessons.length} درس مرتب</span>
-                    ${course.academic_year ? `<span>◷ إصدار ${e(course.academic_year)}</span>` : ""}
-                    <span>✓ أول درس مجاني</span>
+                    <span>${svgIcon("teacher")} ${lessons.length} درس مرتب</span>
+                    ${course.academic_year ? `<span>${svgIcon("clock")} إصدار ${e(course.academic_year)}</span>` : ""}
+                    <span>${svgIcon("check")} أول درس مجاني</span>
                   </div>
 
                   <div class="course-hero-price">
@@ -1412,10 +1440,10 @@ async function renderCourseDetail(courseId) {
                     </div>
 
                     <ul class="learn-points">
-                      <li><b>✓</b> تطبيق عملي منظم لمهارات ${e(subjectName)}</li>
-                      <li><b>✓</b> تسلسل واضح من الأساسيات حتى المشاريع</li>
-                      <li><b>✓</b> إمكانية معاينة الدرس الأول مجانًا قبل الاشتراك</li>
-                      <li><b>✓</b> ${e(accessDurationText)}</li>
+                      <li><b>${svgIcon("check")}</b> تطبيق عملي منظم لمهارات ${e(subjectName)}</li>
+                      <li><b>${svgIcon("check")}</b> تسلسل واضح من الأساسيات حتى المشاريع</li>
+                      <li><b>${svgIcon("check")}</b> إمكانية معاينة الدرس الأول مجانًا قبل الاشتراك</li>
+                      <li><b>${svgIcon("check")}</b> ${e(accessDurationText)}</li>
                     </ul>
                   </div>
 
@@ -1459,10 +1487,10 @@ async function renderCourseDetail(courseId) {
                   <div class="card">
                     <h3 style="margin:0 0 8px;color:var(--navy);font-size:16px">تفاصيل الاشتراك</h3>
                     <ul class="sub-details-list">
-                      <li><b>✓</b> ${e(accessDurationText)}</li>
-                      <li><b>✓</b> التحديثات والدروس الجديدة ضمن اشتراكك</li>
-                      <li><b>✓</b> دفع إلكتروني آمن عبر Kashier</li>
-                      <li><b>ⓘ</b> التفعيل يتم فور وصول تأكيد Webhook من الخادم</li>
+                      <li><b>${svgIcon("check")}</b> ${e(accessDurationText)}</li>
+                      <li><b>${svgIcon("check")}</b> التحديثات والدروس الجديدة ضمن اشتراكك</li>
+                      <li><b>${svgIcon("check")}</b> دفع إلكتروني آمن عبر Kashier</li>
+                      <li><b>${svgIcon("info")}</b> التفعيل يتم فور وصول تأكيد Webhook من الخادم</li>
                     </ul>
                   </div>
                 </aside>
@@ -1567,7 +1595,9 @@ async function renderLearningRoom(courseId, query) {
       .map((lesson) => {
         const isActive = lesson._id === currentLesson._id;
         const cls = isActive ? "active" : !lesson.can_watch ? "locked" : "";
-        const icon = isActive ? "▶" : lesson.can_watch ? "✓" : "🔒";
+        const icon = svgIcon(
+          isActive ? "play" : lesson.can_watch ? "check" : "lock",
+        );
 
         return `
               <button
@@ -1655,7 +1685,7 @@ async function renderLearningRoom(courseId, query) {
                           `
                       : `
                             <div class="video-stage video-stage-message">
-                              <div class="video-play-circle">${playbackError?.status === 409 ? "⌛" : "▶"}</div>
+                              <div class="video-play-circle">${svgIcon(playbackError?.status === 409 ? "clock" : "play")}</div>
                               <h3>${e(currentLesson.title)}</h3>
                               <p>
                                 ${e(
@@ -1697,7 +1727,7 @@ async function renderLearningRoom(courseId, query) {
                       ? `
                     <div class="lesson-exam-link">
                       <div class="lesson-exam-link-copy">
-                        <span class="lesson-exam-link-icon" aria-hidden="true">✎</span>
+                        <span class="lesson-exam-link-icon" aria-hidden="true">${svgIcon("edit")}</span>
                         <div>
                           <strong>${e(currentLessonExam.title)}</strong>
                           <small>${Number(currentLessonExam.questions?.length || 0)} سؤال · ${Number(currentLessonExam.duration_minutes || 0)} دقيقة · ${Number(currentLessonExam.total_points || 0)} درجة</small>
@@ -1722,7 +1752,7 @@ async function renderLearningRoom(courseId, query) {
                         : !currentLesson.can_watch ||
                             lessons.some((l) => !l.can_watch)
                           ? `<a class="btn btn-primary btn-rect btn-sm" href="#/course/${e(courseId)}">اشترك لفتح باقي الدروس ←</a>`
-                          : `<span class="badge badge-success">نهاية الدروس المتاحة ✓</span>`
+                          : `<span class="badge badge-success">نهاية الدروس المتاحة ${svgIcon("check")}</span>`
                     }
                   </div>
                 </div>
@@ -1741,7 +1771,7 @@ async function renderLearningRoom(courseId, query) {
 
                   <div id="watch-tab-provider" style="display:none">
                     <div class="notice warning">
-                      <span>ⓘ</span>
+                      <span>${svgIcon("info")}</span>
                       <span>
                         <strong>مزود الفيديو الخارجي</strong><br>
                         الـBackend يرجع
@@ -1773,8 +1803,7 @@ async function renderAbout() {
             <div class="eyebrow">عن منصة تمكين</div>
             <h1>منصة كورسات تبني مهاراتك العملية</h1>
             <p>
-              تمكين تجمع المتدربين بأفضل المدربين في البرمجة، HTML، CSS، JavaScript،
-              المونتاج، والتصميم في بيئة منظمة وواضحة.
+              تمكين تجمع المتدربين بمدربين في البرمجة، التصميم، المونتاج، التصوير، التسويق، والتواصل الاجتماعي وغيرها في بيئة منظمة وواضحة.
             </p>
           </div>
 
@@ -1896,7 +1925,7 @@ async function renderAuth(type, query) {
                     <div class="role-choice">
                       <input id="role-student" type="radio" name="role" value="student" ${selectedRole === "student" ? "checked" : ""}>
                       <label for="role-student">
-                        <span class="role-icon">♙</span>
+                        <span class="role-icon">${svgIcon("user")}</span>
                         <span>
                           <strong>متدرب</strong>
                           <small>تصفح واشترك في الكورسات</small>
@@ -1907,7 +1936,7 @@ async function renderAuth(type, query) {
                     <div class="role-choice">
                       <input id="role-teacher" type="radio" name="role" value="teacher" ${selectedRole === "teacher" ? "checked" : ""}>
                       <label for="role-teacher">
-                        <span class="role-icon">▤</span>
+                        <span class="role-icon">${svgIcon("teacher")}</span>
                         <span>
                           <strong>مدرب</strong>
                           <small>انشر كورساتك بعد اعتماد الحساب</small>
@@ -1918,7 +1947,7 @@ async function renderAuth(type, query) {
                 </div>
 
                 <div class="notice warning" style="margin-bottom:16px">
-                  <span>ⓘ</span>
+                  <span>${svgIcon("info")}</span>
                   <span>حساب المدرب يحتاج موافقة إدارة المنصة قبل إنشاء الكورسات والدروس.</span>
                 </div>
 
@@ -1993,7 +2022,7 @@ async function renderProfile() {
                 state.user.role === "teacher"
                   ? `
                 <div class="notice ${state.user.approval_status === "approved" ? "" : "warning"}">
-                  <span>ⓘ</span>
+                  <span>${svgIcon("info")}</span>
                   <span>
                     حالة اعتماد المدرب: <strong>${e(statusLabel(state.user.approval_status))}</strong>
                     ${state.user.rejection_reason ? `<br>سبب الرفض: ${e(state.user.rejection_reason)}` : ""}
@@ -2073,22 +2102,22 @@ async function renderStudentHome() {
     const content = `
           <div class="stats-grid">
             <div class="stat-card">
-              <div class="stat-top"><span class="stat-icon">▣</span><span class="badge badge-success">نشط</span></div>
+              <div class="stat-top"><span class="stat-icon">${svgIcon("courses")}</span><span class="badge badge-success">نشط</span></div>
               <strong class="stat-value">${successfulCourses.size}</strong>
               <span class="stat-label">كورساتك المفعّلة</span>
             </div>
             <div class="stat-card">
-              <div class="stat-top"><span class="stat-icon">↗</span></div>
+              <div class="stat-top"><span class="stat-icon">${svgIcon("wallet")}</span></div>
               <strong class="stat-value">${payments.length}</strong>
               <span class="stat-label">محاولات الدفع</span>
             </div>
             <div class="stat-card">
-              <div class="stat-top"><span class="stat-icon">✓</span></div>
+              <div class="stat-top"><span class="stat-icon">${svgIcon("check")}</span></div>
               <strong class="stat-value">${payments.filter((item) => item.status === "succeeded").length}</strong>
               <span class="stat-label">عمليات دفع ناجحة</span>
             </div>
             <div class="stat-card">
-              <div class="stat-top"><span class="stat-icon">◷</span></div>
+              <div class="stat-top"><span class="stat-icon">${svgIcon("clock")}</span></div>
               <strong class="stat-value">${payments.filter((item) => item.status === "pending").length}</strong>
               <span class="stat-label">عمليات قيد التأكيد</span>
             </div>
@@ -2321,7 +2350,7 @@ async function renderPaymentResult() {
       <section class="section-tight">
         <div class="container">
           <div class="payment-hero">
-            <div class="payment-symbol pending">◷</div>
+            <div class="payment-symbol pending">${svgIcon("clock")}</div>
             <h1>بنراجع حالة الدفع</h1>
             <p>
               تم الرجوع من بوابة الدفع. بنستعلم من الخادم عن حالة العملية،
@@ -2437,7 +2466,7 @@ async function renderPaymentResult() {
   if (payment.status === "succeeded") {
     sessionStorage.removeItem("eduai_pending_payment_id");
     hero.querySelector(".payment-symbol").className = "payment-symbol";
-    hero.querySelector(".payment-symbol").textContent = "✓";
+    hero.querySelector(".payment-symbol").innerHTML = svgIcon("check");
     hero.querySelector("h1").textContent = "تم تأكيد الدفع بنجاح";
     hero.querySelector("p").textContent =
       "وصل تأكيد الدفع من الخادم وتم تفعيل اشتراكك. تقدر تبدأ الكورس دلوقتي.";
@@ -2455,8 +2484,9 @@ async function renderPaymentResult() {
     }
     hero.querySelector(".payment-symbol").className =
       `payment-symbol ${payment.status === "pending" ? "pending" : "failed"}`;
-    hero.querySelector(".payment-symbol").textContent =
-      payment.status === "pending" ? "◷" : "×";
+    hero.querySelector(".payment-symbol").innerHTML = svgIcon(
+      payment.status === "pending" ? "clock" : "close",
+    );
     hero.querySelector("h1").textContent =
       payment.status === "pending"
         ? "الدفع ما زال قيد التأكيد"
@@ -2536,7 +2566,7 @@ async function ensureTeacherApproved() {
 
               <div class="form-card wide" style="margin-top:0">
                 <div class="notice ${rejected ? "danger" : "warning"}">
-                  <span>ⓘ</span>
+                  <span>${svgIcon("info")}</span>
                   <span>
                     <strong>${rejected ? "حالة الطلب: مرفوض" : "حالة الطلب: قيد المراجعة"}</strong>
                     ${rejected ? `<br>${e(state.user.rejection_reason || "لم يتم إدخال سبب للرفض.")}` : "<br>مش هتظهر أدوات إنشاء الكورسات قبل موافقة الأدمن."}
@@ -2579,22 +2609,22 @@ async function renderTeacherHome() {
     const content = `
           <div class="stats-grid">
             <div class="stat-card">
-              <div class="stat-top"><span class="stat-icon">▣</span></div>
+              <div class="stat-top"><span class="stat-icon">${svgIcon("courses")}</span></div>
               <strong class="stat-value">${courses.length}</strong>
               <span class="stat-label">إجمالي الكورسات</span>
             </div>
             <div class="stat-card">
-              <div class="stat-top"><span class="stat-icon">✓</span></div>
+              <div class="stat-top"><span class="stat-icon">${svgIcon("check")}</span></div>
               <strong class="stat-value">${activeCount}</strong>
               <span class="stat-label">كورسات نشطة</span>
             </div>
             <div class="stat-card">
-              <div class="stat-top"><span class="stat-icon">◷</span></div>
+              <div class="stat-top"><span class="stat-icon">${svgIcon("clock")}</span></div>
               <strong class="stat-value">${courses.length - activeCount}</strong>
               <span class="stat-label">كورسات متوقفة</span>
             </div>
             <div class="stat-card">
-              <div class="stat-top"><span class="stat-icon">EGP</span></div>
+              <div class="stat-top"><span class="stat-icon">${svgIcon("money")}</span></div>
               <strong class="stat-value">—</strong>
               <span class="stat-label">المستحقات خارج المنصة</span>
             </div>
@@ -2626,7 +2656,7 @@ async function renderTeacherHome() {
                 </div>
               </div>
               <div class="notice warning mt-16">
-                <span>ⓘ</span>
+                <span>${svgIcon("info")}</span>
                 <span>تقدر ترفع فيديوهات الدروس مباشرة من صفحة إضافة درس باستخدام Bunny Stream.</span>
               </div>
             </div>
@@ -2787,7 +2817,7 @@ async function renderCourseForm(courseId = null) {
               <div class="form-grid">
                 <div class="field full">
                   <label>عنوان الكورس</label>
-                  <input name="title" minlength="3" maxlength="150" value="${e(course?.title || "")}" required placeholder="مثال: أساسيات HTML وCSS وJavaScript" />
+                  <input name="title" minlength="3" maxlength="150" value="${e(course?.title || "")}" required placeholder="مثال: أساسيات التصوير الفوتوغرافي" />
                 </div>
 
                 <div class="field full">
@@ -3307,8 +3337,8 @@ function renderStudentExamAttempt(exam, attempt) {
             marker: String.fromCharCode(65 + optionIndex),
           }))
         : [
-            { value: "true", label: "صح", marker: "✓" },
-            { value: "false", label: "خطأ", marker: "×" },
+            { value: "true", label: "صح", icon: "check" },
+            { value: "false", label: "خطأ", icon: "close" },
           ];
 
       return `
@@ -3326,9 +3356,9 @@ function renderStudentExamAttempt(exam, attempt) {
               <div class="student-exam-choice">
                 <input type="radio" id="${e(inputId)}" name="answer_${e(questionId)}" value="${e(option.value)}" autocomplete="off">
                 <label for="${e(inputId)}">
-                  <span class="student-exam-choice-marker">${e(option.marker)}</span>
+                  <span class="student-exam-choice-marker">${option.icon ? svgIcon(option.icon) : e(option.marker)}</span>
                   <span class="student-exam-choice-text">${e(option.label)}</span>
-                  <span class="student-exam-choice-check" aria-hidden="true">✓</span>
+                  <span class="student-exam-choice-check" aria-hidden="true">${svgIcon("check")}</span>
                 </label>
               </div>
             `;
@@ -3361,7 +3391,7 @@ function renderStudentExamAttempt(exam, attempt) {
             <p>اقرأ كل سؤال وحدد إجابتك. يمكنك ترك أي سؤال دون إجابة، لكن لن تُحسب له درجة.</p>
           </div>
           <div class="student-exam-timer-card" role="timer" aria-live="polite">
-            <span class="student-exam-timer-icon">◷</span>
+            <span class="student-exam-timer-icon">${svgIcon("clock")}</span>
             <div>
               <small id="student-exam-timer-label">الوقت المتبقي</small>
               <strong id="student-exam-timer">${formatExamTime(attempt.remaining_seconds)}</strong>
@@ -3400,7 +3430,7 @@ function renderStudentExamResult(result, exam) {
     <section class="section student-exam-page">
       <div class="container student-exam-container">
         <div class="student-exam-result-card">
-          <div class="student-exam-result-symbol">✓</div>
+          <div class="student-exam-result-symbol">${svgIcon("check")}</div>
           <span class="eyebrow">تم استلام إجاباتك</span>
           <h1>انتهى الاختبار</h1>
           <p>${e(exam.title || result.exam_title || "الاختبار")}</p>
@@ -3438,7 +3468,7 @@ function renderStudentExamReview(review) {
           <div class="exam-view-question-head">
             <strong>${index + 1}. ${e(question.question_text)}</strong>
             <span class="badge ${question.is_correct ? "badge-success" : "badge-warning"}">
-              ${question.is_correct ? "✓ صحيحة" : "✗ خاطئة"} (${question.earned_points}/${question.points})
+              ${question.is_correct ? `${svgIcon("check")} صحيحة` : `${svgIcon("close")} خاطئة`} (${question.earned_points}/${question.points})
             </span>
           </div>
           <p>إجابتك: ${e(answerText(question, question.student_answer))}</p>
@@ -3495,7 +3525,7 @@ async function renderStudentExam(examId) {
             { label: "الاختبار" },
           ])}
           <article class="student-exam-intro">
-            <div class="student-exam-intro-mark">✎</div>
+            <div class="student-exam-intro-mark">${svgIcon("edit")}</div>
             <span class="eyebrow">اختبر فهمك</span>
             <h1>${e(exam.title)}</h1>
             <p>${e(exam.description || "اقرأ التعليمات وابدأ الاختبار عندما تكون مستعدًا.")}</p>
@@ -3615,7 +3645,7 @@ async function renderExamDetails(examId) {
               .map(
                 (option, optionIndex) => `
               <div class="exam-view-option">
-                <span>${multipleChoice ? String.fromCharCode(65 + optionIndex) : optionIndex === 0 ? "✓" : "×"}</span>
+                <span>${multipleChoice ? String.fromCharCode(65 + optionIndex) : svgIcon(optionIndex === 0 ? "check" : "close")}</span>
                 <strong>${e(option)}</strong>
               </div>
             `,
@@ -3658,7 +3688,7 @@ async function renderExamDetails(examId) {
           !isStaff
             ? `
           <div class="notice info exam-info-notice">
-            <span>ⓘ</span>
+            <span>${svgIcon("info")}</span>
             <span>هذه معاينة لأسئلة الاختبار. بدء المحاولة وتسليم الإجابات وحفظ الدرجة يحتاج إلى API المحاولات.</span>
           </div>
         `
@@ -3820,7 +3850,7 @@ async function renderLessonForm(courseId, lessonId = null) {
               !lesson
                 ? `
               <div class="notice info" style="margin-bottom:18px">
-                <span>ⓘ</span>
+                <span>${svgIcon("info")}</span>
                 <span>ارفع الفيديو مباشرة من جهازك إلى Bunny Stream دون المرور عبر سيرفر المنصة.</span>
               </div>
             `
@@ -4152,7 +4182,7 @@ async function renderExamForm(lessonId) {
           `
           <div class="panel">
             <div class="notice warning">
-              <span>ⓘ</span>
+              <span>${svgIcon("info")}</span>
               <span>هذا الدرس لديه اختبار بالفعل. لا يمكن إنشاء اختبار آخر لنفس الدرس.</span>
             </div>
             <h2>${e(existingExam.title)}</h2>
@@ -4182,7 +4212,7 @@ async function renderExamForm(lessonId) {
           <div class="form-grid">
             <div class="field full">
               <label>عنوان الاختبار</label>
-              <input name="title" minlength="2" maxlength="150" required placeholder="مثال: اختبار تطبيق JavaScript" />
+              <input name="title" minlength="2" maxlength="150" required placeholder="مثال: اختبار الدرس الأول" />
             </div>
 
             <div class="field full">
@@ -4264,26 +4294,26 @@ async function renderAdminHome() {
     const content = `
           <div class="stats-grid">
             <div class="stat-card">
-              <div class="stat-top"><span class="stat-icon">♙</span><span class="badge badge-success">API</span></div>
+              <div class="stat-top"><span class="stat-icon">${svgIcon("user")}</span><span class="badge badge-success">API</span></div>
               <strong class="stat-value">${students.pagination?.total_users ?? "—"}</strong>
               <span class="stat-label">إجمالي المتدربين</span>
             </div>
 
             <div class="stat-card">
-              <div class="stat-top"><span class="stat-icon">▤</span><span class="badge badge-success">API</span></div>
+              <div class="stat-top"><span class="stat-icon">${svgIcon("teacher")}</span><span class="badge badge-success">API</span></div>
               <strong class="stat-value">${teachers.pagination?.total_users ?? "—"}</strong>
               <span class="stat-label">إجمالي المدربين</span>
             </div>
 
             <div class="stat-card">
-              <div class="stat-top"><span class="stat-icon">EGP</span><span class="badge badge-warning">غير متاح</span></div>
+              <div class="stat-top"><span class="stat-icon">${svgIcon("money")}</span><span class="badge badge-warning">غير متاح</span></div>
               <strong class="stat-value">—</strong>
               <span class="stat-label">إجمالي المبيعات</span>
               <small class="muted small-text">لا يوجد Admin Payments API حاليًا.</small>
             </div>
 
             <div class="stat-card">
-              <div class="stat-top"><span class="stat-icon">✓</span><span class="badge badge-warning">غير متاح</span></div>
+              <div class="stat-top"><span class="stat-icon">${svgIcon("check")}</span><span class="badge badge-warning">غير متاح</span></div>
               <strong class="stat-value">—</strong>
               <span class="stat-label">الاشتراكات الناجحة</span>
               <small class="muted small-text">لا يوجد Admin Subscriptions API حاليًا.</small>
@@ -4318,7 +4348,7 @@ async function renderAdminHome() {
                 <span class="badge badge-success">متصل</span>
               </div>
               <div class="notice warning">
-                <span>ⓘ</span>
+                <span>${svgIcon("info")}</span>
                 <span>مؤشرا المبيعات والاشتراكات لا يمكن حسابهما بدقة من الـAPI الحالية.</span>
               </div>
               <div class="action-item">
@@ -4520,8 +4550,8 @@ async function renderAdminCatalog() {
                   (subject) => `
                 <span class="subject-chip ${subject.is_active ? "" : "inactive"}">
                   ${e(subject.name)}
-                  <button type="button" data-action="edit-subject" data-class-id="${e(classItem._id)}" data-subject-id="${e(subject._id)}" data-subject-name="${e(subject.name)}" title="تعديل">✎</button>
-                  <button type="button" data-action="toggle-subject" data-class-id="${e(classItem._id)}" data-subject-id="${e(subject._id)}" data-active="${subject.is_active}" title="${subject.is_active ? "إيقاف" : "تفعيل"}">${subject.is_active ? "×" : "✓"}</button>
+                  <button type="button" data-action="edit-subject" data-class-id="${e(classItem._id)}" data-subject-id="${e(subject._id)}" data-subject-name="${e(subject.name)}" title="تعديل">${svgIcon("edit")}</button>
+                  <button type="button" data-action="toggle-subject" data-class-id="${e(classItem._id)}" data-subject-id="${e(subject._id)}" data-active="${subject.is_active}" title="${subject.is_active ? "إيقاف" : "تفعيل"}">${svgIcon(subject.is_active ? "close" : "check")}</button>
                 </span>
               `,
                 )
@@ -4552,7 +4582,7 @@ async function renderAdminCatalog() {
               <div class="form-grid">
                 <div class="field">
                   <label>اسم المسار</label>
-                  <input name="name" minlength="2" maxlength="100" required placeholder="تطوير الويب وصناعة المحتوى" />
+                  <input name="name" minlength="2" maxlength="100" required placeholder="صناعة المحتوى والتسويق" />
                 </div>
 
                 <div class="field">
@@ -4565,7 +4595,7 @@ async function renderAdminCatalog() {
 
                 <div class="field full">
                   <label>التخصصات (اكتب كل تخصص في سطر)</label>
-                  <textarea name="subjects" placeholder="HTML & CSS&#10;JavaScript&#10;مونتاج الفيديو&#10;تصميم الجرافيك"></textarea>
+                  <textarea name="subjects" placeholder="التصوير الفوتوغرافي&#10;مونتاج الفيديو&#10;تصميم الجرافيك&#10;التسويق الرقمي"></textarea>
                   <small class="field-hint">اختياري — بحد أقصى 20 تخصصًا، كل تخصص في سطر.</small>
                 </div>
               </div>
