@@ -12,7 +12,6 @@ import {
   assetPath,
   logoImg,
   heroIllustrationImg,
-  stageIconSvg,
   booksStackImg,
   courseCoverImage,
   teacherPhotoUrl,
@@ -110,6 +109,124 @@ const STAGES = [
     number: "03",
   },
 ];
+
+// المجالات وفروعها. الكلمات المفتاحية تربط الكورسات الموجودة بالمجال والفرع.
+const TRACKS = [
+  {
+    slug: "programming",
+    title: "البرمجة",
+    subtitle: "ابنِ مواقع وتطبيقات حقيقية من الصفر.",
+    image: "photo-1498050108023-c5249f4df085",
+    keywords: ["برمج", "programming", "coding"],
+    branches: [
+      { slug: "frontend", title: "تطوير الواجهات الأمامية", image: "photo-1619410283995-43d9134e7656", keywords: ["الواجهات الامامية", "فرونت", "front", "frontend", "html", "css", "react", "javascript"] },
+      { slug: "backend", title: "تطوير الخلفية", image: "photo-1515879218367-8466d910aaa4", keywords: ["الخلفية", "باك اند", "backend", "back-end", "node", "php", "django", "قواعد البيانات"] },
+      { slug: "mobile", title: "تطبيقات الموبايل", image: "photo-1605379399642-870262d3d051", keywords: ["موبايل", "الهاتف", "flutter", "android", "ios"] },
+      { slug: "python", title: "بايثون والذكاء الاصطناعي", image: "photo-1461749280684-dccba630e2f6", keywords: ["بايثون", "python", "ذكاء الاصطناعي", "ai", "تحليل البيانات"] },
+    ],
+  },
+  {
+    slug: "design",
+    title: "التصميم",
+    subtitle: "صمّم هويات وواجهات وأعمال بصرية تلفت النظر.",
+    image: "photo-1626785774573-4b799315345d",
+    keywords: ["تصميم", "design"],
+    branches: [
+      { slug: "graphic", title: "الجرافيك ديزاين", image: "photo-1509343256512-d77a5cb3791b", keywords: ["جرافيك", "graphic", "photoshop", "فوتوشوب", "illustrator"] },
+      { slug: "ui-ux", title: "تصميم واجهات وتجربة المستخدم", image: "photo-1558655146-d09347e92766", keywords: ["تجربة المستخدم", "تصميم واجهات", "ui", "ux", "figma", "فيجما"] },
+      { slug: "branding", title: "الهوية البصرية", image: "photo-1561070791-2526d30994b5", keywords: ["هوية", "branding", "لوجو", "شعار"] },
+      { slug: "illustration", title: "الرسم الرقمي", image: "photo-1787580116825-2e83592457ad", keywords: ["الرسم", "illustration", "procreate"] },
+    ],
+  },
+  {
+    slug: "montage",
+    title: "المونتاج",
+    subtitle: "حوّل اللقطات لفيديوهات احترافية.",
+    image: "photo-1490810194309-344b3661ba39",
+    keywords: ["مونتاج", "montage", "video editing"],
+    branches: [
+      { slug: "video", title: "مونتاج الفيديو", image: "photo-1574717024653-61fd2cf4d44d", keywords: ["مونتاج الفيديو", "premiere", "بريمير", "davinci", "دافنشي"] },
+      { slug: "motion", title: "الموشن جرافيك", image: "photo-1780642203579-e95141277cf4", keywords: ["موشن", "motion", "after effects", "افتر"] },
+      { slug: "color", title: "تصحيح الألوان", image: "photo-1614963326505-843868e1d83a", keywords: ["الالوان", "color grading"] },
+      { slug: "reels", title: "فيديوهات الريلز القصيرة", image: "photo-1627244714766-94dab62ed964", keywords: ["ريلز", "reels", "shorts", "capcut", "كاب كت"] },
+    ],
+  },
+  {
+    slug: "marketing",
+    title: "التسويق",
+    subtitle: "وصّل منتجك للجمهور الصح وحقق نتائج.",
+    image: "photo-1704440263700-e63c995b5dba",
+    keywords: ["تسويق", "marketing"],
+    branches: [
+      { slug: "social", title: "التسويق عبر السوشيال ميديا", image: "photo-1563986768494-4dee2763ff3f", keywords: ["سوشيال", "التواصل الاجتماعي", "social"] },
+      { slug: "ads", title: "الإعلانات الممولة", image: "photo-1557838923-2985c318be48", keywords: ["اعلانات", "ممولة", "ads", "media buying"] },
+      { slug: "content", title: "صناعة المحتوى", image: "photo-1599677427813-44b277c45710", keywords: ["المحتوى", "content", "copywriting"] },
+      { slug: "seo", title: "تحسين محركات البحث SEO", image: "photo-1571677246347-5040036b95cc", keywords: ["محركات البحث", "seo"] },
+    ],
+  },
+];
+
+function normalizeText(value) {
+  return String(value || "")
+    .toLowerCase()
+    .replace(/[أإآ]/g, "ا")
+    .replace(/ة/g, "ه")
+    .replace(/ى/g, "ي");
+}
+
+// الكلمات الإنجليزية تُطابق ككلمة كاملة (حتى لا تطابق "ui" كلمة "build").
+function matchesKeywords(text, keywords) {
+  const haystack = normalizeText(text);
+  return keywords.some((keyword) => {
+    const needle = normalizeText(keyword);
+    return /^[a-z]/.test(needle)
+      ? new RegExp(`(^|[^a-z])${needle}($|[^a-z])`).test(haystack)
+      : haystack.includes(needle);
+  });
+}
+
+// الأولوية لاسم المسار، ثم التخصص، ثم عنوان الكورس.
+function courseTrack(course) {
+  for (const text of [course.class?.name, course.subject?.name, course.title]) {
+    const track = TRACKS.find((item) =>
+      matchesKeywords(text, [
+        ...item.keywords,
+        ...item.branches.flatMap((branch) => branch.keywords),
+      ]),
+    );
+    if (track) return track;
+  }
+  return null;
+}
+
+function trackImageUrl(id, width = 600) {
+  return `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&h=${Math.round(width * 0.62)}&q=75`;
+}
+
+function imageCard({ href, image, title, text = "", active = false }) {
+  return `
+    <a class="card" href="${href}" style="display:block;padding:0;overflow:hidden;text-decoration:none;${active ? "outline:3px solid var(--navy);" : ""}">
+      <img src="${trackImageUrl(image)}" alt="${e(title)}" loading="lazy" style="display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#e8edf5" />
+      <span style="display:block;padding:16px">
+        <strong style="display:block;color:var(--navy);font-size:17px">${e(title)}</strong>
+        ${text ? `<span class="muted small-text" style="display:block;margin-top:6px">${e(text)}</span>` : ""}
+      </span>
+    </a>`;
+}
+
+const CARD_GRID_STYLE =
+  "display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))";
+
+function trackCards() {
+  return TRACKS.map((track) =>
+    imageCard({
+      href: `#/track/${track.slug}`,
+      image: track.image,
+      title: track.title,
+      text: track.subtitle,
+    }),
+  ).join("");
+}
 
 function toast(message, type = "success") {
   const item = document.createElement("div");
@@ -290,7 +407,7 @@ function header() {
             <input
               type="search"
               name="q"
-              placeholder="ابحث عن كورس (تصوير، تسويق، تصميم، برمجة)..."
+              placeholder="ابحث عن كورس (برمجة، تصميم، مونتاج، تسويق)..."
               aria-label="بحث"
             />
             <button type="submit" aria-label="بحث">${svgIcon("search")}</button>
@@ -345,14 +462,14 @@ function footer() {
 
               <p>
                 منصة كورسات عملية تساعدك تختار المدرب المناسب وتبني مهاراتك في
-                البرمجة، التصميم، المونتاج، التصوير، التسويق، والتواصل الاجتماعي بخطوات واضحة.
+                البرمجة، التصميم، المونتاج، والتسويق بخطوات واضحة.
               </p>
             </div>
 
             <div class="footer-links">
               <div>
                 <strong>استكشف</strong>
-                <a href="#/catalog">المستويات التدريبية</a>
+                <a href="#/tracks">المجالات التدريبية</a>
                 <a href="#/catalog">الكورسات</a>
                 <a href="#/teachers">المدربون</a>
               </div>
@@ -572,23 +689,6 @@ async function renderHome() {
     )
     .join("");
 
-  const stageCards = STAGES.map(
-    (stage) => `
-      <article class="stage-card-tamkeen">
-        <div class="stage-icon-wrap">
-          ${stageIconSvg(stage.value)}
-        </div>
-
-        <h3>${stage.title}</h3>
-        <p>${stage.subtitle}</p>
-
-        <a class="btn btn-navy" href="#/catalog?stage=${stage.value}">
-          استكشف المستوى
-        </a>
-      </article>
-    `,
-  ).join("");
-
   shell(`
       <section class="hero-tamkeen">
         <div class="container hero-tamkeen-grid">
@@ -601,7 +701,7 @@ async function renderHome() {
             </h1>
 
             <p>
-              تعلّم البرمجة، التصميم، المونتاج، التصوير، التسويق، والتواصل الاجتماعي مع مدربين
+              تعلّم البرمجة، التصميم، المونتاج، والتسويق مع مدربين
               عمليين في مكان واحد منظم وسهل.
             </p>
 
@@ -610,8 +710,8 @@ async function renderHome() {
                 اكتشف الكورسات ←
               </a>
 
-              <a href="#/catalog?stage=preparatory" class="text-link">
-                تصفح المستويات
+              <a href="#/tracks" class="text-link">
+                تصفح المجالات
               </a>
             </div>
           </div>
@@ -626,12 +726,12 @@ async function renderHome() {
         <div class="container">
           <div class="section-head center">
             <div class="eyebrow">ابدأ رحلة المهارات</div>
-            <h2>المستويات التدريبية</h2>
-            <p>كورسات عملية في مجالات متنوعة تناسب كل مستوى.</p>
+            <h2>المجالات التدريبية</h2>
+            <p>اختر مجالك ثم الفرع المناسب ليك.</p>
           </div>
 
-          <div class="stage-grid">
-            ${stageCards}
+          <div style="${CARD_GRID_STYLE}">
+            ${trackCards()}
           </div>
         </div>
       </section>
@@ -641,14 +741,14 @@ async function renderHome() {
           <div class="discovery-banner">
             <div class="discovery-banner-copy">
               <h2>اكتشف <span>كورساتنا</span></h2>
-              <p>برمجة، تصميم، مونتاج، تصوير، تسويق، وتواصل اجتماعي</p>
+              <p>برمجة، تصميم، مونتاج، وتسويق</p>
 
               <form class="search-pill-box" data-form="global-search">
                 <span class="search-icon">${svgIcon("search")}</span>
                 <input
                   type="search"
                   name="q"
-                  placeholder="ابحث عن كورس (مونتاج، تسويق، تصوير، تصميم)..."
+                  placeholder="ابحث عن كورس (برمجة، تصميم، مونتاج، تسويق)..."
                 />
               </form>
             </div>
@@ -669,7 +769,7 @@ async function renderHome() {
               : emptyState(
                   "الكورسات هتظهر هنا قريبًا",
                   "لسه مفيش كورسات متاحة حاليًا.",
-                  `<a class="btn btn-primary mt-16" href="#/catalog">تصفح المستويات</a>`,
+                  `<a class="btn btn-primary mt-16" href="#/tracks">تصفح المجالات</a>`,
                 )
           }
         </div>
@@ -708,89 +808,21 @@ async function renderCatalog(query) {
   loadingPage("بنجهز المسارات والكورسات...");
 
   try {
-    const selectedStage = query.get("stage") || "";
     const searchQuery = (query.get("q") || "").trim();
     const page = Math.max(1, Number(query.get("page") || 1));
 
     const [classes, coursesData] = await Promise.all([
       api("/api/classes/get_all_classes"),
-      !selectedStage
-        ? api(`/api/courses/get_all_courses?page=${page}&limit=12`)
-        : Promise.resolve(null),
+      api(`/api/courses/get_all_courses?page=${page}&limit=12`),
     ]);
 
     state.classCache = classes || [];
 
-    if (selectedStage) {
-      const stageName = stageTitle(selectedStage);
-      const filteredClasses = classes.filter(
-        (item) => item.education_stage === selectedStage,
-      );
-
-      const gradeCards = filteredClasses
-        .map(
-          (classItem) => `
-              <article class="stage-card-tamkeen">
-                <div class="stage-icon-wrap">
-                  ${stageIconSvg(selectedStage)}
-                </div>
-
-                <h3>${e(classItem.name)}</h3>
-
-                <p>
-                  جميع التخصصات والمدربين والكورسات الخاصة بـ
-                  ${e(classItem.name)}
-                  (${(classItem.subjects || []).length} تخصص).
-                </p>
-
-                <a class="btn btn-primary" href="#/browse?class_id=${e(classItem._id)}">
-                  استكشف المسار
-                </a>
-              </article>
-            `,
-        )
-        .join("");
-
-      shell(`
-              ${breadcrumb([
-                { label: "الرئيسية", href: "/" },
-                { label: "الكورسات", href: "/catalog" },
-                { label: stageName },
-              ])}
-
-              <section class="section-tight">
-                <div class="container">
-                  <div class="stage-banner-box">
-                    <h1>${e(stageName)}</h1>
-                    <p>
-                      اختر المسار التدريبي للوصول إلى المدربين والتخصصات والكورسات المناسبة لك.
-                    </p>
-                  </div>
-
-                  ${
-                    gradeCards
-                      ? `<div class="stage-grid">${gradeCards}</div>`
-                      : emptyState(
-                          "لا توجد مسارات في هذا المستوى",
-                          "جرّب اختيار مستوى تدريبي آخر.",
-                          `<a class="btn btn-primary mt-16" href="#/catalog">كل المستويات</a>`,
-                        )
-                  }
-                </div>
-              </section>
-            `);
-
-      return;
-    }
-
-    const stageChips = [
-      `<a class="filter-chip active" href="#/catalog">كل المستويات</a>`,
-      ...STAGES.map(
-        (item) => `
-              <a class="filter-chip" href="#/catalog?stage=${item.value}">
-                ${item.title}
-              </a>
-            `,
+    const trackChips = [
+      `<a class="filter-chip active" href="#/catalog">كل المجالات</a>`,
+      ...TRACKS.map(
+        (track) =>
+          `<a class="filter-chip" href="#/track/${track.slug}">${track.title}</a>`,
       ),
     ].join("");
 
@@ -824,9 +856,6 @@ async function renderCatalog(query) {
           <article class="class-admin-card">
             <div class="class-admin-head">
               <div>
-                <div class="eyebrow">
-                  ${e(stageTitle(classItem.education_stage))}
-                </div>
                 <h3>${e(classItem.name)}</h3>
               </div>
 
@@ -867,7 +896,7 @@ async function renderCatalog(query) {
                 <div class="discovery-banner-copy">
                   <h1>تصفح <span>الكورسات</span> والمسارات</h1>
                   <p>
-                    اختار مستواك أو ابحث مباشرة عن كورس (برمجة، تصميم، مونتاج، تصوير، تسويق)
+                    اختار مجالك أو ابحث مباشرة عن كورس (برمجة، تصميم، مونتاج، تسويق)
                   </p>
 
                   <form class="search-pill-box" data-form="catalog-search">
@@ -885,7 +914,7 @@ async function renderCatalog(query) {
               </div>
 
               <div class="filter-bar">
-                <div class="filter-chips">${stageChips}</div>
+                <div class="filter-chips">${trackChips}</div>
                 <span class="muted small-text">${courses.length} كورس متاح</span>
               </div>
 
@@ -916,6 +945,98 @@ async function renderCatalog(query) {
         `);
   } catch (error) {
     errorPage(error, "#/");
+  }
+}
+
+function renderTracks() {
+  shell(`
+    ${breadcrumb([{ label: "الرئيسية", href: "/" }, { label: "المجالات" }])}
+    <section class="section-tight">
+      <div class="container">
+        <div class="decorated-heading">
+          <h1>المجالات التدريبية</h1>
+          <p>اختر مجالك ثم الفرع المناسب ليك.</p>
+        </div>
+        <div style="${CARD_GRID_STYLE}">${trackCards()}</div>
+      </div>
+    </section>
+  `);
+}
+
+async function renderTrack(slug, query) {
+  const track = TRACKS.find((item) => item.slug === slug);
+  if (!track) return pageNotFound();
+
+  const branch = track.branches.find(
+    (item) => item.slug === query.get("branch"),
+  );
+  loadingPage("بنجهز الكورسات...");
+
+  try {
+    const allCourses = await fetchAllPaginatedItems(
+      "/api/courses/get_all_courses",
+      "courses",
+    );
+    let courses = allCourses.filter(
+      (course) => courseTrack(course)?.slug === track.slug,
+    );
+
+    if (branch) {
+      courses = courses.filter((course) =>
+        matchesKeywords(`${course.subject?.name || ""} ${course.title || ""}`, [
+          branch.title,
+          ...branch.keywords,
+        ]),
+      );
+    }
+
+    const branchCards = track.branches
+      .map((item) =>
+        imageCard({
+          href: `#/track/${track.slug}?branch=${item.slug}`,
+          image: item.image,
+          title: item.title,
+          active: item.slug === branch?.slug,
+        }),
+      )
+      .join("");
+
+    shell(`
+      ${breadcrumb([
+        { label: "الرئيسية", href: "/" },
+        { label: "المجالات", href: "/tracks" },
+        ...(branch
+          ? [{ label: track.title, href: `/track/${track.slug}` }, { label: branch.title }]
+          : [{ label: track.title }]),
+      ])}
+      <section class="section-tight">
+        <div class="container">
+          <div class="decorated-heading">
+            <h1>${e(track.title)}</h1>
+            <p>${e(track.subtitle)}</p>
+          </div>
+
+          <div style="${CARD_GRID_STYLE}">${branchCards}</div>
+
+          <div class="section-head" style="margin-top:46px">
+            <div><h2>كورسات ${e(branch?.title || track.title)}</h2></div>
+            ${branch ? `<a class="text-link" href="#/track/${track.slug}">كل فروع ${e(track.title)} ←</a>` : ""}
+          </div>
+
+          ${
+            courses.length
+              ? `<div class="course-grid">${courses.map((course) => courseCard(course)).join("")}</div>`
+              : emptyState(
+                  "لا توجد كورسات هنا حتى الآن",
+                  "جرّب فرعًا آخر أو تصفح كل الكورسات.",
+                  `<a class="btn btn-primary mt-16" href="#/catalog">كل الكورسات</a>`,
+                )
+          }
+        </div>
+      </section>
+    `);
+  } catch (error) {
+    errorPage(error, "#/tracks");
   }
 }
 
@@ -1016,10 +1137,6 @@ async function renderBrowse(query) {
           ${breadcrumb([
             { label: "الرئيسية", href: "/" },
             { label: "الكورسات", href: "/catalog" },
-            {
-              label: stageTitle(classData.education_stage),
-              href: `/catalog?stage=${classData.education_stage}`,
-            },
             { label: classData.name },
           ])}
 
@@ -1193,15 +1310,6 @@ async function renderTeacherProfile(teacherId, query) {
       ...new Set(courses.map((course) => course.class?.name).filter(Boolean)),
     ];
 
-    const stageNames = [
-      ...new Set(
-        courses
-          .map((course) => course.class?.education_stage)
-          .filter(Boolean)
-          .map((stage) => stageTitle(stage)),
-      ),
-    ];
-
     const specializationText = subjectNames.length
       ? `مدرب ${subjectNames.join("، ")}`
       : "مدرب معتمد";
@@ -1211,13 +1319,6 @@ async function renderTeacherProfile(teacherId, query) {
         ? classNames[0]
         : classNames.length > 1
           ? "عدة مسارات تدريبية"
-          : "";
-
-    const stageText =
-      stageNames.length === 1
-        ? stageNames[0]
-        : stageNames.length > 1
-          ? "مستويات متعددة"
           : "";
 
     const cards = courses
@@ -1245,7 +1346,6 @@ async function renderTeacherProfile(teacherId, query) {
 
                   <div class="teacher-profile-role">
                     ${svgIcon("sparkle")} ${e(specializationText)}
-                    ${stageText ? `— ${e(stageText)}` : ""}
                   </div>
 
                   <p class="teacher-profile-bio">
@@ -1318,10 +1418,6 @@ async function renderCourseDetail(courseId) {
 
     const subjectName = course.subject?.name || "تخصص عملي";
     const className = course.class?.name || "";
-    const stageName = course.class?.education_stage
-      ? stageTitle(course.class.education_stage)
-      : "";
-
     const teacherName = course.teacher?.name || "مدرب معتمد";
     const teacherId = course.teacher?._id || "";
 
@@ -1370,14 +1466,6 @@ async function renderCourseDetail(courseId) {
           ${breadcrumb([
             { label: "الرئيسية", href: "/" },
             { label: "الكورسات", href: "/catalog" },
-            ...(stageName
-              ? [
-                  {
-                    label: stageName,
-                    href: `/catalog?stage=${course.class.education_stage}`,
-                  },
-                ]
-              : []),
             ...(className
               ? [
                   {
@@ -1397,7 +1485,6 @@ async function renderCourseDetail(courseId) {
                   <div class="course-hero-teacher">مع المدرب: <strong>${e(teacherName)}</strong></div>
 
                   <div class="pill-tags">
-                    ${stageName ? `<span class="pill-tag">${e(stageName)}</span>` : ""}
                     ${className ? `<span class="pill-tag">${e(className)}</span>` : ""}
                     <span class="pill-tag">${e(subjectName)}</span>
                     ${course.term ? `<span class="pill-tag">${e(course.term)}</span>` : ""}
@@ -2768,7 +2855,7 @@ function classOptions(classes, selectedId = "") {
         .map(
           (item) => `
         <option value="${e(item._id)}" ${selectedId === item._id ? "selected" : ""}>
-          ${e(stageTitle(item.education_stage))} — ${e(item.name)}
+          ${e(item.name)}
         </option>
       `,
         )
@@ -4728,6 +4815,7 @@ async function renderAdminCatalog() {
           <div class="panel">
             <div class="panel-title">
               <div><h2>إضافة مسار تدريبي</h2><p>حدد المستوى وأضف التخصصات المرتبطة بالمسار.</p></div>
+              <button class="btn btn-navy btn-sm" type="button" data-action="seed-tracks">إنشاء المجالات الأساسية وفروعها</button>
             </div>
 
             <form data-form="create-class">
@@ -5098,6 +5186,49 @@ async function actionClick(button) {
         toast("تم تفعيل الحساب.");
         await render();
         break;
+
+      case "seed-tracks": {
+        if (!window.confirm("إضافة البرمجة والتصميم والمونتاج والتسويق بفروعهم؟")) break;
+        const lists = await Promise.all([
+          api("/api/classes/admin/get_all_classes?is_active=true"),
+          api("/api/classes/admin/get_all_classes?is_active=false"),
+        ]);
+        const existing = lists.flat();
+
+        for (const track of TRACKS) {
+          const current = existing.find(
+            (item) => normalizeText(item.name) === normalizeText(track.title),
+          );
+
+          if (!current) {
+            await api("/api/classes/create_class", {
+              method: "POST",
+              body: {
+                name: track.title,
+                education_stage: "primary",
+                subjects: track.branches.map((branch) => ({ name: branch.title })),
+              },
+            });
+            continue;
+          }
+
+          const names = new Set(
+            (current.subjects || []).map((item) => normalizeText(item.name)),
+          );
+          for (const branch of track.branches) {
+            if (names.has(normalizeText(branch.title))) continue;
+            await api(`/api/classes/add_subject/${current._id}`, {
+              method: "POST",
+              body: { name: branch.title },
+            });
+          }
+        }
+
+        toast("تم تجهيز المجالات وفروعها.");
+        state.classCache = [];
+        await render();
+        break;
+      }
 
       case "toggle-class": {
         const active = button.dataset.active === "true";
@@ -5965,6 +6096,10 @@ async function render() {
   if (path === "/") return renderHome();
   if (path === "/catalog") return renderCatalog(query);
   if (path === "/browse") return renderBrowse(query);
+  if (path === "/tracks") return renderTracks();
+
+  const trackMatch = path.match(/^\/track\/([a-z-]+)$/);
+  if (trackMatch) return renderTrack(trackMatch[1], query);
   if (path === "/teachers") return renderTeachers(query);
 
   if (path === "/teacher-courses-list") {
