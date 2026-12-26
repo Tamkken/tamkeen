@@ -2996,6 +2996,7 @@ async function renderTeacherExams(query) {
           <td>${date(exam.createdAt)}</td>
           <td>
             <a class="btn btn-soft btn-sm" href="#/teacher/exams/${e(exam._id)}">عرض الاختبار</a>
+            <a class="btn btn-primary btn-sm" href="#/teacher/exams/${e(exam._id)}/results">نتائج الطلاب</a>
           </td>
         </tr>
       `;
@@ -3555,6 +3556,155 @@ async function renderStudentExam(examId) {
   }
 }
 
+// ======================================================
+// نتائج الطلاب (للمدرب)
+// ======================================================
+
+const ATTEMPT_STATUS = {
+  submitted: ["badge-success", "تم التسليم"],
+  expired: ["badge-warning", "انتهى الوقت"],
+  in_progress: ["badge-muted", "جارية الآن"],
+};
+
+function attemptBadge(status) {
+  const [cls, label] = ATTEMPT_STATUS[status] || ["badge-muted", status];
+  return `<span class="badge ${cls}">${e(label)}</span>`;
+}
+
+async function renderExamResults(examId, query) {
+  if (!(await ensureTeacherApproved())) return;
+  loadingPage("جاري تحميل نتائج الطلاب...");
+
+  try {
+    const page = Math.max(1, Number(query.get("page") || 1));
+    const data = await api(
+      `/api/exams/get_exam_results/${encodeURIComponent(examId)}?${qs({ page, limit: 20 })}`,
+    );
+    const { exam, stats, results } = data;
+
+    const rows = results
+      .map(
+        (item) => `
+          <tr>
+            <td>
+              <strong>${e(item.student?.name || "حساب محذوف")}</strong>
+              <br><small class="muted">${e(item.student?.email || "")}</small>
+            </td>
+            <td>${attemptBadge(item.status)}</td>
+            <td>${item.status === "submitted" ? `${item.score} / ${item.total_points}` : "—"}</td>
+            <td>${item.status === "submitted" ? `${item.percentage}%` : "—"}</td>
+            <td>${date(item.submitted_at)}</td>
+            <td>${
+              item.status === "in_progress"
+                ? "—"
+                : `<a class="btn btn-soft btn-sm" href="#/teacher/attempts/${e(item.attempt_id)}">عرض الإجابات</a>`
+            }</td>
+          </tr>
+        `,
+      )
+      .join("");
+
+    const statCard = (icon, value, label) => `
+      <div class="stat-card">
+        <div class="stat-top"><span class="stat-icon">${svgIcon(icon)}</span></div>
+        <strong class="stat-value">${value}</strong>
+        <span class="stat-label">${label}</span>
+      </div>`;
+    const none = stats.submitted_count === 0;
+
+    const content = `
+      <div class="stats-grid">
+        ${statCard("user", stats.submitted_count, "محاولات مسلّمة")}
+        ${statCard("grid", none ? "—" : stats.average_score, "متوسط الدرجات")}
+        ${statCard("check", none ? "—" : stats.highest_score, "أعلى درجة")}
+        ${statCard("info", none ? "—" : stats.lowest_score, "أقل درجة")}
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <div><h2>${e(exam.title)}</h2><p>الدرجة الكلية: ${exam.total_points} — ${exam.question_count} سؤال</p></div>
+          <a class="btn btn-soft btn-sm" href="#/teacher/exams">رجوع</a>
+        </div>
+        ${
+          rows
+            ? `
+              <div class="data-table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr><th>الطالب</th><th>الحالة</th><th>الدرجة</th><th>النسبة</th><th>تاريخ التسليم</th><th>الإجابات</th></tr>
+                  </thead>
+                  <tbody>${rows}</tbody>
+                </table>
+              </div>
+              ${pagination(data, `/teacher/exams/${examId}/results`)}
+            `
+            : emptyState("لا توجد نتائج بعد", "ستظهر درجات الطلاب هنا بعد أن يبدأوا الاختبار.")
+        }
+      </div>
+    `;
+
+    shell(
+      dashboard("نتائج الطلاب", "درجات الطلاب في هذا الاختبار.", "/teacher/exams", content, TEACHER_NAV),
+    );
+  } catch (error) {
+    errorPage(error, "#/teacher/exams");
+  }
+}
+
+async function renderStudentAttempt(attemptId) {
+  if (!(await ensureTeacherApproved())) return;
+  loadingPage("جاري تحميل إجابات الطالب...");
+
+  try {
+    const attempt = await api(
+      `/api/exams/get_student_attempt/${encodeURIComponent(attemptId)}`,
+    );
+
+    const answerText = (question, value) => {
+      if (value === null || value === undefined) return "لم يجب";
+      if (question.type === "true_false") return value ? "صح" : "خطأ";
+      return question.options[value] ?? "—";
+    };
+
+    const questions = attempt.questions
+      .map(
+        (question, index) => `
+          <article class="exam-view-question">
+            <div class="exam-view-question-head">
+              <strong>${index + 1}. ${e(question.question_text)}</strong>
+              <span class="badge ${question.is_correct ? "badge-success" : "badge-warning"}">
+                ${question.is_correct ? "صحيحة" : "خاطئة"} (${question.earned_points}/${question.points})
+              </span>
+            </div>
+            <p>إجابة الطالب: ${e(answerText(question, question.student_answer))}</p>
+            ${question.is_correct ? "" : `<p>الإجابة الصحيحة: <strong>${e(answerText(question, question.correct_answer))}</strong></p>`}
+          </article>
+        `,
+      )
+      .join("");
+
+    const content = `
+      <div class="panel exam-view-panel">
+        <div class="panel-title">
+          <div>
+            <h2>${e(attempt.student?.name || "حساب محذوف")}</h2>
+            <p>${e(attempt.exam_title)} — الدرجة: ${attempt.score} / ${attempt.total_points} (${attempt.percentage}%)</p>
+          </div>
+          <a class="btn btn-soft btn-sm" href="#/teacher/exams/${e(attempt.exam_id)}/results">رجوع للنتائج</a>
+        </div>
+        ${attemptBadge(attempt.status)}
+        <div class="exam-view-questions">${questions}</div>
+      </div>
+    `;
+
+    shell(
+      dashboard("إجابات الطالب", "مراجعة المحاولة سؤالًا بسؤال.", "/teacher/exams", content, TEACHER_NAV),
+    );
+  } catch (error) {
+    errorPage(error, "#/teacher/exams");
+  }
+}
+
 async function renderExamDetails(examId) {
   const role = state.user?.role;
   if (!["student", "teacher", "admin"].includes(role)) {
@@ -3676,6 +3826,7 @@ async function renderExamDetails(examId) {
             <p>${e(exam.description || "لا يوجد وصف إضافي للاختبار.")}</p>
           </div>
           <a class="btn btn-soft btn-sm" href="#${backPath}">رجوع</a>
+          ${role === "teacher" ? `<a class="btn btn-primary btn-sm" href="#/teacher/exams/${e(exam._id)}/results">نتائج الطلاب</a>` : ""}
         </div>
 
         <div class="exam-summary-grid">
@@ -3748,7 +3899,8 @@ async function renderTeacherLessons(courseId) {
                 <a class="btn btn-soft btn-sm" href="#/teacher/lessons/${e(lesson._id)}/edit">تعديل</a>
                 ${
                   existingExam
-                    ? `<a class="btn btn-soft btn-sm" href="#/teacher/exams/${e(existingExam._id)}">عرض الاختبار</a>`
+                    ? `<a class="btn btn-soft btn-sm" href="#/teacher/exams/${e(existingExam._id)}">عرض الاختبار</a>
+                       <a class="btn btn-soft btn-sm" href="#/teacher/exams/${e(existingExam._id)}/results">النتائج</a>`
                     : !lesson.is_archived
                       ? `<a class="btn btn-primary btn-sm" href="#/teacher/lessons/${e(lesson._id)}/exam/new">إضافة اختبار</a>`
                       : ""
@@ -5852,6 +6004,12 @@ async function render() {
 
   let match = path.match(/^\/student\/exams\/([a-f\d]{24})$/i);
   if (match) return renderStudentExam(match[1]);
+
+  match = path.match(/^\/teacher\/exams\/([a-f\d]{24})\/results$/i);
+  if (match) return renderExamResults(match[1], query);
+
+  match = path.match(/^\/teacher\/attempts\/([a-f\d]{24})$/i);
+  if (match) return renderStudentAttempt(match[1]);
 
   match = path.match(/^\/teacher\/exams\/([a-f\d]{24})$/i);
   if (match) return renderExamDetails(match[1]);
