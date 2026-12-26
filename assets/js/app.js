@@ -89,27 +89,6 @@ const state = {
 
 let examCountdownInterval = null;
 
-const STAGES = [
-  {
-    value: "primary",
-    title: "المستوى المبتدئ",
-    subtitle: "ابدأ من الصفر وتعلّم أساسيات المجال الذي تختاره.",
-    number: "01",
-  },
-  {
-    value: "preparatory",
-    title: "المستوى المتوسط",
-    subtitle: "طبّق على مشاريع حقيقية وتمرّن على أدوات مجالك.",
-    number: "02",
-  },
-  {
-    value: "secondary",
-    title: "المستوى المتقدم",
-    subtitle: "أتقن مهارات الاحتراف وجهّز أعمالك لسوق العمل.",
-    number: "03",
-  },
-];
-
 // المجالات وفروعها. الكلمات المفتاحية تربط الكورسات الموجودة بالمجال والفرع.
 const TRACKS = [
   {
@@ -294,12 +273,6 @@ function redirectAfterPaymentReturn(payment) {
 
 function go(path) {
   window.location.hash = path.startsWith("#") ? path.slice(1) : path;
-}
-
-function stageTitle(stage) {
-  return (
-    STAGES.find((item) => item.value === stage)?.title || statusLabel(stage)
-  );
 }
 
 function roleName(role) {
@@ -4777,7 +4750,6 @@ async function renderAdminCatalog() {
           <article class="class-admin-card">
             <div class="class-admin-head">
               <div>
-                <div class="eyebrow">${e(stageTitle(classItem.education_stage))}</div>
                 <h3 style="margin-top:5px">${e(classItem.name)}</h3>
               </div>
               ${statusBadge(classItem.is_active ? "active" : "suspended")}
@@ -4814,23 +4786,15 @@ async function renderAdminCatalog() {
     const content = `
           <div class="panel">
             <div class="panel-title">
-              <div><h2>إضافة مسار تدريبي</h2><p>حدد المستوى وأضف التخصصات المرتبطة بالمسار.</p></div>
+              <div><h2>إضافة مسار تدريبي</h2><p>اكتب اسم المسار وأضف التخصصات المرتبطة به.</p></div>
               <button class="btn btn-navy btn-sm" type="button" data-action="seed-tracks">إنشاء المجالات الأساسية وفروعها</button>
             </div>
 
             <form data-form="create-class">
               <div class="form-grid">
-                <div class="field">
+                <div class="field full">
                   <label>اسم المسار</label>
                   <input name="name" minlength="2" maxlength="100" required placeholder="صناعة المحتوى والتسويق" />
-                </div>
-
-                <div class="field">
-                  <label>المستوى التدريبي</label>
-                  <select name="education_stage" required>
-                    <option value="">اختار المستوى</option>
-                    ${STAGES.map((stage) => `<option value="${stage.value}">${stage.title}</option>`).join("")}
-                  </select>
                 </div>
 
                 <div class="field full">
@@ -5961,7 +5925,7 @@ async function handleFormSubmit(form) {
           method: "POST",
           body: {
             name: formData.get("name").trim(),
-            education_stage: formData.get("education_stage"),
+            education_stage: "primary", // الـBackend يطلبها، ولا تظهر في الواجهة
             subjects,
           },
         });
