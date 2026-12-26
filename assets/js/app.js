@@ -773,10 +773,18 @@ async function renderCatalog(query) {
 
       courses = courses.filter(
         (course) =>
-          String(course.title || "").toLowerCase().includes(qLower) ||
-          String(course.teacher?.name || "").toLowerCase().includes(qLower) ||
-          String(course.subject?.name || "").toLowerCase().includes(qLower) ||
-          String(course.class?.name || "").toLowerCase().includes(qLower),
+          String(course.title || "")
+            .toLowerCase()
+            .includes(qLower) ||
+          String(course.teacher?.name || "")
+            .toLowerCase()
+            .includes(qLower) ||
+          String(course.subject?.name || "")
+            .toLowerCase()
+            .includes(qLower) ||
+          String(course.class?.name || "")
+            .toLowerCase()
+            .includes(qLower),
       );
     }
 
@@ -810,7 +818,8 @@ async function renderCatalog(query) {
                 >${e(subject.name)} ←</a>
               `,
                   )
-                  .join("") || `<span class="muted small-text">لا توجد تخصصات</span>`
+                  .join("") ||
+                `<span class="muted small-text">لا توجد تخصصات</span>`
               }
             </div>
           </article>
@@ -942,8 +951,12 @@ async function renderBrowse(query) {
     if (searchQ) {
       teachers = teachers.filter(
         (t) =>
-          String(t.name || "").toLowerCase().includes(searchQ) ||
-          String(t.subjectName || "").toLowerCase().includes(searchQ),
+          String(t.name || "")
+            .toLowerCase()
+            .includes(searchQ) ||
+          String(t.subjectName || "")
+            .toLowerCase()
+            .includes(searchQ),
       );
     }
 
@@ -1056,8 +1069,12 @@ async function renderTeachers(query) {
     if (searchQ) {
       teachers = teachers.filter(
         (t) =>
-          String(t.name || "").toLowerCase().includes(searchQ) ||
-          String(t.subjectName || "").toLowerCase().includes(searchQ),
+          String(t.name || "")
+            .toLowerCase()
+            .includes(searchQ) ||
+          String(t.subjectName || "")
+            .toLowerCase()
+            .includes(searchQ),
       );
     }
 
@@ -1326,10 +1343,20 @@ async function renderCourseDetail(courseId) {
             { label: "الرئيسية", href: "/" },
             { label: "الكورسات", href: "/catalog" },
             ...(stageName
-              ? [{ label: stageName, href: `/catalog?stage=${course.class.education_stage}` }]
+              ? [
+                  {
+                    label: stageName,
+                    href: `/catalog?stage=${course.class.education_stage}`,
+                  },
+                ]
               : []),
             ...(className
-              ? [{ label: className, href: `/browse?class_id=${course.class._id}` }]
+              ? [
+                  {
+                    label: className,
+                    href: `/browse?class_id=${course.class._id}`,
+                  },
+                ]
               : []),
             { label: course.title },
           ])}
@@ -1404,7 +1431,10 @@ async function renderCourseDetail(courseId) {
                     <div class="lesson-list">
                       ${
                         lessonRows ||
-                        emptyState("لسه مفيش دروس مضافة", "المدرب هيضيف دروس الكورس قريبًا.")
+                        emptyState(
+                          "لسه مفيش دروس مضافة",
+                          "المدرب هيضيف دروس الكورس قريبًا.",
+                        )
                       }
                     </div>
                   </div>
@@ -1529,7 +1559,9 @@ async function renderLearningRoom(courseId, query) {
         ? lessons[currentIndex + 1]
         : null;
 
-    const progressPercent = Math.round(((currentIndex + 1) / lessons.length) * 100);
+    const progressPercent = Math.round(
+      ((currentIndex + 1) / lessons.length) * 100,
+    );
 
     const lessonSidebarItems = lessons
       .map((lesson) => {
@@ -1671,7 +1703,7 @@ async function renderLearningRoom(courseId, query) {
                           <small>${Number(currentLessonExam.questions?.length || 0)} سؤال · ${Number(currentLessonExam.duration_minutes || 0)} دقيقة · ${Number(currentLessonExam.total_points || 0)} درجة</small>
                         </div>
                       </div>
-                      <a class="btn btn-primary btn-sm" href="#/student/exams/${e(currentLessonExam._id)}">ابدأ الاختبار ←</a>
+                      <a class="btn btn-primary btn-sm" href="#/student/exams/${e(currentLessonExam._id)}">الذهاب إلى الاختبار ←</a>
                     </div>
                   `
                       : ""
@@ -1687,7 +1719,8 @@ async function renderLearningRoom(courseId, query) {
                     ${
                       nextLesson
                         ? `<a class="btn btn-primary btn-rect btn-sm" href="#/learn/${e(courseId)}?lesson=${e(nextLesson._id)}">الدرس التالي ←</a>`
-                        : !currentLesson.can_watch || lessons.some((l) => !l.can_watch)
+                        : !currentLesson.can_watch ||
+                            lessons.some((l) => !l.can_watch)
                           ? `<a class="btn btn-primary btn-rect btn-sm" href="#/course/${e(courseId)}">اشترك لفتح باقي الدروس ←</a>`
                           : `<span class="badge badge-success">نهاية الدروس المتاحة ✓</span>`
                     }
@@ -2112,7 +2145,9 @@ async function renderStudentCourses() {
     const byCourse = new Map();
 
     payments
-      .filter((payment) => payment.status === "succeeded" && payment.course?._id)
+      .filter(
+        (payment) => payment.status === "succeeded" && payment.course?._id,
+      )
       .forEach((payment) => {
         if (!byCourse.has(payment.course._id)) {
           byCourse.set(payment.course._id, {
@@ -2163,7 +2198,9 @@ async function renderStudentPayments(query) {
 
   try {
     const page = Math.max(1, Number(query.get("page") || 1));
-    const data = await api(`/api/payments/get_my_payments?page=${page}&limit=10`);
+    const data = await api(
+      `/api/payments/get_my_payments?page=${page}&limit=10`,
+    );
     const payments = data.payments || [];
 
     const rows = payments
@@ -2217,7 +2254,10 @@ async function renderStudentPayments(query) {
                   </div>
                   ${pagination(data, `/student/payments?${qs({ page })}`)}
                 `
-                : emptyState("لا توجد مدفوعات", "ستظهر عمليات الشراء هنا بعد بدء أول محاولة دفع.")
+                : emptyState(
+                    "لا توجد مدفوعات",
+                    "ستظهر عمليات الشراء هنا بعد بدء أول محاولة دفع.",
+                  )
             }
           </div>
         `;
@@ -2326,9 +2366,12 @@ async function renderPaymentResult() {
   for (let attempt = 0; attempt < 10; attempt += 1) {
     if (paymentId) {
       try {
-        payment = await api(`/api/payments/get_my_payment/${encodeURIComponent(paymentId)}`);
+        payment = await api(
+          `/api/payments/get_my_payment/${encodeURIComponent(paymentId)}`,
+        );
       } catch (error) {
-        if (error.status !== 404) console.warn("Payment ID lookup failed", error);
+        if (error.status !== 404)
+          console.warn("Payment ID lookup failed", error);
         payment = null;
       }
     }
@@ -2336,22 +2379,38 @@ async function renderPaymentResult() {
     if (!payment && merchantOrderId) {
       try {
         const data = await getStudentPayments();
-        payment = data.find((item) => item.merchant_order_id === merchantOrderId) || null;
+        payment =
+          data.find((item) => item.merchant_order_id === merchantOrderId) ||
+          null;
       } catch (error) {
         console.warn("Payment order lookup failed", error);
       }
     }
 
-    if (payment && ["succeeded", "failed", "expired", "refunded"].includes(payment.status)) {
+    if (
+      payment &&
+      ["succeeded", "failed", "expired", "refunded"].includes(payment.status)
+    ) {
       break;
     }
 
-    if (payment && payment.status === "pending" && [1, 3, 5, 7].includes(attempt)) {
+    if (
+      payment &&
+      payment.status === "pending" &&
+      [1, 3, 5, 7].includes(attempt)
+    ) {
       try {
-        const reconciled = await api(`/api/payments/reconcile/${encodeURIComponent(payment._id)}`, {
-          method: "POST",
-        });
-        if (reconciled && reconciled.status && reconciled.status !== "pending") {
+        const reconciled = await api(
+          `/api/payments/reconcile/${encodeURIComponent(payment._id)}`,
+          {
+            method: "POST",
+          },
+        );
+        if (
+          reconciled &&
+          reconciled.status &&
+          reconciled.status !== "pending"
+        ) {
           payment = reconciled;
           break;
         }
@@ -2380,20 +2439,24 @@ async function renderPaymentResult() {
     hero.querySelector(".payment-symbol").className = "payment-symbol";
     hero.querySelector(".payment-symbol").textContent = "✓";
     hero.querySelector("h1").textContent = "تم تأكيد الدفع بنجاح";
-    hero.querySelector("p").textContent = "وصل تأكيد الدفع من الخادم وتم تفعيل اشتراكك. تقدر تبدأ الكورس دلوقتي.";
+    hero.querySelector("p").textContent =
+      "وصل تأكيد الدفع من الخادم وتم تفعيل اشتراكك. تقدر تبدأ الكورس دلوقتي.";
     hero.querySelector(".payment-facts").innerHTML = `
           <div><strong>${money(payment.amount)}</strong><small>المبلغ</small></div>
           <div><strong>${e(statusLabel(payment.status))}</strong><small>حالة الدفع</small></div>
           <div><strong>${e(payment.provider_transaction_id || "—")}</strong><small>رقم المعاملة</small></div>
         `;
-    statusNode.textContent = "تم جلب حالة الدفع من حسابك بعد تسجيلها في الخادم.";
+    statusNode.textContent =
+      "تم جلب حالة الدفع من حسابك بعد تسجيلها في الخادم.";
     if (redirectAfterPaymentReturn(payment)) return;
   } else {
     if (["failed", "expired"].includes(payment.status)) {
       sessionStorage.removeItem("eduai_pending_payment_id");
     }
-    hero.querySelector(".payment-symbol").className = `payment-symbol ${payment.status === "pending" ? "pending" : "failed"}`;
-    hero.querySelector(".payment-symbol").textContent = payment.status === "pending" ? "◷" : "×";
+    hero.querySelector(".payment-symbol").className =
+      `payment-symbol ${payment.status === "pending" ? "pending" : "failed"}`;
+    hero.querySelector(".payment-symbol").textContent =
+      payment.status === "pending" ? "◷" : "×";
     hero.querySelector("h1").textContent =
       payment.status === "pending"
         ? "الدفع ما زال قيد التأكيد"
@@ -2411,7 +2474,8 @@ async function renderPaymentResult() {
           <div><strong>${e(statusLabel(payment.status))}</strong><small>حالة الدفع</small></div>
           <div><strong>${date(payment.createdAt)}</strong><small>تاريخ العملية</small></div>
         `;
-    statusNode.textContent = "حالة الدفع مأخوذة من الخادم. لو ظلت قيد التأكيد، راجع سجل المدفوعات بعد قليل.";
+    statusNode.textContent =
+      "حالة الدفع مأخوذة من الخادم. لو ظلت قيد التأكيد، راجع سجل المدفوعات بعد قليل.";
     if (redirectAfterPaymentReturn(payment)) return;
   }
 }
@@ -2431,7 +2495,10 @@ async function startCheckout(courseId) {
 
     const checkout = new URL(result.checkout_url);
 
-    if (checkout.protocol !== "https:" || checkout.hostname !== "payments.kashier.io") {
+    if (
+      checkout.protocol !== "https:" ||
+      checkout.hostname !== "payments.kashier.io"
+    ) {
       throw new Error("رابط الدفع غير موثوق، لم نفتح الصفحة.");
     }
 
@@ -2797,7 +2864,10 @@ function relatedDocumentId(value) {
 
 async function fetchAllPaginatedItems(endpoint, collectionKey, limit = 100) {
   const firstPage = await api(`${endpoint}?page=1&limit=${limit}`);
-  const totalPages = Math.max(1, Number(firstPage?.pagination?.total_pages || 1));
+  const totalPages = Math.max(
+    1,
+    Number(firstPage?.pagination?.total_pages || 1),
+  );
   const pageRequests = [];
 
   for (let page = 2; page <= totalPages; page += 1) {
@@ -2811,9 +2881,15 @@ async function fetchAllPaginatedItems(endpoint, collectionKey, limit = 100) {
 }
 
 async function buildExamReferenceMaps(exams, courses, role) {
-  const courseMap = new Map((courses || []).map((course) => [String(course._id), course]));
+  const courseMap = new Map(
+    (courses || []).map((course) => [String(course._id), course]),
+  );
   const courseIds = [
-    ...new Set((exams || []).map((exam) => relatedDocumentId(exam.course)).filter(Boolean)),
+    ...new Set(
+      (exams || [])
+        .map((exam) => relatedDocumentId(exam.course))
+        .filter(Boolean),
+    ),
   ];
 
   const missingCourseIds = courseIds.filter((id) => !courseMap.has(id));
@@ -2866,7 +2942,11 @@ async function renderTeacherExams(query) {
     ]);
 
     const exams = examData?.exams || [];
-    const { courseMap, lessonMap } = await buildExamReferenceMaps(exams, courses, "teacher");
+    const { courseMap, lessonMap } = await buildExamReferenceMaps(
+      exams,
+      courses,
+      "teacher",
+    );
 
     const rows = exams
       .map((exam) => {
@@ -2994,7 +3074,11 @@ async function renderAdminExams(query) {
     ]);
 
     const exams = examData?.exams || [];
-    const { courseMap, lessonMap } = await buildExamReferenceMaps(exams, courses, "admin");
+    const { courseMap, lessonMap } = await buildExamReferenceMaps(
+      exams,
+      courses,
+      "admin",
+    );
 
     const courseOptions = courses
       .map(
@@ -3070,7 +3154,10 @@ async function renderAdminExams(query) {
           </div>
           ${pagination(examData, `/admin/exams?${qs(filters)}`)}
         `
-            : emptyState("لا توجد اختبارات", "لا توجد اختبارات تطابق الفلاتر الحالية.")
+            : emptyState(
+                "لا توجد اختبارات",
+                "لا توجد اختبارات تطابق الفلاتر الحالية.",
+              )
         }
       </div>
     `;
@@ -3104,13 +3191,18 @@ function saveStudentExamAnswers(form) {
   if (!form?.dataset.attemptId) return;
 
   const answers = {};
-  form.querySelectorAll(".student-exam-choice input:checked").forEach((input) => {
-    const questionCard = input.closest("[data-question-id]");
-    if (questionCard) answers[questionCard.dataset.questionId] = input.value;
-  });
+  form
+    .querySelectorAll(".student-exam-choice input:checked")
+    .forEach((input) => {
+      const questionCard = input.closest("[data-question-id]");
+      if (questionCard) answers[questionCard.dataset.questionId] = input.value;
+    });
 
   try {
-    sessionStorage.setItem(examAnswerStorageKey(form.dataset.attemptId), JSON.stringify(answers));
+    sessionStorage.setItem(
+      examAnswerStorageKey(form.dataset.attemptId),
+      JSON.stringify(answers),
+    );
   } catch {
     // Ignore storage issues.
   }
@@ -3121,11 +3213,14 @@ function restoreStudentExamAnswers(form) {
 
   try {
     const stored = JSON.parse(
-      sessionStorage.getItem(examAnswerStorageKey(form.dataset.attemptId)) || "{}",
+      sessionStorage.getItem(examAnswerStorageKey(form.dataset.attemptId)) ||
+        "{}",
     );
 
     Object.entries(stored).forEach(([questionId, value]) => {
-      const input = Array.from(form.querySelectorAll('input[type="radio"]')).find(
+      const input = Array.from(
+        form.querySelectorAll('input[type="radio"]'),
+      ).find(
         (candidate) =>
           candidate.name === `answer_${questionId}` &&
           candidate.value === String(value),
@@ -3174,7 +3269,11 @@ function startExamCountdown(expiresAt) {
     if (remaining <= 0) {
       clearExamCountdown();
       const form = document.querySelector('form[data-form="submit-exam"]');
-      if (form && form.dataset.submitting !== "true" && form.dataset.autoSubmitted !== "true") {
+      if (
+        form &&
+        form.dataset.submitting !== "true" &&
+        form.dataset.autoSubmitted !== "true"
+      ) {
         form.dataset.autoSubmitted = "true";
         form.querySelectorAll('input[type="radio"]').forEach((input) => {
           input.disabled = true;
@@ -3190,7 +3289,13 @@ function startExamCountdown(expiresAt) {
 }
 
 function renderStudentExamAttempt(exam, attempt) {
-  const questions = Array.isArray(attempt.exam?.questions) ? attempt.exam.questions : exam.questions || [];
+  // The deadline in device time, based on the remaining time sent by the server.
+  const deadline = new Date(
+    Date.now() + Number(attempt.remaining_seconds) * 1000,
+  ).toISOString();
+  const questions = Array.isArray(attempt.exam?.questions)
+    ? attempt.exam.questions
+    : exam.questions || [];
   const questionsHtml = questions
     .map((question, index) => {
       const questionId = String(question._id || "");
@@ -3263,7 +3368,7 @@ function renderStudentExamAttempt(exam, attempt) {
             </div>
           </div>
         </div>
-        <form class="student-exam-form" data-form="submit-exam" data-attempt-id="${e(attempt.attempt_id)}" data-exam-id="${e(exam._id)}" data-exam-title="${e(exam.title)}" data-question-count="${questions.length}" data-expires-at="${e(attempt.expires_at)}" data-course-id="${e(courseId)}" data-lesson-id="${e(lessonId)}">
+        <form class="student-exam-form" data-form="submit-exam" data-attempt-id="${e(attempt.attempt_id)}" data-exam-id="${e(exam._id)}" data-exam-title="${e(exam.title)}" data-question-count="${questions.length}" data-expires-at="${e(deadline)}" data-course-id="${e(courseId)}" data-lesson-id="${e(lessonId)}">
           <div class="student-exam-form-head">
             <strong>${questions.length} سؤال</strong>
             <span>الإجمالي: ${Number(exam.total_points || 0)} درجة</span>
@@ -3282,7 +3387,7 @@ function renderStudentExamAttempt(exam, attempt) {
 
   const attemptForm = document.querySelector('form[data-form="submit-exam"]');
   restoreStudentExamAnswers(attemptForm);
-  startExamCountdown(attempt.expires_at);
+  startExamCountdown(deadline);
 }
 
 function renderStudentExamResult(result, exam) {
@@ -3310,10 +3415,45 @@ function renderStudentExamResult(result, exam) {
           </div>
           <div class="inline-actions center-actions">
             <a class="btn btn-primary" href="#/learn/${e(courseId)}?lesson=${e(lessonId)}">العودة إلى الدرس</a>
-            <a class="btn btn-soft" href="#/student/exams/${e(exam._id)}">إعادة المحاولة</a>
+            <button class="btn btn-soft" type="button" data-action="review-exam" data-exam-id="${e(exam._id)}">مراجعة إجاباتي</button>
           </div>
-          <p class="student-exam-result-note">لن تظهر الإجابات الصحيحة في صفحة النتيجة.</p>
+          <p class="student-exam-result-note">يمكنك مراجعة أسئلتك وإجاباتك في أي وقت من صفحة الاختبار.</p>
         </div>
+      </div>
+    </section>
+  `);
+}
+
+function renderStudentExamReview(review) {
+  const answerText = (question, value) => {
+    if (value === null) return "لم تجب";
+    if (question.type === "true_false") return value ? "صح" : "خطأ";
+    return question.options[value];
+  };
+
+  const questionsHtml = review.questions
+    .map(
+      (question, index) => `
+        <div class="exam-view-question">
+          <div class="exam-view-question-head">
+            <strong>${index + 1}. ${e(question.question_text)}</strong>
+            <span class="badge ${question.is_correct ? "badge-success" : "badge-warning"}">
+              ${question.is_correct ? "✓ صحيحة" : "✗ خاطئة"} (${question.earned_points}/${question.points})
+            </span>
+          </div>
+          <p>إجابتك: ${e(answerText(question, question.student_answer))}</p>
+          ${question.is_correct ? "" : `<p>الإجابة الصحيحة: <strong>${e(answerText(question, question.correct_answer))}</strong></p>`}
+        </div>
+      `,
+    )
+    .join("");
+
+  shell(`
+    <section class="section student-exam-page">
+      <div class="container student-exam-container">
+        <h1>${e(review.exam_title)}</h1>
+        <p>درجتك: ${review.score} / ${review.total_points} — خاطئة: ${review.wrong_answers_count} — بدون إجابة: ${review.unanswered_count}</p>
+        <div class="exam-view-questions">${questionsHtml}</div>
       </div>
     </section>
   `);
@@ -3333,6 +3473,17 @@ async function renderStudentExam(examId) {
     if (activeAttempt) {
       renderStudentExamAttempt(exam, activeAttempt);
       return;
+    }
+
+    // 404 means the student has not taken this exam yet.
+    try {
+      const review = await api(
+        `/api/exams/get_attempt_review/${encodeURIComponent(examId)}`,
+      );
+      renderStudentExamReview(review);
+      return;
+    } catch (error) {
+      if (error.status !== 404) throw error;
     }
 
     const questionCount = Number(exam.questions?.length || 0);
@@ -3356,6 +3507,7 @@ async function renderStudentExam(examId) {
             <div class="student-exam-instructions">
               <strong>قبل أن تبدأ</strong>
               <ul>
+                <li>لديك محاولة واحدة فقط.</li>
                 <li>سيبدأ الوقت بمجرد الضغط على زر «ابدأ الاختبار».</li>
                 <li>يمكنك ترك السؤال دون إجابة، وستكون درجته صفرًا.</li>
                 <li>سيتم تسليم إجاباتك تلقائيًا عند انتهاء الوقت.</li>
@@ -3385,8 +3537,17 @@ async function renderExamDetails(examId) {
   if (role === "student" && !requireRole("student")) return;
 
   const backPath =
-    role === "teacher" ? "/teacher/exams" : role === "admin" ? "/admin/exams" : "/student/courses";
-  const nav = role === "teacher" ? TEACHER_NAV : role === "admin" ? ADMIN_NAV : STUDENT_NAV;
+    role === "teacher"
+      ? "/teacher/exams"
+      : role === "admin"
+        ? "/admin/exams"
+        : "/student/courses";
+  const nav =
+    role === "teacher"
+      ? TEACHER_NAV
+      : role === "admin"
+        ? ADMIN_NAV
+        : STUDENT_NAV;
 
   try {
     const exam = await api(`/api/exams/get_exam/${encodeURIComponent(examId)}`);
@@ -3410,10 +3571,15 @@ async function renderExamDetails(examId) {
 
     try {
       if (role === "teacher") {
-        lesson = await api(`/api/lessons/get_my_lesson/${encodeURIComponent(lessonId)}`);
+        lesson = await api(
+          `/api/lessons/get_my_lesson/${encodeURIComponent(lessonId)}`,
+        );
       } else {
-        const lessons = await api(`/api/lessons/get_course_lessons/${encodeURIComponent(courseId)}`);
-        lesson = (lessons || []).find((item) => String(item._id) === lessonId) || null;
+        const lessons = await api(
+          `/api/lessons/get_course_lessons/${encodeURIComponent(courseId)}`,
+        );
+        lesson =
+          (lessons || []).find((item) => String(item._id) === lessonId) || null;
       }
     } catch {
       lesson = null;
@@ -3637,7 +3803,8 @@ async function renderLessonForm(courseId, lessonId = null) {
       ? await api(`/api/lessons/get_my_lesson/${encodeURIComponent(lessonId)}`)
       : null;
 
-    const nextOrder = Math.max(0, ...lessons.map((item) => Number(item.order) || 0)) + 1;
+    const nextOrder =
+      Math.max(0, ...lessons.map((item) => Number(item.order) || 0)) + 1;
 
     const content = `
           <div class="form-card wide" style="margin:0;width:100%">
@@ -3820,14 +3987,18 @@ function syncExamQuestionCard(card) {
 }
 
 function syncExamQuestionCardControls(card) {
-  const optionRows = Array.from(card.querySelectorAll("[data-exam-option-row]"));
+  const optionRows = Array.from(
+    card.querySelectorAll("[data-exam-option-row]"),
+  );
   const correctSelect = card.querySelector("[data-exam-correct-option]");
   const previousValue = Number(correctSelect?.value || 0);
 
   optionRows.forEach((row, index) => {
     const number = row.querySelector(".exam-option-number");
     const input = row.querySelector("[data-exam-option-input]");
-    const removeButton = row.querySelector('[data-action="remove-exam-option"]');
+    const removeButton = row.querySelector(
+      '[data-action="remove-exam-option"]',
+    );
 
     if (number) number.textContent = String(index + 1);
     if (input) input.setAttribute("aria-label", `نص الاختيار ${index + 1}`);
@@ -3838,9 +4009,14 @@ function syncExamQuestionCardControls(card) {
   });
 
   if (correctSelect) {
-    const selected = Math.min(previousValue, Math.max(0, optionRows.length - 1));
+    const selected = Math.min(
+      previousValue,
+      Math.max(0, optionRows.length - 1),
+    );
     correctSelect.innerHTML = optionRows
-      .map((_, index) => `<option value="${index}">الاختيار ${index + 1}</option>`)
+      .map(
+        (_, index) => `<option value="${index}">الاختيار ${index + 1}</option>`,
+      )
       .join("");
     correctSelect.value = String(selected);
   }
@@ -3850,7 +4026,9 @@ function syncExamQuestionCardControls(card) {
 }
 
 function refreshExamQuestionCards(container) {
-  const cards = Array.from(container.querySelectorAll("[data-exam-question-card]"));
+  const cards = Array.from(
+    container.querySelectorAll("[data-exam-question-card]"),
+  );
 
   cards.forEach((card, index) => {
     card.dataset.questionIndex = String(index);
@@ -3859,13 +4037,16 @@ function refreshExamQuestionCards(container) {
     syncExamQuestionCardControls(card);
     syncExamQuestionCard(card);
 
-    const removeButton = card.querySelector('[data-action="remove-exam-question"]');
+    const removeButton = card.querySelector(
+      '[data-action="remove-exam-question"]',
+    );
     if (removeButton) removeButton.disabled = cards.length <= 1;
   });
 
   const questionCount = document.getElementById("exam-question-count");
   if (questionCount) {
-    questionCount.textContent = cards.length === 1 ? "سؤال واحد" : `${cards.length} أسئلة`;
+    questionCount.textContent =
+      cards.length === 1 ? "سؤال واحد" : `${cards.length} أسئلة`;
   }
 
   const addQuestionButton = document.getElementById("add-exam-question");
@@ -3882,14 +4063,19 @@ function handleExamBuilderAction(button) {
   const container = document.getElementById("exam-questions-list");
 
   if (action === "add-exam-question" && container) {
-    const count = container.querySelectorAll("[data-exam-question-card]").length;
+    const count = container.querySelectorAll(
+      "[data-exam-question-card]",
+    ).length;
     if (count >= 100) {
       toast("الحد الأقصى للاختبار هو 100 سؤال.", "error");
       return;
     }
     container.insertAdjacentHTML("beforeend", examQuestionCard(count));
     refreshExamQuestionCards(container);
-    container.lastElementChild?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    container.lastElementChild?.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest",
+    });
     return;
   }
 
@@ -3905,7 +4091,8 @@ function handleExamBuilderAction(button) {
 
   if (action === "add-exam-option" && card) {
     const optionsList = card.querySelector("[data-exam-options-list]");
-    const count = optionsList?.querySelectorAll("[data-exam-option-row]").length || 0;
+    const count =
+      optionsList?.querySelectorAll("[data-exam-option-row]").length || 0;
     if (!optionsList || count >= 6) {
       toast("الحد الأقصى للاختيارات هو 6.", "error");
       return;
@@ -3917,7 +4104,9 @@ function handleExamBuilderAction(button) {
 
   if (action === "remove-exam-option" && card) {
     const optionsList = card.querySelector("[data-exam-options-list]");
-    const rows = Array.from(optionsList?.querySelectorAll("[data-exam-option-row]") || []);
+    const rows = Array.from(
+      optionsList?.querySelectorAll("[data-exam-option-row]") || [],
+    );
     if (rows.length <= 2) {
       toast("لازم يكون فيه اختيارين على الأقل.", "error");
       return;
@@ -3937,13 +4126,18 @@ async function renderExamForm(lessonId) {
   if (!(await ensureTeacherApproved())) return;
 
   try {
-    const lesson = await api(`/api/lessons/get_my_lesson/${encodeURIComponent(lessonId)}`);
-    const courseId = typeof lesson.course === "object" ? lesson.course?._id : lesson.course;
+    const lesson = await api(
+      `/api/lessons/get_my_lesson/${encodeURIComponent(lessonId)}`,
+    );
+    const courseId =
+      typeof lesson.course === "object" ? lesson.course?._id : lesson.course;
     if (!courseId) throw new Error("تعذر تحديد الكورس المرتبط بهذا الدرس.");
 
     const [course, lessonExamsData] = await Promise.all([
       api(`/api/courses/get_my_course/${encodeURIComponent(courseId)}`),
-      api(`/api/exams/get_lesson_exams/${encodeURIComponent(lessonId)}?page=1&limit=1`),
+      api(
+        `/api/exams/get_lesson_exams/${encodeURIComponent(lessonId)}?page=1&limit=1`,
+      ),
     ]);
 
     if (lesson.is_archived) throw new Error("لا يمكن إنشاء اختبار لدرس مؤرشف.");
@@ -4048,7 +4242,9 @@ async function renderLessonEdit(lessonId) {
   if (!(await ensureTeacherApproved())) return;
 
   try {
-    const lesson = await api(`/api/lessons/get_my_lesson/${encodeURIComponent(lessonId)}`);
+    const lesson = await api(
+      `/api/lessons/get_my_lesson/${encodeURIComponent(lessonId)}`,
+    );
     await renderLessonForm(lesson.course, lessonId);
   } catch (error) {
     errorPage(error, "#/teacher/courses");
@@ -4165,13 +4361,18 @@ async function renderAdminUsers(query) {
 
     const rows = users
       .map((user) => {
-        const approval = user.role === "teacher" ? statusBadge(user.approval_status) : "—";
+        const approval =
+          user.role === "teacher" ? statusBadge(user.approval_status) : "—";
         const account = statusBadge(user.account_status);
         const actions = [];
 
         if (user.role === "teacher" && user.approval_status === "pending") {
-          actions.push(`<button class="btn btn-primary btn-sm" data-action="approve-teacher" data-user-id="${e(user._id)}">موافقة</button>`);
-          actions.push(`<button class="btn btn-danger btn-sm" data-action="reject-teacher" data-user-id="${e(user._id)}">رفض</button>`);
+          actions.push(
+            `<button class="btn btn-primary btn-sm" data-action="approve-teacher" data-user-id="${e(user._id)}">موافقة</button>`,
+          );
+          actions.push(
+            `<button class="btn btn-danger btn-sm" data-action="reject-teacher" data-user-id="${e(user._id)}">رفض</button>`,
+          );
         }
 
         if (user.role !== "admin") {
@@ -4260,7 +4461,10 @@ async function renderAdminUsers(query) {
                   </div>
                   ${pagination(data, `/admin/users?${currentQuery}`)}
                 `
-                : emptyState("لا توجد نتائج", "غيّر عوامل التصفية لعرض مستخدمين آخرين.")
+                : emptyState(
+                    "لا توجد نتائج",
+                    "غيّر عوامل التصفية لعرض مستخدمين آخرين.",
+                  )
             }
           </div>
         `;
@@ -4468,7 +4672,10 @@ async function renderAdminCourses(query) {
                   </div>
                   ${pagination(data, `/admin/courses?${qs({ is_active: isActive, page })}`)}
                 `
-                : emptyState("لا توجد كورسات", "الكورسات التي ينشئها المدربون ستظهر هنا.")
+                : emptyState(
+                    "لا توجد كورسات",
+                    "الكورسات التي ينشئها المدربون ستظهر هنا.",
+                  )
             }
           </div>
         `;
@@ -4634,14 +4841,24 @@ async function actionClick(button) {
         break;
 
       case "switch-watch-lesson":
-        go(`/learn/${button.dataset.courseId}?lesson=${button.dataset.lessonId}`);
+        go(
+          `/learn/${button.dataset.courseId}?lesson=${button.dataset.lessonId}`,
+        );
         break;
 
       case "start-exam": {
-        await api(`/api/exams/start_exam/${encodeURIComponent(button.dataset.examId)}`, {
-          method: "POST",
-        });
+        await api(
+          `/api/exams/start_exam/${encodeURIComponent(button.dataset.examId)}`,
+          {
+            method: "POST",
+          },
+        );
         toast("بدأ الاختبار. بالتوفيق!");
+        await renderStudentExam(button.dataset.examId);
+        break;
+      }
+
+      case "review-exam": {
         await renderStudentExam(button.dataset.examId);
         break;
       }
@@ -4654,12 +4871,15 @@ async function actionClick(button) {
         const descEl = document.getElementById("watch-tab-desc");
         const provEl = document.getElementById("watch-tab-provider");
         if (descEl) descEl.style.display = tab === "desc" ? "block" : "none";
-        if (provEl) provEl.style.display = tab === "provider" ? "block" : "none";
+        if (provEl)
+          provEl.style.display = tab === "provider" ? "block" : "none";
         break;
       }
 
       case "approve-teacher":
-        await api(`/api/users/approve_teacher/${button.dataset.userId}`, { method: "PATCH" });
+        await api(`/api/users/approve_teacher/${button.dataset.userId}`, {
+          method: "PATCH",
+        });
         toast("تم اعتماد المدرب بنجاح.");
         await render();
         break;
@@ -4682,13 +4902,17 @@ async function actionClick(button) {
 
       case "suspend-user":
         if (!window.confirm("هل تريد إيقاف هذا الحساب؟")) break;
-        await api(`/api/users/suspend_user/${button.dataset.userId}`, { method: "PATCH" });
+        await api(`/api/users/suspend_user/${button.dataset.userId}`, {
+          method: "PATCH",
+        });
         toast("تم إيقاف الحساب.");
         await render();
         break;
 
       case "activate-user":
-        await api(`/api/users/activate_user/${button.dataset.userId}`, { method: "PATCH" });
+        await api(`/api/users/activate_user/${button.dataset.userId}`, {
+          method: "PATCH",
+        });
         toast("تم تفعيل الحساب.");
         await render();
         break;
@@ -4696,7 +4920,9 @@ async function actionClick(button) {
       case "toggle-class": {
         const active = button.dataset.active === "true";
         const endpoint = active ? "deactivate_class" : "activate_class";
-        await api(`/api/classes/${endpoint}/${button.dataset.classId}`, { method: "PATCH" });
+        await api(`/api/classes/${endpoint}/${button.dataset.classId}`, {
+          method: "PATCH",
+        });
         toast(active ? "تم إيقاف المسار." : "تم تفعيل المسار.");
         state.classCache = [];
         await render();
@@ -4704,7 +4930,10 @@ async function actionClick(button) {
       }
 
       case "edit-class": {
-        const name = window.prompt("اسم المسار الجديد:", button.dataset.className || "");
+        const name = window.prompt(
+          "اسم المسار الجديد:",
+          button.dataset.className || "",
+        );
         if (name === null) break;
         if (name.trim().length < 2) {
           toast("اسم المسار قصير جدًا.", "error");
@@ -4738,16 +4967,22 @@ async function actionClick(button) {
       }
 
       case "edit-subject": {
-        const name = window.prompt("اسم التخصص الجديد:", button.dataset.subjectName || "");
+        const name = window.prompt(
+          "اسم التخصص الجديد:",
+          button.dataset.subjectName || "",
+        );
         if (name === null) break;
         if (name.trim().length < 2) {
           toast("اسم التخصص قصير جدًا.", "error");
           break;
         }
-        await api(`/api/classes/update_subject/${button.dataset.classId}/${button.dataset.subjectId}`, {
-          method: "PATCH",
-          body: { name: name.trim() },
-        });
+        await api(
+          `/api/classes/update_subject/${button.dataset.classId}/${button.dataset.subjectId}`,
+          {
+            method: "PATCH",
+            body: { name: name.trim() },
+          },
+        );
         toast("تم تحديث التخصص.");
         state.classCache = [];
         await render();
@@ -4757,9 +4992,12 @@ async function actionClick(button) {
       case "toggle-subject": {
         const active = button.dataset.active === "true";
         const endpoint = active ? "deactivate_subject" : "activate_subject";
-        await api(`/api/classes/${endpoint}/${button.dataset.classId}/${button.dataset.subjectId}`, {
-          method: "PATCH",
-        });
+        await api(
+          `/api/classes/${endpoint}/${button.dataset.classId}/${button.dataset.subjectId}`,
+          {
+            method: "PATCH",
+          },
+        );
         toast(active ? "تم إيقاف التخصص." : "تم تفعيل التخصص.");
         state.classCache = [];
         await render();
@@ -4769,7 +5007,9 @@ async function actionClick(button) {
       case "admin-course-status": {
         const active = button.dataset.active === "true";
         const endpoint = active ? "deactivate_course" : "activate_course";
-        await api(`/api/courses/admin/${endpoint}/${button.dataset.courseId}`, { method: "PATCH" });
+        await api(`/api/courses/admin/${endpoint}/${button.dataset.courseId}`, {
+          method: "PATCH",
+        });
         toast(active ? "تم إيقاف الكورس." : "تم تفعيل الكورس.");
         await render();
         break;
@@ -4777,13 +5017,17 @@ async function actionClick(button) {
 
       case "archive-lesson":
         if (!window.confirm("أرشفة الدرس؟ لن يظهر للمشتركين الجدد.")) break;
-        await api(`/api/lessons/archive_lesson/${button.dataset.lessonId}`, { method: "PATCH" });
+        await api(`/api/lessons/archive_lesson/${button.dataset.lessonId}`, {
+          method: "PATCH",
+        });
         toast("تمت أرشفة الدرس.");
         go(`/teacher/courses/${button.dataset.courseId}/lessons`);
         break;
 
       case "restore-lesson":
-        await api(`/api/lessons/restore_lesson/${button.dataset.lessonId}`, { method: "PATCH" });
+        await api(`/api/lessons/restore_lesson/${button.dataset.lessonId}`, {
+          method: "PATCH",
+        });
         toast("تمت استعادة الدرس.");
         go(`/teacher/courses/${button.dataset.courseId}/lessons`);
         break;
@@ -4831,7 +5075,10 @@ function format_video_file_size(bytes) {
 
 function get_video_file_mime(file) {
   if (file.type && file.type.startsWith("video/")) return file.type;
-  const extension = String(file.name || "").split(".").pop().toLowerCase();
+  const extension = String(file.name || "")
+    .split(".")
+    .pop()
+    .toLowerCase();
   const mime_by_extension = {
     mp4: "video/mp4",
     m4v: "video/x-m4v",
@@ -4845,7 +5092,12 @@ function get_video_file_mime(file) {
   return mime_by_extension[extension] || "application/octet-stream";
 }
 
-function set_video_upload_progress(form, message, percentage = null, detail = "") {
+function set_video_upload_progress(
+  form,
+  message,
+  percentage = null,
+  detail = "",
+) {
   const container = form.querySelector("[data-video-upload-status]");
   const message_node = form.querySelector("[data-video-upload-message]");
   const detail_node = form.querySelector("[data-video-upload-detail]");
@@ -4894,10 +5146,17 @@ function upload_video_to_bunny(file, upload_session, form) {
         title: upload_session.title || file.name,
       },
       onError(error) {
-        reject(new Error(`فشل رفع الفيديو: ${error.message || "تعذر الاتصال بمزود الفيديو"}`));
+        reject(
+          new Error(
+            `فشل رفع الفيديو: ${error.message || "تعذر الاتصال بمزود الفيديو"}`,
+          ),
+        );
       },
       onProgress(bytes_uploaded, bytes_total) {
-        const percentage = bytes_total > 0 ? Math.round((bytes_uploaded / bytes_total) * 100) : 0;
+        const percentage =
+          bytes_total > 0
+            ? Math.round((bytes_uploaded / bytes_total) * 100)
+            : 0;
         set_video_upload_progress(
           form,
           `جارٍ رفع الفيديو: ${percentage}%`,
@@ -4919,7 +5178,8 @@ function upload_video_to_bunny(file, upload_session, form) {
     upload
       .findPreviousUploads()
       .then((previous_uploads) => {
-        if (previous_uploads.length > 0) upload.resumeFromPreviousUpload(previous_uploads[0]);
+        if (previous_uploads.length > 0)
+          upload.resumeFromPreviousUpload(previous_uploads[0]);
         upload.start();
       })
       .catch(reject);
@@ -4934,18 +5194,29 @@ async function create_lesson_after_bunny_upload(form, form_data) {
 
   let video_id = form.dataset.uploadedVideoId || "";
   let upload_session = form._bunnyUploadSession || null;
-  const selected_file_key = file ? `${file.name}|${file.size}|${file.lastModified}` : "";
+  const selected_file_key = file
+    ? `${file.name}|${file.size}|${file.lastModified}`
+    : "";
 
   if (!video_id) {
-    if (!file || file.size <= 0) throw new Error("اختر ملف فيديو صالحًا قبل إضافة الدرس.");
+    if (!file || file.size <= 0)
+      throw new Error("اختر ملف فيديو صالحًا قبل إضافة الدرس.");
 
-    const supported_extension = /\.(mp4|mov|mkv|webm|avi|mpeg|mpg|m4v)$/i.test(file.name);
+    const supported_extension = /\.(mp4|mov|mkv|webm|avi|mpeg|mpg|m4v)$/i.test(
+      file.name,
+    );
     if (!String(file.type || "").startsWith("video/") && !supported_extension) {
       throw new Error("الملف المحدد ليس صيغة فيديو مدعومة.");
     }
 
-    if (upload_session && form._bunnyFileKey && form._bunnyFileKey !== selected_file_key) {
-      throw new Error("تم تجهيز جلسة للملف السابق. أعد تحميل الصفحة إذا أردت اختيار فيديو مختلفًا.");
+    if (
+      upload_session &&
+      form._bunnyFileKey &&
+      form._bunnyFileKey !== selected_file_key
+    ) {
+      throw new Error(
+        "تم تجهيز جلسة للملف السابق. أعد تحميل الصفحة إذا أردت اختيار فيديو مختلفًا.",
+      );
     }
 
     if (!upload_session) {
@@ -4958,13 +5229,22 @@ async function create_lesson_after_bunny_upload(form, form_data) {
       form._bunnyFileKey = selected_file_key;
     }
 
-    if (!upload_session?.video_id || !upload_session?.signature || !upload_session?.expiration_time) {
+    if (
+      !upload_session?.video_id ||
+      !upload_session?.signature ||
+      !upload_session?.expiration_time
+    ) {
       throw new Error("لم يستطع السيرفر تجهيز جلسة رفع صالحة من Bunny.");
     }
 
-    if (Number(upload_session.expiration_time) <= Math.floor(Date.now() / 1000) + 60) {
+    if (
+      Number(upload_session.expiration_time) <=
+      Math.floor(Date.now() / 1000) + 60
+    ) {
       form._bunnyUploadSession = null;
-      throw new Error("انتهت صلاحية جلسة الرفع. أعد إرسال النموذج لتجهيز جلسة جديدة.");
+      throw new Error(
+        "انتهت صلاحية جلسة الرفع. أعد إرسال النموذج لتجهيز جلسة جديدة.",
+      );
     }
 
     await upload_video_to_bunny(file, upload_session, form);
@@ -4992,11 +5272,16 @@ async function create_lesson_after_bunny_upload(form, form_data) {
 
   for (let attempt = 0; attempt < 8; attempt += 1) {
     try {
-      return await api("/api/lessons/create_lesson", { method: "POST", body: lesson_body });
+      return await api("/api/lessons/create_lesson", {
+        method: "POST",
+        body: lesson_body,
+      });
     } catch (error) {
       const upload_not_visible =
         error.status === 409 &&
-        String(error.message || "").includes("Bunny Stream has not confirmed the complete video file yet");
+        String(error.message || "").includes(
+          "Bunny Stream has not confirmed the complete video file yet",
+        );
       if (!upload_not_visible || attempt === 7) throw error;
       set_video_upload_progress(
         form,
@@ -5027,7 +5312,9 @@ async function handleFormSubmit(form) {
 
   if (formType === "browse-search") {
     const q = String(formData.get("q") || "").trim();
-    go(`/browse?${qs({ class_id: form.dataset.classId, subject_id: form.dataset.subjectId, q })}`);
+    go(
+      `/browse?${qs({ class_id: form.dataset.classId, subject_id: form.dataset.subjectId, q })}`,
+    );
     return;
   }
 
@@ -5038,7 +5325,10 @@ async function handleFormSubmit(form) {
   }
 
   if (formType === "contact-form") {
-    toast("نموذج التواصل غير متصل بخدمة إرسال حاليًا؛ لم يتم إرسال رسالتك.", "error");
+    toast(
+      "نموذج التواصل غير متصل بخدمة إرسال حاليًا؛ لم يتم إرسال رسالتك.",
+      "error",
+    );
     return;
   }
 
@@ -5055,7 +5345,10 @@ async function handleFormSubmit(form) {
         const user = await api("/api/users/login", {
           method: "POST",
           retryAuth: false,
-          body: { email: formData.get("email"), password: formData.get("password") },
+          body: {
+            email: formData.get("email"),
+            password: formData.get("password"),
+          },
         });
         state.user = user;
         toast("أهلاً بيك، تم تسجيل الدخول.");
@@ -5076,7 +5369,11 @@ async function handleFormSubmit(form) {
           },
         });
         state.user = user;
-        toast(role === "teacher" ? "تم إنشاء الحساب. طلبك قيد مراجعة الإدارة." : "تم إنشاء حسابك بنجاح.");
+        toast(
+          role === "teacher"
+            ? "تم إنشاء الحساب. طلبك قيد مراجعة الإدارة."
+            : "تم إنشاء حسابك بنجاح.",
+        );
         go(role === "teacher" ? "/teacher" : form.dataset.next || "/student");
         break;
       }
@@ -5105,7 +5402,10 @@ async function handleFormSubmit(form) {
             ? Number(formData.get("access_duration_days"))
             : null,
         };
-        const course = await api("/api/courses/create_course", { method: "POST", body });
+        const course = await api("/api/courses/create_course", {
+          method: "POST",
+          body,
+        });
         toast("تم إنشاء الكورس. أضف الدروس الآن.");
         go(`/teacher/courses/${course._id}/lessons`);
         break;
@@ -5125,7 +5425,10 @@ async function handleFormSubmit(form) {
             : null,
         };
         const courseId = form.dataset.courseId;
-        await api(`/api/courses/update_course/${courseId}`, { method: "PATCH", body });
+        await api(`/api/courses/update_course/${courseId}`, {
+          method: "PATCH",
+          body,
+        });
         toast("تم تحديث بيانات الكورس.");
         go(`/teacher/courses/${courseId}/lessons`);
         break;
@@ -5133,7 +5436,9 @@ async function handleFormSubmit(form) {
 
       case "create-lesson":
         await create_lesson_after_bunny_upload(form, formData);
-        toast("تم رفع الفيديو وإضافة الدرس بنجاح. قد يستغرق تجهيز جودة التشغيل بعض الوقت.");
+        toast(
+          "تم رفع الفيديو وإضافة الدرس بنجاح. قد يستغرق تجهيز جودة التشغيل بعض الوقت.",
+        );
         go(`/teacher/courses/${form.dataset.courseId}/lessons`);
         break;
 
@@ -5161,26 +5466,33 @@ async function handleFormSubmit(form) {
 
       case "submit-exam": {
         const answers = [];
-        Array.from(form.querySelectorAll("[data-question-id]")).forEach((questionCard) => {
-          const questionId = questionCard.dataset.questionId;
-          const selected = questionCard.querySelector(`input[name="answer_${questionId}"]:checked`);
-          if (!selected) return;
-          answers.push({
-            question_id: questionId,
-            answer:
-              questionCard.dataset.questionType === "multiple_choice"
-                ? Number(selected.value)
-                : selected.value === "true",
-          });
-        });
+        Array.from(form.querySelectorAll("[data-question-id]")).forEach(
+          (questionCard) => {
+            const questionId = questionCard.dataset.questionId;
+            const selected = questionCard.querySelector(
+              `input[name="answer_${questionId}"]:checked`,
+            );
+            if (!selected) return;
+            answers.push({
+              question_id: questionId,
+              answer:
+                questionCard.dataset.questionType === "multiple_choice"
+                  ? Number(selected.value)
+                  : selected.value === "true",
+            });
+          },
+        );
 
         form.dataset.submitting = "true";
         clearExamCountdown();
 
-        const result = await api(`/api/exams/submit_exam/${encodeURIComponent(form.dataset.attemptId)}`, {
-          method: "POST",
-          body: { answers },
-        });
+        const result = await api(
+          `/api/exams/submit_exam/${encodeURIComponent(form.dataset.attemptId)}`,
+          {
+            method: "POST",
+            body: { answers },
+          },
+        );
 
         const exam = {
           _id: form.dataset.examId,
@@ -5197,29 +5509,47 @@ async function handleFormSubmit(form) {
       }
 
       case "create-exam": {
-        const questionCards = Array.from(form.querySelectorAll("[data-exam-question-card]"));
+        const questionCards = Array.from(
+          form.querySelectorAll("[data-exam-question-card]"),
+        );
         const questions = questionCards.map((card, index) => {
           const type = card.querySelector("[data-exam-question-type]")?.value;
           const question = {
             type,
-            question_text: String(card.querySelector("[data-exam-question-text]")?.value || "").trim(),
-            points: Number(card.querySelector("[data-exam-question-points]")?.value),
+            question_text: String(
+              card.querySelector("[data-exam-question-text]")?.value || "",
+            ).trim(),
+            points: Number(
+              card.querySelector("[data-exam-question-points]")?.value,
+            ),
           };
 
           if (type === "multiple_choice") {
-            question.options = Array.from(card.querySelectorAll("[data-exam-option-input]")).map((input) =>
-              input.value.trim(),
+            question.options = Array.from(
+              card.querySelectorAll("[data-exam-option-input]"),
+            ).map((input) => input.value.trim());
+            question.correct_answer = Number(
+              card.querySelector("[data-exam-correct-option]")?.value,
             );
-            question.correct_answer = Number(card.querySelector("[data-exam-correct-option]")?.value);
           } else if (type === "true_false") {
-            question.correct_answer = card.querySelector("[data-exam-true-false-answer]")?.value === "true";
+            question.correct_answer =
+              card.querySelector("[data-exam-true-false-answer]")?.value ===
+              "true";
           }
 
           if (!question.question_text || question.question_text.length < 5) {
-            throw new Error(`نص السؤال رقم ${index + 1} يجب ألا يقل عن 5 أحرف.`);
+            throw new Error(
+              `نص السؤال رقم ${index + 1} يجب ألا يقل عن 5 أحرف.`,
+            );
           }
-          if (!Number.isSafeInteger(question.points) || question.points < 1 || question.points > 100) {
-            throw new Error(`درجة السؤال رقم ${index + 1} يجب أن تكون رقمًا صحيحًا من 1 إلى 100.`);
+          if (
+            !Number.isSafeInteger(question.points) ||
+            question.points < 1 ||
+            question.points > 100
+          ) {
+            throw new Error(
+              `درجة السؤال رقم ${index + 1} يجب أن تكون رقمًا صحيحًا من 1 إلى 100.`,
+            );
           }
           if (type === "multiple_choice") {
             if (
@@ -5227,9 +5557,15 @@ async function handleFormSubmit(form) {
               question.options.length > 6 ||
               question.options.some((option) => !option || option.length > 300)
             ) {
-              throw new Error(`أدخل من اختيارين إلى 6 اختيارات مكتملة للسؤال رقم ${index + 1}.`);
+              throw new Error(
+                `أدخل من اختيارين إلى 6 اختيارات مكتملة للسؤال رقم ${index + 1}.`,
+              );
             }
-            if (new Set(question.options.map((option) => option.toLocaleLowerCase())).size !== question.options.length) {
+            if (
+              new Set(
+                question.options.map((option) => option.toLocaleLowerCase()),
+              ).size !== question.options.length
+            ) {
               throw new Error(`يوجد اختيار مكرر في السؤال رقم ${index + 1}.`);
             }
             if (
@@ -5240,7 +5576,9 @@ async function handleFormSubmit(form) {
               throw new Error(`حدد الإجابة الصحيحة للسؤال رقم ${index + 1}.`);
             }
           } else if (type === "true_false") {
-            const answer = card.querySelector("[data-exam-true-false-answer]")?.value;
+            const answer = card.querySelector(
+              "[data-exam-true-false-answer]",
+            )?.value;
             if (!["true", "false"].includes(answer)) {
               throw new Error(`حدد الإجابة الصحيحة للسؤال رقم ${index + 1}.`);
             }
@@ -5252,12 +5590,20 @@ async function handleFormSubmit(form) {
         });
 
         if (!questions.length || questions.length > 100) {
-          throw new Error("يجب أن يحتوي الاختبار على سؤال واحد على الأقل وبحد أقصى 100 سؤال.");
+          throw new Error(
+            "يجب أن يحتوي الاختبار على سؤال واحد على الأقل وبحد أقصى 100 سؤال.",
+          );
         }
 
         const durationMinutes = Number(formData.get("duration_minutes"));
-        if (!Number.isSafeInteger(durationMinutes) || durationMinutes < 1 || durationMinutes > 180) {
-          throw new Error("مدة الاختبار يجب أن تكون رقمًا صحيحًا من 1 إلى 180 دقيقة.");
+        if (
+          !Number.isSafeInteger(durationMinutes) ||
+          durationMinutes < 1 ||
+          durationMinutes > 180
+        ) {
+          throw new Error(
+            "مدة الاختبار يجب أن تكون رقمًا صحيحًا من 1 إلى 180 دقيقة.",
+          );
         }
 
         await api("/api/exams/create_exam", {
@@ -5348,7 +5694,8 @@ async function handleFormSubmit(form) {
     }
     if (submitButton) {
       submitButton.disabled = false;
-      submitButton.textContent = submitButton.dataset.originalText || "حاول مرة أخرى";
+      submitButton.textContent =
+        submitButton.dataset.originalText || "حاول مرة أخرى";
     }
   }
 }
@@ -5395,7 +5742,8 @@ document.addEventListener("change", (event) => {
   }
   if (event.target.id === "course-class") {
     const subject = document.getElementById("course-subject");
-    if (subject) subject.innerHTML = subjectOptions(state.classCache, event.target.value);
+    if (subject)
+      subject.innerHTML = subjectOptions(state.classCache, event.target.value);
   }
 });
 
@@ -5438,7 +5786,8 @@ async function render() {
   if (path === "/teachers") return renderTeachers(query);
 
   if (path === "/teacher-courses-list") {
-    const lastTeacherId = sessionStorage.getItem("eduai_last_teacher_profile_id") || "";
+    const lastTeacherId =
+      sessionStorage.getItem("eduai_last_teacher_profile_id") || "";
     if (/^[a-f\d]{24}$/i.test(lastTeacherId)) {
       await renderTeacherProfile(lastTeacherId, new URLSearchParams());
       window.requestAnimationFrame(() => {
