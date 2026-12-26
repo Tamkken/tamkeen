@@ -2006,3 +2006,29 @@ main { flex: 1; min-width: 0; }
   .form-grid, .role-choices, .payment-facts { grid-template-columns: 1fr; }
   .form-card { padding: 22px 18px; }
 }
+/* ===== الأيقونات (SVG) ===== */
+.ui-icon {
+  width: 1.2em;
+  height: 1.2em;
+  display: inline-block;
+  vertical-align: -0.22em;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ui-icon-play { fill: currentColor; }
+.menu-toggle .ui-icon { width: 22px; height: 22px; }
+
+/* أيقونة الحالة الفارغة (تأتي من helpers.js) */
+.empty-icon { font-size: 0; }
+.empty-icon::before {
+  content: "";
+  width: 28px;
+  height: 28px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 4h16l2 10v6H2v-6zm1.6 2L4 14h5a3 3 0 0 0 6 0h5L18.400 6z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 4h16l2 10v6H2v-6zm1.6 2L4 14h5a3 3 0 0 0 6 0h5L18.400 6z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
