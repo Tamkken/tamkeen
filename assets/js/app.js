@@ -122,9 +122,13 @@ const TRACK_ART = [
 // صورة عامة لأي مسار غير معروف (كتاب مفتوح).
 const DEFAULT_ART = ["", "#1c3a63", P("M160 50C135 32 100 32 72 42V125C100 115 135 115 160 133C185 115 220 115 248 125V42C220 32 185 32 160 50Z", W, 6, "#eff6ff") + P("M160 50V133", O)];
 
+// أسماء ملفات الصور داخل assets/images/tracks بنفس ترتيب TRACK_ART.
+const TRACK_PHOTOS = ["ai", "security", "programming", "montage", "marketing", "design", "photography", "languages", "finance", "business"];
+
 function trackArt(name) {
   const [, background, art] = TRACK_ART.find(([pattern]) => pattern.test(name)) || DEFAULT_ART;
-  return `<svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" style="background:${background}" aria-hidden="true">${art}</svg>`;
+  const slug = TRACK_PHOTOS[TRACK_ART.findIndex(([pattern]) => pattern.test(name))] || "default";
+  return `<svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" style="background:${background}" aria-hidden="true">${art}</svg><img src="${assetPath(`tracks/${slug}.jpg`)}" alt="" loading="lazy" onerror="this.remove()" />`;
 }
 
 function publicClassCards(classes = []) {
