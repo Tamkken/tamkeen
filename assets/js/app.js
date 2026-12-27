@@ -91,43 +91,62 @@ let examCountdownInterval = null;
 
 // يعرض المسارات والتخصصات المنشورة من قاعدة البيانات فقط.
 // GET /api/classes/get_all_classes يعيد المسارات النشطة والتخصصات النشطة التابعة لها.
+// صورة كل مسار حسب اسمه. الترتيب مهم: أول تطابق هو المستخدم.
+const R = (x, y, w, h, f, r = 6) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
+const C = (x, y, r, f) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+const P = (d, stroke, width = 6, fill = "none") => `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const O = "#f5821f", W = "#fff", N = "#132a4a", G = "#34d399", B = "#60a5fa";
+
+const TRACK_ART = [
+  // ذكاء اصطناعي وبيانات
+  [/ذكاء|بيانات|data|\bai\b/i, "#3b2f7a", P("M80 45L160 80L80 115M80 45L160 35L240 60M80 115L160 125L240 100M160 35L160 125M160 80L240 60M160 80L240 100", "#8b7fd6", 3) + [[80,45],[80,115],[160,35],[160,125],[240,60],[240,100]].map(([x,y]) => C(x,y,11,W)).join("") + C(160,80,20,O)],
+  // أمن سيبراني وشبكات
+  [/أمن|امن|سيبر|شبك|security|network/i, "#0f3d3e", P("M160 22L215 43V80C215 112 192 131 160 142C128 131 105 112 105 80V43Z", G, 6, "#155e52") + R(139,75,42,33,W) + P("M147 75V66C147 49 173 49 173 66V75", W) + C(160,91,6,O)],
+  // برمجة
+  [/برمج|ويب|تطوير|تطبيق|program|code|web|dev/i, N, R(55,25,210,115,"#0b1a31",10) + C(72,40,4,O) + C(86,40,4,G) + C(100,40,4,B) + R(75,58,55,8,O,4) + R(138,58,80,8,"#475569",4) + R(92,76,95,8,B,4) + R(92,94,45,8,G,4) + R(145,94,70,8,"#475569",4) + R(92,112,75,8,W,4) + R(75,128,30,6,O,3)],
+  // مونتاج وفيديو
+  [/مونتاج|فيديو|موشن|video|montage|motion/i, "#27213c", R(85,18,150,82,"#0f0c1d",10) + P("M148 42L182 59L148 76Z", O, 5, O) + R(40,110,70,16,B,4) + R(114,110,105,16,O,4) + R(223,110,57,16,B,4) + R(40,130,120,12,G,4) + R(164,130,116,12,G,4) + P("M175 104V148", W, 3)],
+  // تسويق
+  [/تسويق|اعلان|إعلان|سوشيال|market/i, "#b4480f", P("M70 68H105L170 35V125L105 92H70Z", W, 6, W) + P("M88 94L100 128", W, 12) + P("M187 62Q205 80 187 98M201 48Q232 80 201 112", "#ffd8b0") + R(232,100,13,30,N,3) + R(250,80,13,50,N,3) + R(268,55,13,75,N,3)],
+  // تصميم وجرافيك
+  [/تصميم|جرافيك|رسم|design|ui|ux/i, "#fde7d3", R(65,22,190,118,W,10) + C(120,68,27,O) + R(132,72,48,48,"#3b82f6cc") + P("M195 42L225 92H165Z", "none", 0, "#10b981cc") + P("M188 120C205 85 225 130 240 100", N, 4) + C(188,120,5,N) + C(240,100,5,N)],
+  // تصوير
+  [/تصوير|فوتو|photo/i, "#334155", R(80,48,160,90,"#0f172a",14) + R(125,32,60,24,"#0f172a",8) + C(160,93,37,"#e2e8f0") + C(160,93,27,N) + C(160,93,15,B) + C(151,84,6,W) + R(207,60,20,11,O,4)],
+  // لغات
+  [/لغ|انجليزي|إنجليزي|english|language/i, "#0e6e8c", R(55,30,125,75,W,18) + P("M80 100L72 130L110 103", W, 4, W) + R(150,65,120,72,O,18) + P("M240 134L252 150L218 135", O, 4, O) + `<g font-family="sans-serif" font-size="40" font-weight="700" text-anchor="middle"><text x="117" y="81" fill="${N}">A</text><text x="210" y="115" fill="${W}">ع</text></g>`],
+  // محاسبة ومالية
+  [/محاسب|مالي|استثمار|تداول|financ|account/i, "#065f46", [[75,3],[135,5],[195,7]].map(([x,n]) => Array.from({ length: n }, (_, i) => R(x,128 - i * 14,48,11,"#fbbf24",5)).join("")).join("") + P("M70 75L130 55L165 62L235 20M212 20H236V44", W)],
+  // إدارة أعمال
+  [/إدار|ادار|أعمال|اعمال|ريادة|business|manage/i, "#1e4a7a", P("M132 52V38H188V52", W, 8) + R(80,52,160,88,O,14) + R(80,88,160,6,N,0) + R(147,79,26,24,W,5)],
+];
+// صورة عامة لأي مسار غير معروف (كتاب مفتوح).
+const DEFAULT_ART = ["", "#1c3a63", P("M160 50C135 32 100 32 72 42V125C100 115 135 115 160 133C185 115 220 115 248 125V42C220 32 185 32 160 50Z", W, 6, "#eff6ff") + P("M160 50V133", O)];
+
+function trackArt(name) {
+  const [, background, art] = TRACK_ART.find(([pattern]) => pattern.test(name)) || DEFAULT_ART;
+  return `<svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" style="background:${background}" aria-hidden="true">${art}</svg>`;
+}
+
 function publicClassCards(classes = []) {
   if (!Array.isArray(classes)) return "";
 
   return classes
     .filter((classItem) => classItem?._id && classItem?.name)
     .map((classItem) => {
-      const activeSubjects = (Array.isArray(classItem.subjects)
-        ? classItem.subjects
-        : []
-      ).filter((subject) => subject?._id && subject?.name && subject.is_active !== false);
-
-      const subjectLinks = activeSubjects
-        .map(
-          (subject) => `
-            <a
-              class="subject-chip"
-              href="#/browse?class_id=${encodeURIComponent(classItem._id)}&subject_id=${encodeURIComponent(subject._id)}"
-            >${e(subject.name)} ←</a>
-          `,
-        )
+      const subjects = (Array.isArray(classItem.subjects) ? classItem.subjects : [])
+        .filter((subject) => subject?._id && subject?.name && subject.is_active !== false);
+      const classHref = `#/browse?class_id=${encodeURIComponent(classItem._id)}`;
+      const links = subjects
+        .map((subject) => `<a href="${classHref}&subject_id=${encodeURIComponent(subject._id)}">${e(subject.name)}</a>`)
         .join("");
 
       return `
-        <article class="class-admin-card">
-          <div class="class-admin-head">
-            <div>
-              <h3>${e(classItem.name)}</h3>
-              <span class="muted small-text">عدد التخصصات: ${activeSubjects.length}</span>
-            </div>
-            <a
-              class="btn btn-navy btn-sm"
-              href="#/browse?class_id=${encodeURIComponent(classItem._id)}"
-            >استكشف المسار</a>
-          </div>
-
-          <div class="subject-chips">
-            ${subjectLinks || '<span class="muted small-text">لا توجد تخصصات نشطة حاليًا</span>'}
+        <article class="track-card">
+          <a class="track-cover" href="${classHref}" tabindex="-1">${trackArt(classItem.name)}</a>
+          <div class="track-body">
+            <h3><a href="${classHref}">${e(classItem.name)}</a></h3>
+            <div class="track-subjects">${links || "<span>لا توجد تخصصات حاليًا</span>"}</div>
+            <a class="track-more" href="${classHref}">استكشف المسار ←</a>
           </div>
         </article>
       `;
