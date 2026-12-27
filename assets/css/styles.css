@@ -2032,3 +2032,50 @@ main { flex: 1; min-width: 0; }
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 4h16l2 10v6H2v-6zm1.6 2L4 14h5a3 3 0 0 0 6 0h5L18.400 6z'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 4h16l2 10v6H2v-6zm1.6 2L4 14h5a3 3 0 0 0 6 0h5L18.400 6z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
+/* ===== الصفحة الرئيسية: مسارات وكورسات ===== */
+.rail-progress { display: none; }
+.home-tracks .class-admin-card { display: flex; flex-direction: column; overflow: hidden; }
+.home-tracks .class-admin-head {
+  margin: -18px -18px 0; padding: 18px;
+  align-items: center; background: var(--navy);
+}
+.home-tracks .class-admin-head h3 { margin: 0 0 4px; color: #fff; font-size: 17px; }
+.home-tracks .class-admin-head .muted { color: #cbd5e1; }
+.home-tracks .class-admin-head .btn { flex-shrink: 0; background: var(--orange); border-color: var(--orange); color: var(--navy-deep); }
+.home-tracks .subject-chips { align-content: flex-start; margin-bottom: 0; }
+.home-tracks .subject-chip { padding: 7px 12px; font-size: 12px; }
+
+@media (min-width: 761px) and (max-width: 1099px) {
+  .course-grid.home-courses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1100px) {
+  .course-grid.home-courses { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+  .home-courses .course-card-body { padding: 14px; }
+  .home-courses .course-meta-row { flex-wrap: wrap; gap: 6px; }
+}
+
+@media (max-width: 760px) {
+  .section { padding: 36px 0; }
+  .section-head:not(.center) { flex-wrap: wrap; align-items: flex-end; gap: 8px; margin-bottom: 16px; }
+  .section-head h2 { font-size: 22px; }
+
+  .course-grid.home-rail, .teacher-grid.home-rail, .class-admin-grid.home-rail {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(80%, 320px);
+    gap: 14px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: max(12px, calc((100vw - 640px) / 2));
+    margin-inline: calc(50% - 50vw);
+    padding: 6px calc(50vw - 50%) 10px;
+    scrollbar-width: none;
+  }
+  .home-rail::-webkit-scrollbar { display: none; }
+  .home-rail > * { scroll-snap-align: start; min-width: 0; }
+
+  .rail-progress { display: block; width: 96px; height: 4px; margin: 6px auto 0; overflow: hidden; border-radius: 4px; background: var(--line); }
+  .rail-progress[hidden] { display: none; }
+  .rail-progress span { display: block; height: 100%; border-radius: 4px; background: var(--orange); }
+}
