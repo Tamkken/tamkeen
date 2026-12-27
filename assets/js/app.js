@@ -574,6 +574,31 @@ function extractUniqueTeachers(courses = []) {
   return [...map.values()];
 }
 
+// مؤشر تقدّم أسفل كل شريط سكرول أفقي في الصفحة الرئيسية (يظهر على الموبايل).
+function initHomeRails() {
+  document.querySelectorAll(".home-rail").forEach((rail) => {
+    const track = document.createElement("div");
+    track.className = "rail-progress";
+    track.setAttribute("aria-hidden", "true");
+    const thumb = document.createElement("span");
+    track.append(thumb);
+    rail.after(track);
+    rail.tabIndex = 0;
+
+    const update = () => {
+      const { scrollWidth, clientWidth, scrollLeft } = rail;
+      track.hidden = scrollWidth <= clientWidth + 1;
+      if (track.hidden) return;
+      thumb.style.width = `${(clientWidth / scrollWidth) * 100}%`;
+      // في الاتجاه من اليمين لليسار تكون scrollLeft بالسالب.
+      thumb.style.marginInlineStart = `${(Math.abs(scrollLeft) / scrollWidth) * 100}%`;
+    };
+
+    rail.addEventListener("scroll", update, { passive: true });
+    new ResizeObserver(update).observe(rail);
+  });
+}
+
 async function renderHome() {
   const [classesResult, coursesResult] = await Promise.allSettled([
     api("/api/classes/get_all_classes"),
@@ -596,11 +621,13 @@ async function renderHome() {
 
   state.classCache = classes;
   const courses = Array.isArray(coursesData?.courses) ? coursesData.courses : [];
-  const classCards = publicClassCards(classes);
+  const classCards = publicClassCards(
+    classes.filter((item) => item?._id && item?.name).slice(0, 4),
+  );
   const classesLoadFailed = classesResult.status === "rejected";
 
   const courseCards = courses
-    .slice(0, 6)
+    .slice(0, 10)
     .map((course) => courseCard(course))
     .join("");
 
@@ -651,13 +678,15 @@ async function renderHome() {
 
       <section class="section">
         <div class="container">
-          <div class="section-head center">
-            <div class="eyebrow">ابدأ رحلة المهارات</div>
-            <h2>المجالات التدريبية</h2>
-            <p>تصفح المسارات والتخصصات المتاحة حاليًا على المنصة.</p>
+          <div class="section-head">
+            <div>
+              <h2>المجالات <span>التدريبية</span></h2>
+              <p>اختار المسار المناسب ليك وابدأ.</p>
+            </div>
+            <a class="text-link" href="#/tracks">عرض كل المسارات ←</a>
           </div>
 
-          <div class="class-admin-grid">
+          <div class="class-admin-grid${classCards ? " home-rail home-tracks" : ""}">
             ${classCards || emptyState(
               classesLoadFailed ? "تعذر تحميل المسارات" : "لا توجد مسارات متاحة حاليًا",
               classesLoadFailed
@@ -691,7 +720,7 @@ async function renderHome() {
           ${
             courseCards
               ? `
-                <div class="course-grid">${courseCards}</div>
+                <div class="course-grid home-rail home-courses">${courseCards}</div>
                 <div class="center-actions">
                   <a class="btn btn-primary" href="#/catalog">
                     عرض جميع الكورسات ←
@@ -722,7 +751,7 @@ async function renderHome() {
 
           ${
             teacherCards
-              ? `<div class="teacher-grid">${teacherCards}</div>`
+              ? `<div class="teacher-grid home-rail">${teacherCards}</div>`
               : emptyState(
                   "المدربون المعتمدون",
                   "سيظهر المدربون هنا بمجرد نشر كورساتهم.",
@@ -733,6 +762,7 @@ async function renderHome() {
       </section>
     `);
 
+  initHomeRails();
   consumePaymentReturnNotice();
 }
 
