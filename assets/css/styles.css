@@ -2034,16 +2034,6 @@ main { flex: 1; min-width: 0; }
 }
 /* ===== الصفحة الرئيسية: مسارات وكورسات ===== */
 .rail-progress { display: none; }
-.home-tracks .class-admin-card { display: flex; flex-direction: column; overflow: hidden; }
-.home-tracks .class-admin-head {
-  margin: -18px -18px 0; padding: 18px;
-  align-items: center; background: var(--navy);
-}
-.home-tracks .class-admin-head h3 { margin: 0 0 4px; color: #fff; font-size: 17px; }
-.home-tracks .class-admin-head .muted { color: #cbd5e1; }
-.home-tracks .class-admin-head .btn { flex-shrink: 0; background: var(--orange); border-color: var(--orange); color: var(--navy-deep); }
-.home-tracks .subject-chips { align-content: flex-start; margin-bottom: 0; }
-.home-tracks .subject-chip { padding: 7px 12px; font-size: 12px; }
 
 @media (min-width: 761px) and (max-width: 1099px) {
   .course-grid.home-courses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -2078,4 +2068,22 @@ main { flex: 1; min-width: 0; }
   .rail-progress { display: block; width: 96px; height: 4px; margin: 6px auto 0; overflow: hidden; border-radius: 4px; background: var(--line); }
   .rail-progress[hidden] { display: none; }
   .rail-progress span { display: block; height: 100%; border-radius: 4px; background: var(--orange); }
+}
+
+/* ===== كروت المسارات ===== */
+.track-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+.track-card:hover { border-color: var(--orange); }
+.track-cover { display: block; aspect-ratio: 2 / 1; }
+.track-cover svg { display: block; width: 100%; height: 100%; }
+.track-body { flex: 1; display: flex; flex-direction: column; padding: 14px 16px 16px; }
+.track-body h3 { margin: 0 0 8px; font-size: 19px; font-weight: 900; color: var(--navy); }
+.track-subjects { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.track-subjects a, .track-subjects span { padding: 3px 10px; border-radius: 20px; background: var(--canvas); color: var(--muted); font-size: 12px; font-weight: 700; }
+.track-subjects a:hover { background: var(--orange-soft); color: var(--navy); }
+.track-more { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line-soft); color: var(--orange-hover); font-size: 13px; font-weight: 800; }
+@media (min-width: 761px) {
+  .class-admin-grid:has(.track-card) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+}
+@media (min-width: 1100px) {
+  .class-admin-grid:has(.track-card) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
