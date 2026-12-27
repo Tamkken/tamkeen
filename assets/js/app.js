@@ -2659,6 +2659,7 @@ async function renderTeacherHome() {
             <span>
               <strong>${e(course.title)}</strong>
               <small>${e(course.class?.name || "")} · ${e(course.subject?.name || "")} · ${money(course.price)}</small>
+              <small>${Number(course.students_count || 0)} طالب مشترك</small>
             </span>
             <a class="btn btn-soft btn-sm" href="#/teacher/courses/${e(course._id)}/lessons">إدارة الدروس</a>
           </div>
@@ -2753,6 +2754,7 @@ async function renderTeacherCourses(query) {
               <br><small class="muted">${e(course.class?.name || "")} · ${e(course.subject?.name || "")}</small>
             </td>
             <td>${money(course.price)}</td>
+            <td><strong>${Number(course.students_count || 0)}</strong> طالب</td>
             <td>${statusBadge(course.is_active ? "active" : "suspended")}</td>
             <td>${date(course.createdAt)}</td>
             <td>
@@ -2782,6 +2784,7 @@ async function renderTeacherCourses(query) {
                         <tr>
                           <th>الكورس</th>
                           <th>السعر</th>
+                          <th>الطلاب المشتركون</th>
                           <th>الحالة</th>
                           <th>تاريخ الإنشاء</th>
                           <th>الإجراءات</th>
