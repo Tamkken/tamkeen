@@ -89,122 +89,67 @@ const state = {
 
 let examCountdownInterval = null;
 
-// المجالات وفروعها. الكلمات المفتاحية تربط الكورسات الموجودة بالمجال والفرع.
-const TRACKS = [
-  {
-    slug: "programming",
-    title: "البرمجة",
-    subtitle: "ابنِ مواقع وتطبيقات حقيقية من الصفر.",
-    image: "photo-1498050108023-c5249f4df085",
-    keywords: ["برمج", "programming", "coding"],
-    branches: [
-      { slug: "frontend", title: "تطوير الواجهات الأمامية", image: "photo-1619410283995-43d9134e7656", keywords: ["الواجهات الامامية", "فرونت", "front", "frontend", "html", "css", "react", "javascript"] },
-      { slug: "backend", title: "تطوير الخلفية", image: "photo-1515879218367-8466d910aaa4", keywords: ["الخلفية", "باك اند", "backend", "back-end", "node", "php", "django", "قواعد البيانات"] },
-      { slug: "mobile", title: "تطبيقات الموبايل", image: "photo-1605379399642-870262d3d051", keywords: ["موبايل", "الهاتف", "flutter", "android", "ios"] },
-      { slug: "python", title: "بايثون والذكاء الاصطناعي", image: "photo-1461749280684-dccba630e2f6", keywords: ["بايثون", "python", "ذكاء الاصطناعي", "ai", "تحليل البيانات"] },
-    ],
-  },
-  {
-    slug: "design",
-    title: "التصميم",
-    subtitle: "صمّم هويات وواجهات وأعمال بصرية تلفت النظر.",
-    image: "photo-1626785774573-4b799315345d",
-    keywords: ["تصميم", "design"],
-    branches: [
-      { slug: "graphic", title: "الجرافيك ديزاين", image: "photo-1509343256512-d77a5cb3791b", keywords: ["جرافيك", "graphic", "photoshop", "فوتوشوب", "illustrator"] },
-      { slug: "ui-ux", title: "تصميم واجهات وتجربة المستخدم", image: "photo-1558655146-d09347e92766", keywords: ["تجربة المستخدم", "تصميم واجهات", "ui", "ux", "figma", "فيجما"] },
-      { slug: "branding", title: "الهوية البصرية", image: "photo-1561070791-2526d30994b5", keywords: ["هوية", "branding", "لوجو", "شعار"] },
-      { slug: "illustration", title: "الرسم الرقمي", image: "photo-1787580116825-2e83592457ad", keywords: ["الرسم", "illustration", "procreate"] },
-    ],
-  },
-  {
-    slug: "montage",
-    title: "المونتاج",
-    subtitle: "حوّل اللقطات لفيديوهات احترافية.",
-    image: "photo-1780642213026-cf15a7676c6b",
-    keywords: ["مونتاج", "montage", "video editing"],
-    branches: [
-      { slug: "video", title: "مونتاج الفيديو", image: "photo-1574717024653-61fd2cf4d44d", keywords: ["مونتاج الفيديو", "premiere", "بريمير", "davinci", "دافنشي"] },
-      { slug: "motion", title: "الموشن جرافيك", image: "photo-1780642203579-e95141277cf4", keywords: ["موشن", "motion", "after effects", "افتر"] },
-      { slug: "color", title: "تصحيح الألوان", image: "photo-1614963326505-843868e1d83a", keywords: ["الالوان", "color grading"] },
-      { slug: "reels", title: "فيديوهات الريلز القصيرة", image: "photo-1777019075773-a231fa4e4534", keywords: ["ريلز", "reels", "shorts", "capcut", "كاب كت"] },
-    ],
-  },
-  {
-    slug: "marketing",
-    title: "التسويق",
-    subtitle: "وصّل منتجك للجمهور الصح وحقق نتائج.",
-    image: "photo-1557838923-2985c318be48",
-    keywords: ["تسويق", "marketing"],
-    branches: [
-      { slug: "social", title: "التسويق عبر السوشيال ميديا", image: "photo-1623251609314-97cc1f84e3ed", keywords: ["سوشيال", "التواصل الاجتماعي", "social"] },
-      { slug: "ads", title: "الإعلانات الممولة", image: "photo-1623251606108-512c7c4a3507", keywords: ["اعلانات", "ممولة", "ads", "media buying"] },
-      { slug: "content", title: "صناعة المحتوى", image: "photo-1485846234645-a62644f84728", keywords: ["المحتوى", "content", "copywriting"] },
-      { slug: "seo", title: "تحسين محركات البحث SEO", image: "photo-1571677246347-5040036b95cc", keywords: ["محركات البحث", "seo"] },
-    ],
-  },
-];
+// يعرض المسارات والتخصصات المنشورة من قاعدة البيانات فقط.
+// GET /api/classes/get_all_classes يعيد المسارات النشطة والتخصصات النشطة التابعة لها.
+function publicClassCards(classes = []) {
+  if (!Array.isArray(classes)) return "";
 
-function normalizeText(value) {
-  return String(value || "")
-    .toLowerCase()
-    .replace(/[أإآ]/g, "ا")
-    .replace(/ة/g, "ه")
-    .replace(/ى/g, "ي");
+  return classes
+    .filter((classItem) => classItem?._id && classItem?.name)
+    .map((classItem) => {
+      const activeSubjects = (Array.isArray(classItem.subjects)
+        ? classItem.subjects
+        : []
+      ).filter((subject) => subject?._id && subject?.name && subject.is_active !== false);
+
+      const subjectLinks = activeSubjects
+        .map(
+          (subject) => `
+            <a
+              class="subject-chip"
+              href="#/browse?class_id=${encodeURIComponent(classItem._id)}&subject_id=${encodeURIComponent(subject._id)}"
+            >${e(subject.name)} ←</a>
+          `,
+        )
+        .join("");
+
+      return `
+        <article class="class-admin-card">
+          <div class="class-admin-head">
+            <div>
+              <h3>${e(classItem.name)}</h3>
+              <span class="muted small-text">عدد التخصصات: ${activeSubjects.length}</span>
+            </div>
+            <a
+              class="btn btn-navy btn-sm"
+              href="#/browse?class_id=${encodeURIComponent(classItem._id)}"
+            >استكشف المسار</a>
+          </div>
+
+          <div class="subject-chips">
+            ${subjectLinks || '<span class="muted small-text">لا توجد تخصصات نشطة حاليًا</span>'}
+          </div>
+        </article>
+      `;
+    })
+    .join("");
 }
 
-// الكلمات الإنجليزية تُطابق ككلمة كاملة (حتى لا تطابق "ui" كلمة "build").
-function matchesKeywords(text, keywords) {
-  const haystack = normalizeText(text);
-  return keywords.some((keyword) => {
-    const needle = normalizeText(keyword);
-    return /^[a-z]/.test(needle)
-      ? new RegExp(`(^|[^a-z])${needle}($|[^a-z])`).test(haystack)
-      : haystack.includes(needle);
-  });
-}
+function publicClassFilterChips(classes = []) {
+  const classChips = Array.isArray(classes)
+    ? classes
+        .filter((classItem) => classItem?._id && classItem?.name)
+        .map(
+          (classItem) => `
+            <a class="filter-chip" href="#/browse?class_id=${encodeURIComponent(classItem._id)}">
+              ${e(classItem.name)}
+            </a>
+          `,
+        )
+        .join("")
+    : "";
 
-// الأولوية لاسم المسار، ثم التخصص، ثم عنوان الكورس.
-function courseTrack(course) {
-  for (const text of [course.class?.name, course.subject?.name, course.title]) {
-    const track = TRACKS.find((item) =>
-      matchesKeywords(text, [
-        ...item.keywords,
-        ...item.branches.flatMap((branch) => branch.keywords),
-      ]),
-    );
-    if (track) return track;
-  }
-  return null;
-}
-
-function trackImageUrl(id, width = 600) {
-  return `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&h=${Math.round(width * 0.62)}&q=75`;
-}
-
-function imageCard({ href, image, title, text = "", active = false }) {
-  return `
-    <a class="card" href="${href}" style="display:block;padding:0;overflow:hidden;text-decoration:none;${active ? "outline:3px solid var(--navy);" : ""}">
-      <img src="${trackImageUrl(image)}" alt="${e(title)}" loading="lazy" style="display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#e8edf5" />
-      <span style="display:block;padding:16px">
-        <strong style="display:block;color:var(--navy);font-size:17px">${e(title)}</strong>
-        ${text ? `<span class="muted small-text" style="display:block;margin-top:6px">${e(text)}</span>` : ""}
-      </span>
-    </a>`;
-}
-
-const CARD_GRID_STYLE =
-  "display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))";
-
-function trackCards() {
-  return TRACKS.map((track) =>
-    imageCard({
-      href: `#/track/${track.slug}`,
-      image: track.image,
-      title: track.title,
-      text: track.subtitle,
-    }),
-  ).join("");
+  return `<a class="filter-chip active" href="#/catalog">كل المجالات</a>${classChips}`;
 }
 
 function toast(message, type = "success") {
@@ -380,7 +325,7 @@ function header() {
             <input
               type="search"
               name="q"
-              placeholder="ابحث عن كورس (برمجة، تصميم، مونتاج، تسويق)..."
+              placeholder="ابحث عن كورس أو تخصص أو مدرب..."
               aria-label="بحث"
             />
             <button type="submit" aria-label="بحث">${svgIcon("search")}</button>
@@ -435,7 +380,7 @@ function footer() {
 
               <p>
                 منصة كورسات عملية تساعدك تختار المدرب المناسب وتبني مهاراتك في
-                البرمجة، التصميم، المونتاج، والتسويق بخطوات واضحة.
+                المسارات والتخصصات التي تُنشر وتُدار على المنصة بخطوات واضحة.
               </p>
             </div>
 
@@ -630,20 +575,29 @@ function extractUniqueTeachers(courses = []) {
 }
 
 async function renderHome() {
-  let classes = [];
-  let coursesData = { courses: [] };
+  const [classesResult, coursesResult] = await Promise.allSettled([
+    api("/api/classes/get_all_classes"),
+    api("/api/courses/get_all_courses?page=1&limit=12"),
+  ]);
 
-  try {
-    [classes, coursesData] = await Promise.all([
-      api("/api/classes/get_all_classes"),
-      api("/api/courses/get_all_courses?page=1&limit=12"),
-    ]);
-  } catch (error) {
-    console.warn("Home content could not be loaded", error);
+  const classes = classesResult.status === "fulfilled" && Array.isArray(classesResult.value)
+    ? classesResult.value
+    : [];
+  const coursesData = coursesResult.status === "fulfilled"
+    ? coursesResult.value
+    : { courses: [] };
+
+  if (classesResult.status === "rejected") {
+    console.warn("Training paths could not be loaded from the database", classesResult.reason);
+  }
+  if (coursesResult.status === "rejected") {
+    console.warn("Home courses could not be loaded", coursesResult.reason);
   }
 
-  state.classCache = classes || [];
-  const courses = coursesData?.courses || [];
+  state.classCache = classes;
+  const courses = Array.isArray(coursesData?.courses) ? coursesData.courses : [];
+  const classCards = publicClassCards(classes);
+  const classesLoadFailed = classesResult.status === "rejected";
 
   const courseCards = courses
     .slice(0, 6)
@@ -674,8 +628,8 @@ async function renderHome() {
             </h1>
 
             <p>
-              تعلّم البرمجة، التصميم، المونتاج، والتسويق مع مدربين
-              عمليين في مكان واحد منظم وسهل.
+              تعلّم من خلال المسارات والتخصصات التي تضيفها إدارة المنصة
+              والمدربون، وتابع كل ما تحتاجه في مكان واحد.
             </p>
 
             <div class="hero-actions">
@@ -700,11 +654,16 @@ async function renderHome() {
           <div class="section-head center">
             <div class="eyebrow">ابدأ رحلة المهارات</div>
             <h2>المجالات التدريبية</h2>
-            <p>اختر مجالك ثم الفرع المناسب ليك.</p>
+            <p>تصفح المسارات والتخصصات المتاحة حاليًا على المنصة.</p>
           </div>
 
-          <div style="${CARD_GRID_STYLE}">
-            ${trackCards()}
+          <div class="class-admin-grid">
+            ${classCards || emptyState(
+              classesLoadFailed ? "تعذر تحميل المسارات" : "لا توجد مسارات متاحة حاليًا",
+              classesLoadFailed
+                ? "لم نتمكن من تحميل المسارات من قاعدة البيانات. حاول تحديث الصفحة لاحقًا."
+                : "ستظهر هنا المسارات والتخصصات النشطة التي تضيفها إدارة المنصة.",
+            )}
           </div>
         </div>
       </section>
@@ -714,14 +673,14 @@ async function renderHome() {
           <div class="discovery-banner">
             <div class="discovery-banner-copy">
               <h2>اكتشف <span>كورساتنا</span></h2>
-              <p>برمجة، تصميم، مونتاج، وتسويق</p>
+              <p>ابحث في الكورسات والمسارات المنشورة على المنصة.</p>
 
               <form class="search-pill-box" data-form="global-search">
                 <span class="search-icon">${svgIcon("search")}</span>
                 <input
                   type="search"
                   name="q"
-                  placeholder="ابحث عن كورس (برمجة، تصميم، مونتاج، تسويق)..."
+                  placeholder="ابحث عن كورس أو تخصص أو مدرب..."
                 />
               </form>
             </div>
@@ -789,15 +748,9 @@ async function renderCatalog(query) {
       api(`/api/courses/get_all_courses?page=${page}&limit=12`),
     ]);
 
-    state.classCache = classes || [];
+    state.classCache = Array.isArray(classes) ? classes : [];
 
-    const trackChips = [
-      `<a class="filter-chip active" href="#/catalog">كل المجالات</a>`,
-      ...TRACKS.map(
-        (track) =>
-          `<a class="filter-chip" href="#/track/${track.slug}">${track.title}</a>`,
-      ),
-    ].join("");
+    const trackChips = publicClassFilterChips(state.classCache);
 
     let courses = coursesData?.courses || [];
 
@@ -823,39 +776,7 @@ async function renderCatalog(query) {
 
     const courseCards = courses.map((course) => courseCard(course)).join("");
 
-    const classCards = classes
-      .map(
-        (classItem) => `
-          <article class="class-admin-card">
-            <div class="class-admin-head">
-              <div>
-                <h3>${e(classItem.name)}</h3>
-              </div>
-
-              <a class="btn btn-navy btn-sm" href="#/browse?class_id=${e(classItem._id)}">
-                عرض المدربين
-              </a>
-            </div>
-
-            <div class="subject-chips">
-              ${
-                (classItem.subjects || [])
-                  .map(
-                    (subject) => `
-                <a
-                  class="subject-chip"
-                  href="#/browse?class_id=${e(classItem._id)}&subject_id=${e(subject._id)}"
-                >${e(subject.name)} ←</a>
-              `,
-                  )
-                  .join("") ||
-                `<span class="muted small-text">لا توجد تخصصات</span>`
-              }
-            </div>
-          </article>
-        `,
-      )
-      .join("");
+    const classCards = publicClassCards(state.classCache);
 
     shell(`
           ${breadcrumb([
@@ -869,7 +790,7 @@ async function renderCatalog(query) {
                 <div class="discovery-banner-copy">
                   <h1>تصفح <span>الكورسات</span> والمسارات</h1>
                   <p>
-                    اختار مجالك أو ابحث مباشرة عن كورس (برمجة، تصميم، مونتاج، تسويق)
+                    اختار أحد المسارات المتاحة أو ابحث عن كورس أو تخصص أو مدرب.
                   </p>
 
                   <form class="search-pill-box" data-form="catalog-search">
@@ -911,7 +832,7 @@ async function renderCatalog(query) {
               </div>
 
               <div class="class-admin-grid">
-                ${classCards || emptyState("لا توجد مسارات", "لم يتم إضافة مسارات تدريبية بعد.")}
+                ${classCards || emptyState("لا توجد مسارات", "لم تتم إضافة مسارات وتخصصات نشطة بعد.")}
               </div>
             </div>
           </section>
@@ -921,95 +842,34 @@ async function renderCatalog(query) {
   }
 }
 
-function renderTracks() {
-  shell(`
-    ${breadcrumb([{ label: "الرئيسية", href: "/" }, { label: "المجالات" }])}
-    <section class="section-tight">
-      <div class="container">
-        <div class="decorated-heading">
-          <h1>المجالات التدريبية</h1>
-          <p>اختر مجالك ثم الفرع المناسب ليك.</p>
-        </div>
-        <div style="${CARD_GRID_STYLE}">${trackCards()}</div>
-      </div>
-    </section>
-  `);
-}
-
-async function renderTrack(slug, query) {
-  const track = TRACKS.find((item) => item.slug === slug);
-  if (!track) return pageNotFound();
-
-  const branch = track.branches.find(
-    (item) => item.slug === query.get("branch"),
-  );
-  loadingPage("بنجهز الكورسات...");
+async function renderTracks() {
+  loadingPage("بنحمّل المسارات والتخصصات...");
 
   try {
-    const allCourses = await fetchAllPaginatedItems(
-      "/api/courses/get_all_courses",
-      "courses",
-    );
-    let courses = allCourses.filter(
-      (course) => courseTrack(course)?.slug === track.slug,
-    );
+    const classes = await api("/api/classes/get_all_classes");
+    state.classCache = Array.isArray(classes) ? classes : [];
 
-    if (branch) {
-      courses = courses.filter((course) =>
-        matchesKeywords(`${course.subject?.name || ""} ${course.title || ""}`, [
-          branch.title,
-          ...branch.keywords,
-        ]),
-      );
-    }
-
-    const branchCards = track.branches
-      .map((item) =>
-        imageCard({
-          href: `#/track/${track.slug}?branch=${item.slug}`,
-          image: item.image,
-          title: item.title,
-          active: item.slug === branch?.slug,
-        }),
-      )
-      .join("");
+    const classCards = publicClassCards(state.classCache);
 
     shell(`
-      ${breadcrumb([
-        { label: "الرئيسية", href: "/" },
-        { label: "المجالات", href: "/tracks" },
-        ...(branch
-          ? [{ label: track.title, href: `/track/${track.slug}` }, { label: branch.title }]
-          : [{ label: track.title }]),
-      ])}
+      ${breadcrumb([{ label: "الرئيسية", href: "/" }, { label: "المجالات" }])}
       <section class="section-tight">
         <div class="container">
           <div class="decorated-heading">
-            <h1>${e(track.title)}</h1>
-            <p>${e(track.subtitle)}</p>
+            <h1>المسارات والتخصصات</h1>
+            <p>تصفح البيانات النشطة المسجلة حاليًا على المنصة.</p>
           </div>
-
-          <div style="${CARD_GRID_STYLE}">${branchCards}</div>
-
-          <div class="section-head" style="margin-top:46px">
-            <div><h2>كورسات ${e(branch?.title || track.title)}</h2></div>
-            ${branch ? `<a class="text-link" href="#/track/${track.slug}">كل فروع ${e(track.title)} ←</a>` : ""}
+          <div class="class-admin-grid">
+            ${classCards || emptyState(
+              "لا توجد مسارات متاحة حاليًا",
+              "ستظهر المسارات والتخصصات هنا بعد إضافتها وتفعيلها من إدارة المنصة.",
+            )}
           </div>
-
-          ${
-            courses.length
-              ? `<div class="course-grid">${courses.map((course) => courseCard(course)).join("")}</div>`
-              : emptyState(
-                  "لا توجد كورسات هنا حتى الآن",
-                  "جرّب فرعًا آخر أو تصفح كل الكورسات.",
-                  `<a class="btn btn-primary mt-16" href="#/catalog">كل الكورسات</a>`,
-                )
-          }
         </div>
       </section>
     `);
   } catch (error) {
-    errorPage(error, "#/tracks");
+    errorPage(error, "#/");
   }
 }
 
@@ -1863,7 +1723,7 @@ async function renderAbout() {
             <div class="eyebrow">عن منصة تمكين</div>
             <h1>منصة كورسات تبني مهاراتك العملية</h1>
             <p>
-              تمكين تجمع المتدربين بمدربين في البرمجة، التصميم، المونتاج، التصوير، التسويق، والتواصل الاجتماعي وغيرها في بيئة منظمة وواضحة.
+              تمكين تجمع المتدربين بالمدربين من خلال المسارات والتخصصات التي تُضاف وتُدار على المنصة في بيئة منظمة وواضحة.
             </p>
           </div>
 
@@ -4790,19 +4650,18 @@ async function renderAdminCatalog() {
           <div class="panel">
             <div class="panel-title">
               <div><h2>إضافة مسار تدريبي</h2><p>اكتب اسم المسار وأضف التخصصات المرتبطة به.</p></div>
-              <button class="btn btn-navy btn-sm" type="button" data-action="seed-tracks">إنشاء المجالات الأساسية وفروعها</button>
             </div>
 
             <form data-form="create-class">
               <div class="form-grid">
                 <div class="field full">
                   <label>اسم المسار</label>
-                  <input name="name" minlength="2" maxlength="100" required placeholder="صناعة المحتوى والتسويق" />
+                  <input name="name" minlength="2" maxlength="100" required placeholder="اكتب اسم المسار" />
                 </div>
 
                 <div class="field full">
                   <label>التخصصات (اكتب كل تخصص في سطر)</label>
-                  <textarea name="subjects" placeholder="التصوير الفوتوغرافي&#10;مونتاج الفيديو&#10;تصميم الجرافيك&#10;التسويق الرقمي"></textarea>
+                  <textarea name="subjects" placeholder="اكتب كل تخصص في سطر مستقل"></textarea>
                   <small class="field-hint">اختياري — بحد أقصى 20 تخصصًا، كل تخصص في سطر.</small>
                 </div>
               </div>
@@ -5153,49 +5012,6 @@ async function actionClick(button) {
         toast("تم تفعيل الحساب.");
         await render();
         break;
-
-      case "seed-tracks": {
-        if (!window.confirm("إضافة البرمجة والتصميم والمونتاج والتسويق بفروعهم؟")) break;
-        const lists = await Promise.all([
-          api("/api/classes/admin/get_all_classes?is_active=true"),
-          api("/api/classes/admin/get_all_classes?is_active=false"),
-        ]);
-        const existing = lists.flat();
-
-        for (const track of TRACKS) {
-          const current = existing.find(
-            (item) => normalizeText(item.name) === normalizeText(track.title),
-          );
-
-          if (!current) {
-            await api("/api/classes/create_class", {
-              method: "POST",
-              body: {
-                name: track.title,
-                education_stage: "primary",
-                subjects: track.branches.map((branch) => ({ name: branch.title })),
-              },
-            });
-            continue;
-          }
-
-          const names = new Set(
-            (current.subjects || []).map((item) => normalizeText(item.name)),
-          );
-          for (const branch of track.branches) {
-            if (names.has(normalizeText(branch.title))) continue;
-            await api(`/api/classes/add_subject/${current._id}`, {
-              method: "POST",
-              body: { name: branch.title },
-            });
-          }
-        }
-
-        toast("تم تجهيز المجالات وفروعها.");
-        state.classCache = [];
-        await render();
-        break;
-      }
 
       case "toggle-class": {
         const active = button.dataset.active === "true";
@@ -6065,8 +5881,6 @@ async function render() {
   if (path === "/browse") return renderBrowse(query);
   if (path === "/tracks") return renderTracks();
 
-  const trackMatch = path.match(/^\/track\/([a-z-]+)$/);
-  if (trackMatch) return renderTrack(trackMatch[1], query);
   if (path === "/teachers") return renderTeachers(query);
 
   if (path === "/teacher-courses-list") {
